@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "categories": [
     {
       "id": "git-core",
@@ -56,7 +56,21 @@
       "definition": "создать Git-репозиторий в текущей папке проекта.",
       "explanation": "Создаёт репозиторий в папке",
       "why": "Новый проект",
-      "example": "git init"
+      "example": "git init",
+      "enPron": "гит ини́т · /ɡɪt ɪˈnɪt/",
+      "collocations": [
+        "initialize a repository",
+        "run git init"
+      ],
+      "enUsage": "Run git init in the project folder before making your first commit.",
+      "enUsageRu": "Запусти git init в папке проекта, прежде чем делать первый коммит.",
+      "enCloze": "Run ___ in the project folder to start tracking versions.",
+      "related": [
+        "repository",
+        "git-status",
+        "git-commit",
+        "git-clone"
+      ]
     },
     {
       "id": "git-status",
@@ -66,7 +80,21 @@
       "definition": "проверить, какие файлы изменены, добавлены или готовы к сохранению.",
       "explanation": "Что изменено, что готово, на какой ты ветке",
       "why": "Перед каждым коммитом",
-      "example": "git status"
+      "example": "git status",
+      "enPron": "гит стэ́йтас · /ɡɪt ˈsteɪtəs/",
+      "collocations": [
+        "check git status",
+        "clean working tree"
+      ],
+      "enUsage": "Always check git status before committing so you don't stage stray files.",
+      "enUsageRu": "Всегда проверяй git status перед коммитом, чтобы не добавить лишние файлы.",
+      "enCloze": "Always check ___ before committing to see modified and untracked files.",
+      "related": [
+        "working-tree",
+        "staged-changes",
+        "unstaged-changes",
+        "git-add"
+      ]
     },
     {
       "id": "git-add",
@@ -76,7 +104,21 @@
       "definition": "добавить изменения в подготовленную область перед коммитом. Например, git add src/app.js добавит один файл, а git add . подготовит все изменения в текущей папке.",
       "explanation": "Кладёт всё в будущий коммит",
       "why": "Когда всё нужное",
-      "example": "git add src/app.js  ·  git add .  ·  git add -p"
+      "example": "git add src/app.js  ·  git add .  ·  git add -p",
+      "enPron": "гит эд · /ɡɪt æd/",
+      "collocations": [
+        "stage changes",
+        "add specific files"
+      ],
+      "enUsage": "Use git add on only the files you reviewed instead of staging everything blindly.",
+      "enUsageRu": "Используй git add только для проверенных файлов, вместо того чтобы добавлять всё вслепую.",
+      "enCloze": "Use ___ to move your edited files into the staging area.",
+      "related": [
+        "staged-changes",
+        "git-status",
+        "git-commit",
+        "git-diff"
+      ]
     },
     {
       "id": "git-commit",
@@ -87,7 +129,22 @@
       "explanation": "Снимок изменений с описанием. Локальный.",
       "why": "Точка, куда можно вернуться. После проверки",
       "example": "git commit -m \"Добавлена форма входа\"",
-      "pitfall": "Коммит «всё сразу» раз в неделю — Невозможно откатить точечно. Коммить после каждого рабочего куска."
+      "pitfall": "Коммит «всё сразу» раз в неделю — Невозможно откатить точечно. Коммить после каждого рабочего куска.",
+      "enPron": "гит коми́т · /ɡɪt kəˈmɪt/",
+      "collocations": [
+        "make a commit",
+        "commit message",
+        "atomic commit"
+      ],
+      "enUsage": "Create a small git commit after each working step so you can roll back easily.",
+      "enUsageRu": "Делай небольшой git commit после каждого рабочего шага, чтобы было легко откатиться.",
+      "enCloze": "Save your staged snapshot to local history with ___.",
+      "related": [
+        "commit",
+        "git-add",
+        "git-push",
+        "git-log"
+      ]
     },
     {
       "id": "commit",
@@ -96,7 +153,22 @@
       "kind": "concept",
       "definition": "сохранённый набор изменений. Его можно сравнить с контрольной точкой, к которой удобно вернуться.",
       "explanation": "Снимок изменений с описанием. Локальный.",
-      "why": "Точка, куда можно вернуться."
+      "why": "Точка, куда можно вернуться.",
+      "enPron": "коми́т · /kəˈmɪt/",
+      "collocations": [
+        "revert a commit",
+        "squash commits",
+        "commit history"
+      ],
+      "enUsage": "Each commit should describe one logical change in the codebase.",
+      "enUsageRu": "Каждый коммит должен описывать одно логическое изменение в кодовой базе.",
+      "enCloze": "A ___ is a saved checkpoint in Git history that you can return to later.",
+      "related": [
+        "git-commit",
+        "git-log",
+        "git-revert",
+        "branch"
+      ]
     },
     {
       "id": "git-push",
@@ -107,7 +179,22 @@
       "explanation": "Отправка коммитов на сервер.",
       "why": "Без пуша работы может не стать. Хотя бы раз в день",
       "example": "git push origin main",
-      "pitfall": "Пушить в main без ветки — Страшно и неоткатываемо. Ветка + PR стоят 2 минут."
+      "pitfall": "Пушить в main без ветки — Страшно и неоткатываемо. Ветка + PR стоят 2 минут.",
+      "enPron": "гит пуш · /ɡɪt pʊʃ/",
+      "collocations": [
+        "push to origin",
+        "push a branch",
+        "force push"
+      ],
+      "enUsage": "Run git push to upload your local commits to GitHub before opening a PR.",
+      "enUsageRu": "Выполни git push, чтобы отправить локальные коммиты на GitHub перед открытием PR.",
+      "enCloze": "Run ___ to send your local commits to the remote repository.",
+      "related": [
+        "remote",
+        "origin",
+        "git-pull",
+        "pull-request"
+      ]
     },
     {
       "id": "git-pull",
@@ -117,7 +204,21 @@
       "definition": "получить изменения из удалённого репозитория и применить их к локальной копии проекта.",
       "explanation": "Забрать изменения с сервера к себе.",
       "why": "Синхронизация. Перед началом работы",
-      "example": "git pull"
+      "example": "git pull",
+      "enPron": "гит пул · /ɡɪt pʊl/",
+      "collocations": [
+        "pull latest changes",
+        "pull from main"
+      ],
+      "enUsage": "Run git pull before starting new work so your local branch is up to date.",
+      "enUsageRu": "Выполни git pull перед началом новой задачи, чтобы твоя локальная ветка была актуальной.",
+      "enCloze": "Run ___ to download and merge the latest changes from GitHub.",
+      "related": [
+        "git-fetch",
+        "git-push",
+        "merge-conflict",
+        "origin"
+      ]
     },
     {
       "id": "git-clone",
@@ -127,7 +228,21 @@
       "definition": "скачать копию удалённого репозитория на компьютер.",
       "explanation": "Скачать репозиторий целиком.",
       "why": "Начало работы на новой машине. Новая машина",
-      "example": "git clone <url>"
+      "example": "git clone <url>",
+      "enPron": "гит кло́ун · /ɡɪt kloʊn/",
+      "collocations": [
+        "clone a repo",
+        "local copy"
+      ],
+      "enUsage": "Use git clone to download the entire repository and its history to your machine.",
+      "enUsageRu": "Используй git clone, чтобы скачать весь репозиторий вместе с историей к себе на компьютер.",
+      "enCloze": "Use ___ to copy an existing remote repository onto your computer.",
+      "related": [
+        "repository",
+        "origin",
+        "remote",
+        "git-pull"
+      ]
     },
     {
       "id": "git-branch",
@@ -137,7 +252,22 @@
       "definition": "посмотреть существующие ветки или создать новую ветку для отдельной задачи.",
       "explanation": "Параллельная линия изменений.",
       "why": "Делать фичу, не ломая рабочую версию. Перед новой фичей и перед слиянием",
-      "example": "git branch feature/login"
+      "example": "git branch feature/login",
+      "enPron": "гит брэнч · /ɡɪt bræntʃ/",
+      "collocations": [
+        "create a branch",
+        "list branches",
+        "delete a branch"
+      ],
+      "enUsage": "Run git branch to see which branch you are currently working on.",
+      "enUsageRu": "Выполни git branch, чтобы посмотреть, на какой ветке ты сейчас работаешь.",
+      "enCloze": "Run ___ to list, create, or delete branches in your repository.",
+      "related": [
+        "branch",
+        "git-switch",
+        "git-checkout",
+        "git-merge"
+      ]
     },
     {
       "id": "branch",
@@ -146,7 +276,22 @@
       "kind": "concept",
       "definition": "отдельная линия разработки. Ветка позволяет экспериментировать, не меняя основную версию проекта.",
       "explanation": "Параллельная линия изменений.",
-      "why": "Делать фичу, не ломая рабочую версию."
+      "why": "Делать фичу, не ломая рабочую версию.",
+      "enPron": "брэнч · /bræntʃ/",
+      "collocations": [
+        "feature branch",
+        "main branch",
+        "merge a branch"
+      ],
+      "enUsage": "Always ask the agent to work in a separate feature branch instead of main.",
+      "enUsageRu": "Всегда проси агента работать в отдельной feature-ветке, а не в main.",
+      "enCloze": "Keep experimental changes isolated in a separate ___ before merging to main.",
+      "related": [
+        "git-branch",
+        "pull-request",
+        "git-merge",
+        "git-worktree"
+      ]
     },
     {
       "id": "git-checkout",
@@ -156,7 +301,21 @@
       "definition": "переключиться на другую ветку или восстановить файл. В современных проектах для переключения часто используют git switch.",
       "explanation": "Переключает ветку или восстанавливает файл",
       "why": "Современный git предпочитает git switch",
-      "example": "git checkout main"
+      "example": "git checkout main",
+      "enPron": "гит чека́ут · /ɡɪt ˈtʃekaʊt/",
+      "collocations": [
+        "checkout a branch",
+        "checkout a commit"
+      ],
+      "enUsage": "Use git checkout -b fix-login to create and switch to a new branch.",
+      "enUsageRu": "Используй git checkout -b fix-login, чтобы создать и переключиться на новую ветку.",
+      "enCloze": "Legacy command ___ switches branches or checks out a specific commit.",
+      "related": [
+        "git-switch",
+        "git-restore",
+        "branch",
+        "git-branch"
+      ]
     },
     {
       "id": "git-merge",
@@ -166,7 +325,22 @@
       "definition": "объединить изменения из одной ветки с другой.",
       "explanation": "Слияние веток.",
       "why": "Фича попала в main. Локальный мердж",
-      "example": "git merge feature/login"
+      "example": "git merge feature/login",
+      "enPron": "гит мёрдж · /ɡɪt mɜːrdʒ/",
+      "collocations": [
+        "merge into main",
+        "clean merge",
+        "merge commit"
+      ],
+      "enUsage": "After tests pass, run git merge to bring the feature branch into main.",
+      "enUsageRu": "После прохождения тестов выполни git merge, чтобы влить ветку фичи в main.",
+      "enCloze": "Use ___ to combine changes from another branch into your current branch.",
+      "related": [
+        "branch",
+        "merge-conflict",
+        "pull-request",
+        "rebase"
+      ]
     },
     {
       "id": "pull-request",
@@ -178,7 +352,22 @@
         "PR"
       ],
       "explanation": "Запрос «влей мою ветку в main».",
-      "why": "Место для ревью и автопроверок."
+      "why": "Место для ревью и автопроверок.",
+      "enPron": "пул рикве́ст · /pʊl rɪˈkwest/",
+      "collocations": [
+        "open a PR",
+        "review a PR",
+        "merge a pull request"
+      ],
+      "enUsage": "Open a pull request so you can inspect the full diff before merging to main.",
+      "enUsageRu": "Открой pull request, чтобы просмотреть весь diff перед слиянием в main.",
+      "enCloze": "Before merging a feature branch into main, open a ___ for code review.",
+      "related": [
+        "branch",
+        "diff",
+        "code-review",
+        "git-merge"
+      ]
     },
     {
       "id": "merge-conflict",
@@ -188,7 +377,21 @@
       "definition": "конфликт слияния. Он возникает, когда Git не может автоматически объединить изменения в одной и той же части файла.",
       "explanation": "Две правки одного места — Git не знает, какую оставить.",
       "why": "Решается вручную.",
-      "pitfall": "Не разобраться с конфликтом слияния — Git не смог объединить правки. Открой файл, выбери версию, закоммити."
+      "pitfall": "Не разобраться с конфликтом слияния — Git не смог объединить правки. Открой файл, выбери версию, закоммити.",
+      "enPron": "мёрдж ко́нфликт · /mɜːrdʒ ˈkɒnflɪkt/",
+      "collocations": [
+        "resolve a merge conflict",
+        "conflict markers"
+      ],
+      "enUsage": "Git paused the merge because two branches edited the same line, causing a merge conflict.",
+      "enUsageRu": "Git приостановил слияние, потому что две ветки изменили одну строку, вызвав merge conflict.",
+      "enCloze": "When two branches edit the same lines differently, Git reports a ___.",
+      "related": [
+        "git-merge",
+        "git-pull",
+        "rebase",
+        "diff"
+      ]
     },
     {
       "id": "prompt",
@@ -198,7 +401,22 @@
       "definition": "инструкция или запрос, который пользователь отправляет AI-агенту.",
       "explanation": "Текст запроса к ИИ.",
       "why": "Главный инструмент: чем точнее, тем меньше переделок.",
-      "pitfall": "Один гигантский промпт — Простыня кода, которую невозможно проверить. Дроби на куски."
+      "pitfall": "Один гигантский промпт — Простыня кода, которую невозможно проверить. Дроби на куски.",
+      "enPron": "промпт · /prɒmpt/",
+      "collocations": [
+        "write a clear prompt",
+        "prompt injection",
+        "refine the prompt"
+      ],
+      "enUsage": "A specific prompt with acceptance criteria beats a vague one-liner every time.",
+      "enUsageRu": "Конкретный промпт с критериями приёмки всегда работает лучше расплывчатой однострочной просьбы.",
+      "enCloze": "Give the AI agent a clear ___ with constraints and expected output.",
+      "related": [
+        "system-prompt",
+        "context",
+        "acceptance-criteria",
+        "few-shot"
+      ]
     },
     {
       "id": "context",
@@ -208,7 +426,22 @@
       "definition": "сведения, доступные агенту: описание задачи, содержимое файлов, правила проекта и история общения.",
       "explanation": "Всё, что модель видит сейчас: промпт, история, файлы, вывод команд.",
       "why": "Модель не помнит проект «вообще» — только то, что приложил.",
-      "pitfall": "Ожидать, что агент всё поймёт без контекста — Агент додумал и сделал не то. Дай файлы, версии и полный текст ошибки."
+      "pitfall": "Ожидать, что агент всё поймёт без контекста — Агент додумал и сделал не то. Дай файлы, версии и полный текст ошибки.",
+      "enPron": "ко́нтекст · /ˈkɒntekst/",
+      "collocations": [
+        "provide context",
+        "out of context",
+        "context pollution"
+      ],
+      "enUsage": "Share the relevant files and error logs so the agent has enough context to fix the bug.",
+      "enUsageRu": "Покажи нужные файлы и логи ошибок, чтобы у агента было достаточно контекста для исправления бага.",
+      "enCloze": "The model guessed wrong because it lacked ___ about the existing API.",
+      "related": [
+        "context-window",
+        "context-rot",
+        "prompt",
+        "codebase"
+      ]
     },
     {
       "id": "codebase",
@@ -217,7 +450,22 @@
       "kind": "concept",
       "definition": "весь код проекта вместе с его папками и файлами.",
       "explanation": "Весь код проекта вместе с его папками и файлами.",
-      "why": "Именно её агент читает — подавай выборочно."
+      "why": "Именно её агент читает — подавай выборочно.",
+      "enPron": "ко́удбэйс · /ˈkoʊdbeɪs/",
+      "collocations": [
+        "explore the codebase",
+        "existing codebase",
+        "legacy codebase"
+      ],
+      "enUsage": "Ask the agent to inspect the existing codebase before inventing a new pattern.",
+      "enUsageRu": "Попроси агента изучить существующую кодовую базу, прежде чем придумывать новый паттерн.",
+      "enCloze": "Follow the conventions already used across the ___.",
+      "related": [
+        "repository",
+        "workspace",
+        "refactor",
+        "technical-debt"
+      ]
     },
     {
       "id": "repository",
@@ -229,7 +477,22 @@
         "repo"
       ],
       "explanation": "Папка проекта под наблюдением Git (внутри скрытая .git).",
-      "why": "Один проект = один репозиторий."
+      "why": "Один проект = один репозиторий.",
+      "enPron": "рипо́зитори / ри́по · /rɪˈpɒzɪtəri/",
+      "collocations": [
+        "clone a repo",
+        "remote repository",
+        "monorepo"
+      ],
+      "enUsage": "Keep documentation, code, and tests together in the same repository.",
+      "enUsageRu": "Храни документацию, код и тесты вместе в одном репозитории.",
+      "enCloze": "Push your local branch to the GitHub ___ before sharing the link.",
+      "related": [
+        "git-init",
+        "git-clone",
+        "codebase",
+        "remote"
+      ]
     },
     {
       "id": "workspace",
@@ -238,7 +501,22 @@
       "kind": "concept",
       "definition": "рабочая область, в которой агент или разработчик просматривает и изменяет файлы проекта.",
       "explanation": "Рабочая область, в которой агент или разработчик просматривает и изменяет файлы проекта.",
-      "why": "«Меняй только файлы в этой папке» — точная рамка."
+      "why": "«Меняй только файлы в этой папке» — точная рамка.",
+      "enPron": "уо́ркспэйс · /ˈwɜːrkspeɪs/",
+      "collocations": [
+        "open workspace",
+        "workspace root",
+        "clean workspace"
+      ],
+      "enUsage": "Make sure the agent only edits files inside your active project workspace.",
+      "enUsageRu": "Убедись, что агент редактирует файлы только внутри активной рабочей папки проекта.",
+      "enCloze": "Your IDE opens the project folder as an active ___.",
+      "related": [
+        "codebase",
+        "working-tree",
+        "repository",
+        "git-worktree"
+      ]
     },
     {
       "id": "scaffold",
@@ -247,7 +525,21 @@
       "kind": "concept",
       "definition": "начальная структура приложения, например папки, конфигурация и стартовые файлы.",
       "explanation": "Начальная структура приложения: папки, конфигурация, стартовые файлы.",
-      "why": "Проект создаётся за минуту и сразу запускается."
+      "why": "Проект создаётся за минуту и сразу запускается.",
+      "enPron": "скэ́фолд · /ˈskæfoʊld/",
+      "collocations": [
+        "scaffold a project",
+        "project scaffolding"
+      ],
+      "enUsage": "Let's scaffold the basic folder structure first, then implement one feature at a time.",
+      "enUsageRu": "Давай сначала создадим базовый каркас папок, а потом реализуем по одной фиче за раз.",
+      "enCloze": "Use the CLI to ___ a starter project layout in seconds.",
+      "related": [
+        "boilerplate",
+        "code-generation",
+        "spec-driven",
+        "workspace"
+      ]
     },
     {
       "id": "boilerplate",
@@ -256,7 +548,21 @@
       "kind": "concept",
       "definition": "повторяющийся стартовый код, который нужен для запуска или настройки проекта.",
       "explanation": "Повторяющийся стартовый код, который нужен для запуска или настройки проекта.",
-      "why": "Не пиши руками то, что генерируется одной командой."
+      "why": "Не пиши руками то, что генерируется одной командой.",
+      "enPron": "бо́йлерплэйт · /ˈbɔɪlərpleɪt/",
+      "collocations": [
+        "reduce boilerplate",
+        "boilerplate code"
+      ],
+      "enUsage": "AI agents are great at writing repetitive boilerplate, so you can focus on business logic.",
+      "enUsageRu": "AI-агенты отлично пишут однотипный шаблонный код, чтобы ты мог сосредоточиться на бизнес-логике.",
+      "enCloze": "Avoid copying ___ code when a small shared helper can do the job.",
+      "related": [
+        "scaffold",
+        "refactor",
+        "code-generation",
+        "technical-debt"
+      ]
     },
     {
       "id": "refactor",
@@ -265,7 +571,22 @@
       "kind": "concept",
       "definition": "изменить внутреннюю структуру кода, стараясь не менять его поведение.",
       "explanation": "Улучшение кода без изменения поведения.",
-      "why": "Делай отдельным коммитом."
+      "why": "Делай отдельным коммитом.",
+      "enPron": "рифэ́ктор · /ˌriːˈfæktər/",
+      "collocations": [
+        "refactor safely",
+        "extract a function",
+        "no-behavior-change refactor"
+      ],
+      "enUsage": "Refactor the payment module for readability without changing its external behavior.",
+      "enUsageRu": "Отрефактори модуль оплаты ради читаемости, не меняя его внешнее поведение.",
+      "enCloze": "Let's ___ this messy function into smaller parts while keeping all tests green.",
+      "related": [
+        "technical-debt",
+        "regression",
+        "unit-test",
+        "diff"
+      ]
     },
     {
       "id": "bug",
@@ -274,7 +595,22 @@
       "kind": "concept",
       "definition": "ошибка, из-за которой программа работает неправильно или не так, как ожидалось.",
       "explanation": "Ошибка в поведении программы.",
-      "why": "То, что чинишь."
+      "why": "То, что чинишь.",
+      "enPron": "баг · /bʌɡ/",
+      "collocations": [
+        "fix a bug",
+        "reproduce a bug",
+        "bug report"
+      ],
+      "enUsage": "Don't patch the symptom — find why the bug happens in the first place.",
+      "enUsageRu": "Не латай симптом — найди, почему баг вообще возникает.",
+      "enCloze": "We found a ___ where submitting an empty form crashes the page.",
+      "related": [
+        "debug",
+        "reproduce-the-bug",
+        "root-cause",
+        "regression"
+      ]
     },
     {
       "id": "debug",
@@ -284,7 +620,22 @@
       "definition": "искать причину ошибки и исправлять её.",
       "explanation": "Искать причину ошибки и исправлять её.",
       "why": "Отличить «что сломалось» от «почему сломалось».",
-      "pitfall": "Чинить симптом, а не причину — Ошибка вернулась на следующий день. Ищи первопричину: стек-трейс, логи, воспроизведение."
+      "pitfall": "Чинить симптом, а не причину — Ошибка вернулась на следующий день. Ищи первопричину: стек-трейс, логи, воспроизведение.",
+      "enPron": "диба́г · /diːˈbʌɡ/",
+      "collocations": [
+        "debug an issue",
+        "debug logs",
+        "step-by-step debugging"
+      ],
+      "enUsage": "Add temporary logs or a breakpoint to debug why the state resets on reload.",
+      "enUsageRu": "Добавь временные логи или точку останова, чтобы отладить, почему состояние сбрасывается при перезагрузке.",
+      "enCloze": "Use console logs and breakpoints to ___ the failing request.",
+      "related": [
+        "bug",
+        "breakpoint",
+        "logs",
+        "stack-trace"
+      ]
     },
     {
       "id": "diff",
@@ -294,7 +645,22 @@
       "definition": "сравнение версий файла или проекта, показывающее добавленные и удалённые строки.",
       "explanation": "Построчный показ изменений: + добавлено, − удалено.",
       "why": "Главный навык ревью.",
-      "pitfall": "Не читать дифф — В код попадает лишнее. git diff перед каждым коммитом."
+      "pitfall": "Не читать дифф — В код попадает лишнее. git diff перед каждым коммитом.",
+      "enPron": "диф · /dɪf/",
+      "collocations": [
+        "review the diff",
+        "minimal diff",
+        "check git diff"
+      ],
+      "enUsage": "Show me the diff before committing so I can verify no unrelated files were touched.",
+      "enUsageRu": "Покажи мне diff перед коммитом, чтобы я убедился, что лишние файлы не затронуты.",
+      "enCloze": "Inspect the ___ to see exactly which lines were added or removed.",
+      "related": [
+        "git-diff",
+        "patch",
+        "code-review",
+        "pull-request"
+      ]
     },
     {
       "id": "patch",
@@ -303,7 +669,22 @@
       "kind": "concept",
       "definition": "набор изменений, который можно применить к файлам.",
       "explanation": "Набор изменений текстом.",
-      "why": "Так ИИ отдаёт правки."
+      "why": "Так ИИ отдаёт правки.",
+      "enPron": "пэтч · /pætʃ/",
+      "collocations": [
+        "apply a patch",
+        "hotfix patch",
+        "minimal patch"
+      ],
+      "enUsage": "Propose a minimal patch that fixes the null check without rewriting the whole file.",
+      "enUsageRu": "Предложи минимальный патч, который чинит проверку на null без переписывания всего файла.",
+      "enCloze": "Apply a small ___ to fix the crash rather than rewriting the module.",
+      "related": [
+        "diff",
+        "bug",
+        "rollback",
+        "scope-creep"
+      ]
     },
     {
       "id": "terminal",
@@ -312,7 +693,22 @@
       "kind": "concept",
       "definition": "текстовое окно для запуска команд и программ.",
       "explanation": "Текстовое окно для запуска команд и программ.",
-      "why": "Здесь запускается всё: сборка, тесты, деплой."
+      "why": "Здесь запускается всё: сборка, тесты, деплой.",
+      "enPron": "тё́рминал · /ˈtɜːrmɪnəl/",
+      "collocations": [
+        "open the terminal",
+        "run in terminal",
+        "terminal output"
+      ],
+      "enUsage": "Paste the exact terminal output into the chat instead of describing the error from memory.",
+      "enUsageRu": "Вставь точный вывод терминала в чат вместо того, чтобы описывать ошибку по памяти.",
+      "enCloze": "Copy the full error message from the ___ so the agent can diagnose it.",
+      "related": [
+        "cli",
+        "logs",
+        "npm-run-dev",
+        "dry-run"
+      ]
     },
     {
       "id": "cli",
@@ -321,7 +717,22 @@
       "kind": "concept",
       "definition": "интерфейс командной строки, где пользователь управляет программой с помощью команд.",
       "explanation": "Интерфейс командной строки, где пользователь управляет программой с помощью команд.",
-      "why": "Git, npm, pytest — всё, что ты запускаешь руками."
+      "why": "Git, npm, pytest — всё, что ты запускаешь руками.",
+      "enPron": "си-эл-а́й · /ˌsiː el ˈaɪ/",
+      "collocations": [
+        "CLI tool",
+        "CLI flags",
+        "run via CLI"
+      ],
+      "enUsage": "Most Git, build, and deployment tasks are faster and more reliable through the CLI.",
+      "enUsageRu": "Большинство задач с Git, сборкой и деплоем быстрее и надёжнее делать через CLI.",
+      "enCloze": "You can automate the export using the project's ___ instead of clicking in the UI.",
+      "related": [
+        "terminal",
+        "package-manager",
+        "dry-run",
+        "ci-cd"
+      ]
     },
     {
       "id": "dependency",
@@ -331,7 +742,22 @@
       "definition": "внешняя библиотека или пакет, от которого зависит проект.",
       "explanation": "Внешняя библиотека или пакет, от которого зависит проект.",
       "why": "Новая зависимость — только с объяснением.",
-      "pitfall": "Поверить, что пакет существует — ИИ «вспомнил» несуществующий пакет. Проверь имя в npm или PyPI до установки."
+      "pitfall": "Поверить, что пакет существует — ИИ «вспомнил» несуществующий пакет. Проверь имя в npm или PyPI до установки.",
+      "enPron": "дипе́нденси · /dɪˈpendənsi/",
+      "collocations": [
+        "add a dependency",
+        "dev dependency",
+        "dependency conflict"
+      ],
+      "enUsage": "Do not install a new dependency when a 10-line built-in solution works.",
+      "enUsageRu": "Не ставь новую зависимость, если задачу решает встроенный код на 10 строк.",
+      "enCloze": "Check package.json before adding another external ___.",
+      "related": [
+        "package-manager",
+        "npm-install",
+        "build",
+        "technical-debt"
+      ]
     },
     {
       "id": "package-manager",
@@ -341,7 +767,22 @@
       "definition": "инструмент для установки и обновления зависимостей. Примеры: npm, pnpm, yarn.",
       "explanation": "Инструмент для установки и обновления зависимостей: npm, pnpm, yarn.",
       "why": "Один lockfile — одинаковая сборка у всех.",
-      "pitfall": "Поверить, что пакет существует — ИИ «вспомнил» несуществующий пакет. Проверь имя в npm или PyPI до установки."
+      "pitfall": "Поверить, что пакет существует — ИИ «вспомнил» несуществующий пакет. Проверь имя в npm или PyPI до установки.",
+      "enPron": "пэ́кидж мэ́ниджер · /ˈpækɪdʒ ˈmænɪdʒər/",
+      "collocations": [
+        "lockfile",
+        "install packages",
+        "pnpm / npm / pip"
+      ],
+      "enUsage": "Stick to one package manager per project so lockfiles don't conflict.",
+      "enUsageRu": "Используй один пакетный менеджер в проекте, чтобы lock-файлы не конфликтовали.",
+      "enCloze": "pnpm and pip are examples of a ___ that installs and tracks libraries.",
+      "related": [
+        "dependency",
+        "npm-install",
+        "npm-run-dev",
+        "cli"
+      ]
     },
     {
       "id": "npm-install",
@@ -352,7 +793,21 @@
       "explanation": "Устанавливает зависимости проекта, указанные в его настройках.",
       "why": "Первый шаг после клона репозитория.",
       "example": "npm install",
-      "pitfall": "Поверить, что пакет существует — ИИ «вспомнил» несуществующий пакет. Проверь имя в npm или PyPI до установки."
+      "pitfall": "Поверить, что пакет существует — ИИ «вспомнил» несуществующий пакет. Проверь имя в npm или PyPI до установки.",
+      "enPron": "эн-пи-эм инсто́л · /ˌen piː ˈem ɪnˈstɔːl/",
+      "collocations": [
+        "install dependencies",
+        "clean install"
+      ],
+      "enUsage": "After cloning a JS repository, run npm install (or pnpm install) to fetch its packages.",
+      "enUsageRu": "После клонирования JS-репозитория выполни npm install (или pnpm install), чтобы скачать пакеты.",
+      "enCloze": "Run ___ right after cloning to download all packages listed in package.json.",
+      "related": [
+        "package-manager",
+        "dependency",
+        "npm-run-dev",
+        "git-clone"
+      ]
     },
     {
       "id": "npm-run-dev",
@@ -362,7 +817,21 @@
       "definition": "запустить проект в режиме разработки, если такая команда настроена.",
       "explanation": "Запускает проект в режиме разработки, если такая команда настроена.",
       "why": "Способ увидеть результат правки сразу.",
-      "example": "npm run dev"
+      "example": "npm run dev",
+      "enPron": "эн-пи-эм ран дэв · /ˌen piː ˈem rʌn dev/",
+      "collocations": [
+        "start dev server",
+        "local preview"
+      ],
+      "enUsage": "Run npm run dev to launch the local development server with hot reload.",
+      "enUsageRu": "Запусти npm run dev, чтобы поднять локальный сервер разработки с автоперезагрузкой.",
+      "enCloze": "Start the local development server by running ___.",
+      "related": [
+        "hot-reload",
+        "development",
+        "build",
+        "terminal"
+      ]
     },
     {
       "id": "build",
@@ -371,7 +840,22 @@
       "kind": "concept",
       "definition": "собрать приложение в подготовленную для запуска или публикации версию.",
       "explanation": "Итоговые файлы, которые уезжают на сервер.",
-      "why": "То, что реально работает у людей."
+      "why": "То, что реально работает у людей.",
+      "enPron": "билд · /bɪld/",
+      "collocations": [
+        "production build",
+        "break the build",
+        "build fails"
+      ],
+      "enUsage": "Run the build locally before pushing to make sure TypeScript and bundling succeed.",
+      "enUsageRu": "Запусти сборку локально перед пушем, чтобы убедиться, что TypeScript и бандлинг проходят.",
+      "enCloze": "Never merge a PR if the production ___ fails.",
+      "related": [
+        "compile-error",
+        "deploy",
+        "ci-cd",
+        "type-check"
+      ]
     },
     {
       "id": "deploy",
@@ -380,7 +864,22 @@
       "kind": "concept",
       "definition": "разместить приложение на сервере или платформе, чтобы им могли пользоваться другие люди.",
       "explanation": "Выкладка новой версии на сервер.",
-      "why": "Код попал к пользователям."
+      "why": "Код попал к пользователям.",
+      "enPron": "дипло́й · /dɪˈplɔɪ/",
+      "collocations": [
+        "deploy to production",
+        "zero-downtime deploy",
+        "deploy preview"
+      ],
+      "enUsage": "Test on staging first, then deploy to production once all checks pass.",
+      "enUsageRu": "Сначала проверь на staging, а затем деплой в production, когда все проверки пройдут.",
+      "enCloze": "After verifying the build on staging, we are ready to ___ to production.",
+      "related": [
+        "hosting",
+        "staging",
+        "production",
+        "rollback"
+      ]
     },
     {
       "id": "test",
@@ -388,7 +887,23 @@
       "category": "verify",
       "kind": "concept",
       "definition": "автоматическая проверка того, что отдельные части программы работают ожидаемым образом.",
-      "pitfall": "«Работает у меня» без тестов — Регрессии на каждом шаге. Начни с одного теста на главную функцию."
+      "pitfall": "«Работает у меня» без тестов — Регрессии на каждом шаге. Начни с одного теста на главную функцию.",
+      "enPron": "тест · /test/",
+      "collocations": [
+        "run tests",
+        "passing test",
+        "failing test",
+        "write a test"
+      ],
+      "enUsage": "Run the test suite after every change and report which tests passed or failed.",
+      "enUsageRu": "Запускай набор тестов после каждого изменения и сообщай, какие прошли, а какие упали.",
+      "enCloze": "Add an automated ___ so this bug can never silently come back.",
+      "related": [
+        "unit-test",
+        "integration-test",
+        "end-to-end-test",
+        "regression"
+      ]
     },
     {
       "id": "unit-test",
@@ -397,7 +912,21 @@
       "kind": "concept",
       "definition": "тест одной небольшой части кода, например функции.",
       "explanation": "Проверяет одну маленькую функцию.",
-      "why": "Быстрый и точный."
+      "why": "Быстрый и точный.",
+      "enPron": "ю́нит тест · /ˈjuːnɪt test/",
+      "collocations": [
+        "unit test coverage",
+        "isolated unit test"
+      ],
+      "enUsage": "Write a unit test for the discount calculator covering zero, negative, and max values.",
+      "enUsageRu": "Напиши юнит-тест для калькулятора скидок, покрывающий ноль, отрицательные и максимальные значения.",
+      "enCloze": "A ___ checks a single function in isolation without hitting a real database.",
+      "related": [
+        "test",
+        "mock",
+        "edge-case",
+        "integration-test"
+      ]
     },
     {
       "id": "integration-test",
@@ -406,7 +935,21 @@
       "kind": "concept",
       "definition": "проверка взаимодействия нескольких частей приложения.",
       "explanation": "Проверяет несколько частей вместе: код + БД + API.",
-      "why": "Ловит стыки."
+      "why": "Ловит стыки.",
+      "enPron": "интигрэ́йшн тест · /ˌɪntɪˈɡreɪʃən test/",
+      "collocations": [
+        "API integration test",
+        "test the integration"
+      ],
+      "enUsage": "Our unit tests passed, but an integration test caught the mismatch between API and DB.",
+      "enUsageRu": "Наши юнит-тесты прошли, но интеграционный тест поймал несовпадение между API и БД.",
+      "enCloze": "An ___ verifies that multiple modules or services work together correctly.",
+      "related": [
+        "unit-test",
+        "end-to-end-test",
+        "api",
+        "database"
+      ]
     },
     {
       "id": "lint",
@@ -415,7 +958,22 @@
       "kind": "concept",
       "definition": "автоматическая проверка кода на распространённые ошибки и несогласованный стиль.",
       "explanation": "Проверяет стиль и подозрительный код (ESLint, Ruff).",
-      "why": "Дешёвый способ поймать глупости."
+      "why": "Дешёвый способ поймать глупости.",
+      "enPron": "линт · /lɪnt/",
+      "collocations": [
+        "run the linter",
+        "lint errors",
+        "fix lint warnings"
+      ],
+      "enUsage": "Run lint before committing to catch unused variables and formatting inconsistencies.",
+      "enUsageRu": "Запусти линтер перед коммитом, чтобы поймать неиспользуемые переменные и ошибки стиля.",
+      "enCloze": "Run ___ to automatically flag code style issues and suspicious patterns.",
+      "related": [
+        "type-check",
+        "code-review",
+        "ci-cd",
+        "build"
+      ]
     },
     {
       "id": "type-check",
@@ -424,7 +982,21 @@
       "kind": "concept",
       "definition": "проверка соответствия кода правилам системы типов.",
       "explanation": "Проверка соответствия кода правилам системы типов.",
-      "why": "Ловит ошибку типа ещё до запуска."
+      "why": "Ловит ошибку типа ещё до запуска.",
+      "enPron": "тайп чек · /taɪp tʃek/",
+      "collocations": [
+        "run type check",
+        "strict type checking"
+      ],
+      "enUsage": "Type check caught a missing null guard before the code ever ran in the browser.",
+      "enUsageRu": "Проверка типов поймала отсутствие проверки на null ещё до запуска кода в браузере.",
+      "enCloze": "Run ___ to verify that variables and function arguments match expected types.",
+      "related": [
+        "type-error",
+        "compile-error",
+        "lint",
+        "build"
+      ]
     },
     {
       "id": "runtime-error",
@@ -433,7 +1005,21 @@
       "kind": "concept",
       "definition": "ошибка, которая появляется во время выполнения программы.",
       "explanation": "Ошибка, которая появляется уже во время работы программы.",
-      "why": "Читай стек-трейс, а не гадай по симптому."
+      "why": "Читай стек-трейс, а не гадай по симптому.",
+      "enPron": "ра́нтайм э́рор · /ˈrʌntaɪm ˈerər/",
+      "collocations": [
+        "throw a runtime error",
+        "uncaught runtime exception"
+      ],
+      "enUsage": "The code compiled cleanly, but threw a runtime error when the API returned null.",
+      "enUsageRu": "Код скомпилировался чисто, но выбросил ошибку времени выполнения, когда API вернул null.",
+      "enCloze": "A crash that happens only while the app is executing is a ___.",
+      "related": [
+        "compile-error",
+        "console-error",
+        "stack-trace",
+        "edge-case"
+      ]
     },
     {
       "id": "logs",
@@ -442,7 +1028,22 @@
       "kind": "concept",
       "definition": "записи о работе приложения. По ним часто ищут причину сбоя.",
       "explanation": "Записи о работе приложения. По ним часто ищут причину сбоя.",
-      "why": "Прикладывай логи целиком, а не одно последнее предложение."
+      "why": "Прикладывай логи целиком, а не одно последнее предложение.",
+      "enPron": "логз · /lɒɡz/",
+      "collocations": [
+        "check the logs",
+        "server logs",
+        "error logs"
+      ],
+      "enUsage": "Inspect the server logs first instead of guessing why the request timed out.",
+      "enUsageRu": "Сначала посмотри серверные логи вместо того, чтобы гадать, почему запрос упал по таймауту.",
+      "enCloze": "Check the application ___ to see what happened right before the crash.",
+      "related": [
+        "debug",
+        "stack-trace",
+        "console-error",
+        "production"
+      ]
     },
     {
       "id": "reproduce-the-bug",
@@ -451,7 +1052,21 @@
       "kind": "concept",
       "definition": "повторить действия, при которых возникает ошибка.",
       "explanation": "Повторить действия, при которых возникает ошибка.",
-      "why": "Шаги воспроизведения — половина решения."
+      "why": "Шаги воспроизведения — половина решения.",
+      "enPron": "рипродью́с зэ баг · /ˌriːprəˈdjuːs ðə bʌɡ/",
+      "collocations": [
+        "reliably reproduce",
+        "can't reproduce"
+      ],
+      "enUsage": "Reproduce the bug locally first; if you can't trigger it, you can't prove you fixed it.",
+      "enUsageRu": "Сначала воспроизведи баг локально; если не можешь его вызвать, не сможешь доказать исправление.",
+      "enCloze": "Before changing any code, try to ___ with the exact same inputs.",
+      "related": [
+        "reproduction-steps",
+        "bug",
+        "root-cause",
+        "expected-behavior"
+      ]
     },
     {
       "id": "expected-behavior",
@@ -460,7 +1075,21 @@
       "kind": "concept",
       "definition": "ожидаемое поведение программы.",
       "explanation": "Как программа должна работать по замыслу.",
-      "why": "Напиши это до фикса — иначе чинишь не то."
+      "why": "Напиши это до фикса — иначе чинишь не то.",
+      "enPron": "икспе́ктид бихэ́йвьёр · /ɪkˈspektɪd bɪˈheɪvjər/",
+      "collocations": [
+        "expected vs actual behavior",
+        "define expected behavior"
+      ],
+      "enUsage": "In every bug report, clearly state both the actual result and the expected behavior.",
+      "enUsageRu": "В каждом баг-репорте чётко указывай и фактический результат, и ожидаемое поведение.",
+      "enCloze": "Compare the actual output against the ___ described in the spec.",
+      "related": [
+        "acceptance-criteria",
+        "reproduction-steps",
+        "edge-case",
+        "bug"
+      ]
     },
     {
       "id": "edge-case",
@@ -469,7 +1098,22 @@
       "kind": "concept",
       "definition": "необычная или пограничная ситуация, которую тоже нужно обработать.",
       "explanation": "Необычная или пограничная ситуация, которую тоже нужно обработать.",
-      "why": "Пустой ввод, ноль, очень длинный текст."
+      "why": "Пустой ввод, ноль, очень длинный текст.",
+      "enPron": "эдж кэйс · /edʒ keɪs/",
+      "collocations": [
+        "handle edge cases",
+        "corner case",
+        "boundary input"
+      ],
+      "enUsage": "Test edge cases like empty strings, huge numbers, and offline mode.",
+      "enUsageRu": "Проверь граничные случаи вроде пустых строк, огромных чисел и офлайн-режима.",
+      "enCloze": "An empty list or a leap-year date is a classic ___ that breaks naive code.",
+      "related": [
+        "unit-test",
+        "expected-behavior",
+        "runtime-error",
+        "fallback"
+      ]
     },
     {
       "id": "git-log",
@@ -479,7 +1123,21 @@
       "definition": "показать историю коммитов. Удобно посмотреть, какие изменения сохранялись раньше.",
       "explanation": "История коммитов списком",
       "why": "Понять, что было",
-      "example": "git log --oneline  ·  git log --graph --oneline"
+      "example": "git log --oneline  ·  git log --graph --oneline",
+      "enPron": "гит лог · /ɡɪt lɒɡ/",
+      "collocations": [
+        "git log --oneline",
+        "inspect commit history"
+      ],
+      "enUsage": "Run git log --oneline -n 10 to quickly see the last ten commits.",
+      "enUsageRu": "Выполни git log --oneline -n 10, чтобы быстро увидеть последние десять коммитов.",
+      "enCloze": "Use ___ to browse the chronological history of commits.",
+      "related": [
+        "commit",
+        "git-diff",
+        "git-revert",
+        "git-cherry-pick"
+      ]
     },
     {
       "id": "git-diff",
@@ -490,7 +1148,21 @@
       "explanation": "Сами изменения построчно",
       "why": "Всегда перед add",
       "example": "git diff",
-      "pitfall": "Не читать дифф — В код попадает лишнее. git diff перед каждым коммитом."
+      "pitfall": "Не читать дифф — В код попадает лишнее. git diff перед каждым коммитом.",
+      "enPron": "гит диф · /ɡɪt dɪf/",
+      "collocations": [
+        "git diff --staged",
+        "review git diff"
+      ],
+      "enUsage": "Run git diff before committing to catch stray debug logs or unintended edits.",
+      "enUsageRu": "Выполни git diff перед коммитом, чтобы поймать забытые логи или случайные правки.",
+      "enCloze": "Run ___ to see line-by-line changes in your working tree.",
+      "related": [
+        "diff",
+        "git-status",
+        "unstaged-changes",
+        "staged-changes"
+      ]
     },
     {
       "id": "git-stash",
@@ -500,7 +1172,21 @@
       "definition": "временно убрать незакоммиченные изменения, чтобы позже вернуться к ним.",
       "explanation": "Временно убрать незакоммиченные правки «в карман».",
       "why": "Срочно переключиться, не коммитя сырое. Срочно переключиться",
-      "example": "git stash"
+      "example": "git stash",
+      "enPron": "гит стэш · /ɡɪt stæʃ/",
+      "collocations": [
+        "stash local changes",
+        "temporary stash"
+      ],
+      "enUsage": "Run git stash to temporarily shelve your unfinished edits before switching branches.",
+      "enUsageRu": "Выполни git stash, чтобы временно отложить незаконченные правки перед переключением ветки.",
+      "enCloze": "Use ___ to safely put aside uncommitted work without making a commit.",
+      "related": [
+        "git-stash-pop",
+        "working-tree",
+        "git-switch",
+        "unstaged-changes"
+      ]
     },
     {
       "id": "git-stash-pop",
@@ -510,7 +1196,21 @@
       "definition": "вернуть последние временно убранные изменения.",
       "explanation": "Возвращает последние спрятанные изменения",
       "why": "После срочного переключения ветки",
-      "example": "git stash pop"
+      "example": "git stash pop",
+      "enPron": "гит стэш поп · /ɡɪt stæʃ pɒp/",
+      "collocations": [
+        "pop the stash",
+        "restore stashed work"
+      ],
+      "enUsage": "Once you're back on your feature branch, run git stash pop to bring your edits back.",
+      "enUsageRu": "Когда вернёшься на свою ветку фичи, выполни git stash pop, чтобы вернуть отложенные правки.",
+      "enCloze": "Run ___ to reapply your most recently stashed changes and remove them from the stash.",
+      "related": [
+        "git-stash",
+        "working-tree",
+        "merge-conflict",
+        "git-status"
+      ]
     },
     {
       "id": "git-revert",
@@ -520,7 +1220,21 @@
       "definition": "создать новый коммит, который отменяет изменения выбранного предыдущего коммита. Обычно это безопаснее для общей ветки, чем переписывать историю.",
       "explanation": "Новый коммит, отменяющий предыдущий.",
       "why": "Безопасная отмена в общей ветке. Уже запушил",
-      "example": "git revert <хеш>"
+      "example": "git revert <хеш>",
+      "enPron": "гит ривё́рт · /ɡɪt rɪˈvɜːrt/",
+      "collocations": [
+        "revert a commit",
+        "safe rollback"
+      ],
+      "enUsage": "Use git revert on shared branches because it undoes changes via a new commit without rewriting history.",
+      "enUsageRu": "Используй git revert на общих ветках, так как он отменяет изменения новым коммитом без перезаписи истории.",
+      "enCloze": "On a shared main branch, undo a bad commit safely using ___.",
+      "related": [
+        "rollback",
+        "git-reset",
+        "commit",
+        "git-log"
+      ]
     },
     {
       "id": "git-reset",
@@ -531,7 +1245,22 @@
       "explanation": "Переставить ветку или индекс назад.",
       "why": "Опасно: можно потерять работу. Плохое сообщение, не пушил",
       "example": "git reset --soft HEAD~1",
-      "pitfall": "Сделать git reset и потерять работу — Часть вариантов reset удаляет незакоммиченные правки. Перед reset — git status и git diff."
+      "pitfall": "Сделать git reset и потерять работу — Часть вариантов reset удаляет незакоммиченные правки. Перед reset — git status и git diff.",
+      "enPron": "гит рисэ́т · /ɡɪt ˌriːˈset/",
+      "collocations": [
+        "soft reset",
+        "hard reset",
+        "unstage files"
+      ],
+      "enUsage": "Be careful with git reset --hard: it permanently discards uncommitted local changes.",
+      "enUsageRu": "Осторожнее с git reset --hard: он безвозвратно удаляет незакоммиченные локальные изменения.",
+      "enCloze": "Use ___ to move the branch pointer back or unstage changes locally.",
+      "related": [
+        "git-revert",
+        "git-restore",
+        "staged-changes",
+        "working-tree"
+      ]
     },
     {
       "id": "git-restore",
@@ -541,7 +1270,21 @@
       "definition": "вернуть файл к состоянию из последнего коммита. Незакоммиченные изменения в этом файле могут быть потеряны.",
       "explanation": "Отменяет незакоммиченные правки",
       "why": "Испортил файл",
-      "example": "git restore <файл>  ·  git restore --staged <файл>"
+      "example": "git restore <файл>  ·  git restore --staged <файл>",
+      "enPron": "гит ристо́р · /ɡɪt rɪˈstɔːr/",
+      "collocations": [
+        "restore a file",
+        "discard local edits"
+      ],
+      "enUsage": "Run git restore styles.css to throw away accidental edits in that single file.",
+      "enUsageRu": "Выполни git restore styles.css, чтобы отменить случайные правки в этом конкретном файле.",
+      "enCloze": "Use ___ to discard unstaged edits in a specific file.",
+      "related": [
+        "git-reset",
+        "unstaged-changes",
+        "working-tree",
+        "git-checkout"
+      ]
     },
     {
       "id": "git-fetch",
@@ -551,7 +1294,21 @@
       "definition": "получить сведения об изменениях в удалённом репозитории, не объединяя их с текущей веткой.",
       "explanation": "Узнаёт, что изменилось на сервере, ничего не сливая",
       "why": "Хочешь посмотреть чужие изменения до pull",
-      "example": "git fetch"
+      "example": "git fetch",
+      "enPron": "гит фетч · /ɡɪt fetʃ/",
+      "collocations": [
+        "fetch from origin",
+        "fetch without merging"
+      ],
+      "enUsage": "Run git fetch to see what changed on GitHub without touching your local working files.",
+      "enUsageRu": "Выполни git fetch, чтобы увидеть изменения на GitHub, не трогая локальные рабочие файлы.",
+      "enCloze": "Unlike pull, ___ downloads remote updates without merging them into your branch.",
+      "related": [
+        "git-pull",
+        "remote",
+        "origin",
+        "git-merge"
+      ]
     },
     {
       "id": "git-switch",
@@ -561,7 +1318,21 @@
       "definition": "переключиться на другую ветку или создать новую.",
       "explanation": "Создаёт ветку и переключает на неё",
       "why": "Новая фича",
-      "example": "git switch -c feature/x  ·  git switch main"
+      "example": "git switch -c feature/x  ·  git switch main",
+      "enPron": "гит свитч · /ɡɪt swɪtʃ/",
+      "collocations": [
+        "switch branches",
+        "git switch -c"
+      ],
+      "enUsage": "Use git switch -c feat/english-mode to create and jump to a new branch cleanly.",
+      "enUsageRu": "Используй git switch -c feat/english-mode, чтобы создать и перейти на новую ветку.",
+      "enCloze": "The modern command to move between branches is ___.",
+      "related": [
+        "git-checkout",
+        "git-branch",
+        "branch",
+        "git-stash"
+      ]
     },
     {
       "id": "git-cherry-pick",
@@ -571,7 +1342,21 @@
       "definition": "применить выбранный коммит из другой ветки к текущей.",
       "explanation": "Переносит один коммит из другой ветки",
       "why": "Взять одну правку, а не всю ветку",
-      "example": "git cherry-pick <хеш>"
+      "example": "git cherry-pick <хеш>",
+      "enPron": "гит че́ри пик · /ɡɪt ˈtʃeri pɪk/",
+      "collocations": [
+        "cherry-pick a hotfix",
+        "port a commit"
+      ],
+      "enUsage": "Use git cherry-pick to copy one urgent bugfix commit onto the release branch.",
+      "enUsageRu": "Используй git cherry-pick, чтобы перенести один срочный коммит с фиксом на релизную ветку.",
+      "enCloze": "Copy a single specific commit from another branch using ___.",
+      "related": [
+        "commit",
+        "git-log",
+        "git-merge",
+        "branch"
+      ]
     },
     {
       "id": "working-tree",
@@ -580,7 +1365,21 @@
       "kind": "concept",
       "definition": "текущее состояние файлов проекта на компьютере.",
       "explanation": "Текущее состояние файлов проекта на компьютере.",
-      "why": "Понять, где ты находишься: в папке, в индексе или в истории."
+      "why": "Понять, где ты находишься: в папке, в индексе или в истории.",
+      "enPron": "уо́ркинг три · /ˈwɜːrkɪŋ triː/",
+      "collocations": [
+        "clean working tree",
+        "dirty working tree"
+      ],
+      "enUsage": "Make sure you have a clean working tree before pulling or rebasing.",
+      "enUsageRu": "Убедись, что у тебя чистое рабочее дерево, прежде чем делать pull или rebase.",
+      "enCloze": "The files currently checked out on your disk make up the ___.",
+      "related": [
+        "git-status",
+        "unstaged-changes",
+        "staged-changes",
+        "git-stash"
+      ]
     },
     {
       "id": "staged-changes",
@@ -589,7 +1388,21 @@
       "kind": "concept",
       "definition": "изменения, добавленные командой git add и подготовленные к коммиту.",
       "explanation": "Изменения, добавленные командой git add и готовые к коммиту.",
-      "why": "Сюда смотри перед коммитом: git status покажет, что попадёт в снимок."
+      "why": "Сюда смотри перед коммитом: git status покажет, что попадёт в снимок.",
+      "enPron": "стэ́йджд чэ́йнджиз · /steɪdʒd ˈtʃeɪndʒɪz/",
+      "collocations": [
+        "staging area",
+        "review staged changes"
+      ],
+      "enUsage": "Run git diff --staged to review only the staged changes that will go into the next commit.",
+      "enUsageRu": "Выполни git diff --staged, чтобы посмотреть только подготовленные изменения, которые попадут в коммит.",
+      "enCloze": "Files added with git add become ___ waiting for the next commit.",
+      "related": [
+        "git-add",
+        "unstaged-changes",
+        "git-commit",
+        "git-diff"
+      ]
     },
     {
       "id": "unstaged-changes",
@@ -598,7 +1411,21 @@
       "kind": "concept",
       "definition": "изменения в файлах, которые ещё не добавлены в подготовленную область.",
       "explanation": "Изменения в файлах, которые ещё не добавлены в подготовленную область.",
-      "why": "Незакоммиченная работа — её легко потерять."
+      "why": "Незакоммиченная работа — её легко потерять.",
+      "enPron": "анстэ́йджд чэ́йнджиз · /ʌnˈsteɪdʒd ˈtʃeɪndʒɪz/",
+      "collocations": [
+        "discard unstaged changes",
+        "modified but unstaged"
+      ],
+      "enUsage": "Your edits are still unstaged changes, so git commit won't include them yet.",
+      "enUsageRu": "Твои правки всё ещё не подготовлены, поэтому git commit их пока не включит.",
+      "enCloze": "Edits you saved in the editor but haven't run git add on are ___.",
+      "related": [
+        "staged-changes",
+        "git-status",
+        "git-restore",
+        "working-tree"
+      ]
     },
     {
       "id": "remote",
@@ -607,7 +1434,22 @@
       "kind": "concept",
       "definition": "удалённый репозиторий, например репозиторий проекта на GitHub.",
       "explanation": "Репозиторий, где лежит копия проекта, например на GitHub.",
-      "why": "Копия проекта и бэкап, которых нет на твоём диске."
+      "why": "Копия проекта и бэкап, которых нет на твоём диске.",
+      "enPron": "римо́ут · /rɪˈmoʊt/",
+      "collocations": [
+        "remote repo",
+        "remote branch",
+        "add a remote"
+      ],
+      "enUsage": "Check git remote -v to verify which GitHub URL your local repo points to.",
+      "enUsageRu": "Проверь git remote -v, чтобы убедиться, на какой URL на GitHub указывает локальный репозиторий.",
+      "enCloze": "GitHub hosts the ___ copy of your project.",
+      "related": [
+        "origin",
+        "git-push",
+        "git-fetch",
+        "repository"
+      ]
     },
     {
       "id": "origin",
@@ -616,7 +1458,21 @@
       "kind": "concept",
       "definition": "распространённое имя удалённого репозитория, добавленного в локальный Git-проект.",
       "explanation": "Распространённое имя удалённого репозитория, добавленного в проект.",
-      "why": "git push origin main — проще, чем полный адрес."
+      "why": "git push origin main — проще, чем полный адрес.",
+      "enPron": "о́риджин · /ˈɒrɪdʒɪn/",
+      "collocations": [
+        "push to origin",
+        "origin/main"
+      ],
+      "enUsage": "By default, git clone names the GitHub remote origin.",
+      "enUsageRu": "По умолчанию git clone даёт удалённому репозиторию на GitHub имя origin.",
+      "enCloze": "The default shorthand name for your primary remote repository is ___.",
+      "related": [
+        "remote",
+        "git-clone",
+        "git-push",
+        "git-pull"
+      ]
     },
     {
       "id": "frontend",
@@ -625,7 +1481,22 @@
       "kind": "concept",
       "definition": "часть приложения, с которой непосредственно взаимодействует пользователь: страницы, кнопки, формы и меню.",
       "explanation": "Часть приложения, с которой работает пользователь: страницы, кнопки, формы, меню.",
-      "why": "Знаешь, где живёт интерфейс, а где сервер."
+      "why": "Знаешь, где живёт интерфейс, а где сервер.",
+      "enPron": "франтэ́нд · /ˈfrʌntend/",
+      "collocations": [
+        "frontend UI",
+        "client-side",
+        "frontend state"
+      ],
+      "enUsage": "Keep API keys out of the frontend because anyone can inspect browser code.",
+      "enUsageRu": "Не храни API-ключи во фронтенде, потому что любой может посмотреть код в браузере.",
+      "enCloze": "Everything the user sees and clicks in the browser belongs to the ___.",
+      "related": [
+        "backend",
+        "component",
+        "responsive-design",
+        "state"
+      ]
     },
     {
       "id": "backend",
@@ -634,7 +1505,22 @@
       "kind": "concept",
       "definition": "серверная часть приложения. Она обрабатывает запросы, выполняет бизнес-логику и часто работает с базой данных.",
       "explanation": "Серверная часть: принимает запросы, выполняет бизнес-логику, ходит в базу данных.",
-      "why": "Проверки безопасности живут здесь, а не в браузере."
+      "why": "Проверки безопасности живут здесь, а не в браузере.",
+      "enPron": "бэкэ́нд · /ˈbækend/",
+      "collocations": [
+        "backend service",
+        "server-side logic",
+        "backend API"
+      ],
+      "enUsage": "Validate permissions on the backend, never rely solely on hiding buttons in the UI.",
+      "enUsageRu": "Проверяй права на бэкенде, никогда не полагайся только на скрытие кнопок в интерфейсе.",
+      "enCloze": "Database queries, auth checks, and secret keys live on the ___.",
+      "related": [
+        "frontend",
+        "api",
+        "database",
+        "middleware"
+      ]
     },
     {
       "id": "api",
@@ -643,7 +1529,23 @@
       "kind": "concept",
       "definition": "способ, с помощью которого одна программа запрашивает данные или действия у другой программы.",
       "explanation": "Способ одной программы попросить у другой данные или действие.",
-      "why": "Половина задач бэкенда — это запросы к API."
+      "why": "Половина задач бэкенда — это запросы к API.",
+      "enPron": "эй-пи-а́й · /ˌeɪ piː ˈaɪ/",
+      "collocations": [
+        "call an API",
+        "REST API",
+        "API contract",
+        "breaking API change"
+      ],
+      "enUsage": "Check the API response payload in DevTools before changing the frontend parser.",
+      "enUsageRu": "Проверь тело ответа API в DevTools, прежде чем менять парсер на фронтенде.",
+      "enCloze": "The frontend fetches quiz data from the server through an ___.",
+      "related": [
+        "endpoint",
+        "request",
+        "response",
+        "rate-limit"
+      ]
     },
     {
       "id": "endpoint",
@@ -652,7 +1554,22 @@
       "kind": "concept",
       "definition": "конкретный адрес API, к которому отправляется запрос. Например, /api/users.",
       "explanation": "Конкретный адрес API, куда уходит запрос. Например, /api/users/42.",
-      "why": "Значит, что именно тестировать и защищать."
+      "why": "Значит, что именно тестировать и защищать.",
+      "enPron": "э́ндпоинт · /ˈendpɔɪnt/",
+      "collocations": [
+        "API endpoint",
+        "hit an endpoint",
+        "POST endpoint"
+      ],
+      "enUsage": "The /api/login endpoint returns 401 when the password is incorrect.",
+      "enUsageRu": "Эндпоинт /api/login возвращает 401, когда пароль неверный.",
+      "enCloze": "A specific URL path like GET /api/users is called an ___.",
+      "related": [
+        "api",
+        "route",
+        "request",
+        "http-status-code"
+      ]
     },
     {
       "id": "request",
@@ -661,7 +1578,22 @@
       "kind": "concept",
       "definition": "запрос клиента к серверу с указанием нужного действия или данных.",
       "explanation": "Обращение клиента к серверу: метод, адрес, заголовки, тело.",
-      "why": "Понимаешь, что именно уходит на сервер."
+      "why": "Понимаешь, что именно уходит на сервер.",
+      "enPron": "рикве́ст · /rɪˈkwest/",
+      "collocations": [
+        "send a request",
+        "request headers",
+        "request payload"
+      ],
+      "enUsage": "Inspect the failed network request in the browser Network tab to see its headers.",
+      "enUsageRu": "Изучи упавший сетевой запрос во вкладке Network браузера, чтобы увидеть его заголовки.",
+      "enCloze": "The browser sends an HTTP ___ to ask the server for data.",
+      "related": [
+        "response",
+        "endpoint",
+        "http-status-code",
+        "cors"
+      ]
     },
     {
       "id": "response",
@@ -670,7 +1602,22 @@
       "kind": "concept",
       "definition": "ответ сервера на запрос. Он может содержать данные, сообщение об ошибке или код статуса.",
       "explanation": "То, что сервер вернул: данные, сообщение об ошибке или код статуса.",
-      "why": "Код ответа сразу показывает, где проблема."
+      "why": "Код ответа сразу показывает, где проблема.",
+      "enPron": "риспо́нс · /rɪˈspɒns/",
+      "collocations": [
+        "JSON response",
+        "response body",
+        "empty response"
+      ],
+      "enUsage": "Handle non-OK responses gracefully instead of assuming res.json() always succeeds.",
+      "enUsageRu": "Обрабатывай неуспешные ответы аккуратно, не считая, что res.json() всегда сработает.",
+      "enCloze": "The server sends back a status code and JSON data in the ___.",
+      "related": [
+        "request",
+        "http-status-code",
+        "api",
+        "fallback"
+      ]
     },
     {
       "id": "http-status-code",
@@ -679,7 +1626,22 @@
       "kind": "concept",
       "definition": "числовой код ответа сервера. Например, 200 означает успешный запрос, 404 – ресурс не найден, 500 – внутренняя ошибка сервера.",
       "explanation": "Число в ответе сервера: 200 — успех, 404 — не найдено, 500 — ошибка сервера.",
-      "why": "Первое, что смотришь в DevTools, когда «ничего не работает»."
+      "why": "Первое, что смотришь в DevTools, когда «ничего не работает».",
+      "enPron": "эйч-ти-ти-пи стэ́йтас ко́уд · /ˌeɪtʃ tiː tiː ˈpiː ˈsteɪtəs koʊd/",
+      "collocations": [
+        "200 OK",
+        "404 Not Found",
+        "500 Internal Server Error"
+      ],
+      "enUsage": "A 401 HTTP status code means unauthenticated, whereas 403 means forbidden.",
+      "enUsageRu": "HTTP-код 401 означает отсутствие авторизации, а 403 — запрет доступа.",
+      "enCloze": "Check the ___ (like 200, 404, or 500) to see whether the server request succeeded.",
+      "related": [
+        "response",
+        "request",
+        "authentication",
+        "rate-limit"
+      ]
     },
     {
       "id": "database",
@@ -688,7 +1650,22 @@
       "kind": "concept",
       "definition": "база данных, в которой приложение хранит информацию.",
       "explanation": "Место, где приложение хранит информацию.",
-      "why": "Понимаешь, что теряется при падении и что бекапить."
+      "why": "Понимаешь, что теряется при падении и что бекапить.",
+      "enPron": "дэ́йтабэйс · /ˈdeɪtəbeɪs/",
+      "collocations": [
+        "query the database",
+        "database backup",
+        "relational database"
+      ],
+      "enUsage": "Never run destructive database queries on production without a backup.",
+      "enUsageRu": "Никогда не запускай разрушительные запросы к базе в продакшене без резервной копии.",
+      "enCloze": "User accounts and order history are stored persistently in a ___.",
+      "related": [
+        "sql",
+        "schema",
+        "migration",
+        "backend"
+      ]
     },
     {
       "id": "sql",
@@ -697,7 +1674,22 @@
       "kind": "concept",
       "definition": "язык для чтения, добавления, изменения и удаления данных в реляционных базах.",
       "explanation": "Язык чтения, добавления, изменения и удаления данных в реляционных базах.",
-      "why": "Умеешь проверить запрос к базе руками."
+      "why": "Умеешь проверить запрос к базе руками.",
+      "enPron": "эс-кью-э́л / си́квел · /ˌes kjuː ˈel/",
+      "collocations": [
+        "SQL query",
+        "SQL injection",
+        "run SQL"
+      ],
+      "enUsage": "Always use parameterized SQL queries to prevent SQL injection attacks.",
+      "enUsageRu": "Всегда используй параметризованные SQL-запросы, чтобы защититься от SQL-инъекций.",
+      "enCloze": "Use ___ to select, filter, and join rows in a relational database.",
+      "related": [
+        "database",
+        "schema",
+        "migration",
+        "backend"
+      ]
     },
     {
       "id": "schema",
@@ -706,7 +1698,22 @@
       "kind": "concept",
       "definition": "структура базы данных или данных, например список таблиц, полей и типов значений.",
       "explanation": "Структура данных: таблицы, поля, типы значений.",
-      "why": "Видишь, куда вписать новое поле ещё до правки кода."
+      "why": "Видишь, куда вписать новое поле ещё до правки кода.",
+      "enPron": "ски́ма · /ˈskiːmə/",
+      "collocations": [
+        "database schema",
+        "JSON schema",
+        "schema validation"
+      ],
+      "enUsage": "Validate incoming JSON against a strict schema so malformed data fails fast.",
+      "enUsageRu": "Валидируй входящий JSON по строгой схеме, чтобы битые данные отсекались сразу.",
+      "enCloze": "The ___ defines which tables, columns, and data types exist in the database.",
+      "related": [
+        "database",
+        "migration",
+        "type-check",
+        "sql"
+      ]
     },
     {
       "id": "migration",
@@ -715,7 +1722,22 @@
       "kind": "concept",
       "definition": "изменение структуры базы данных, оформленное так, чтобы его можно было применить к базе.",
       "explanation": "Изменение структуры БД под новую версию.",
-      "why": "Прогоняй на копии данных."
+      "why": "Прогоняй на копии данных.",
+      "enPron": "майгрэ́йшн · /maɪˈɡreɪʃən/",
+      "collocations": [
+        "run a migration",
+        "rollback a migration",
+        "schema migration"
+      ],
+      "enUsage": "Write a reversible migration whenever you add or rename a database column.",
+      "enUsageRu": "Пиши обратимую миграцию каждый раз, когда добавляешь или переименовываешь колонку в БД.",
+      "enCloze": "Apply a database ___ to safely update the table structure in production.",
+      "related": [
+        "schema",
+        "database",
+        "rollback",
+        "idempotent"
+      ]
     },
     {
       "id": "authentication",
@@ -724,7 +1746,22 @@
       "kind": "concept",
       "definition": "проверка того, кто пользователь. Например, вход по паролю или через внешний сервис.",
       "explanation": "Кто ты: логин.",
-      "why": "Проверка личности."
+      "why": "Проверка личности.",
+      "enPron": "осэнтикэ́йшн · /ɔːˌθentɪˈkeɪʃən/",
+      "collocations": [
+        "user authentication",
+        "auth token",
+        "two-factor authentication"
+      ],
+      "enUsage": "Authentication verifies who the user is, usually via password, OAuth, or token.",
+      "enUsageRu": "Аутентификация проверяет, кто этот пользователь — обычно по паролю, OAuth или токену.",
+      "enCloze": "Logging in with email and password is an example of ___.",
+      "related": [
+        "authorization",
+        "session",
+        "cookie",
+        "secret"
+      ]
     },
     {
       "id": "authorization",
@@ -733,7 +1770,21 @@
       "kind": "concept",
       "definition": "проверка того, что уже определённому пользователю разрешено делать.",
       "explanation": "Что тебе можно: права.",
-      "why": "Чужой не должен видеть чужое."
+      "why": "Чужой не должен видеть чужое.",
+      "enPron": "осорайзэ́йшн · /ˌɔːθəraɪˈzeɪʃən/",
+      "collocations": [
+        "role-based authorization",
+        "check permissions"
+      ],
+      "enUsage": "Even after authentication, authorization checks whether this user may delete the record.",
+      "enUsageRu": "Даже после аутентификации авторизация проверяет, имеет ли этот пользователь право удалить запись.",
+      "enCloze": "Deciding whether a logged-in user is allowed to access an admin page is ___.",
+      "related": [
+        "authentication",
+        "middleware",
+        "http-status-code",
+        "backend"
+      ]
     },
     {
       "id": "session",
@@ -742,7 +1793,22 @@
       "kind": "concept",
       "definition": "способ хранить состояние входа пользователя между запросами.",
       "explanation": "Способ хранить состояние входа пользователя между запросами.",
-      "why": "Понимаешь, почему после перезапуска тебя «выкинуло»."
+      "why": "Понимаешь, почему после перезапуска тебя «выкинуло».",
+      "enPron": "сэ́шн · /ˈseʃən/",
+      "collocations": [
+        "user session",
+        "session expired",
+        "invalidate session"
+      ],
+      "enUsage": "When the session expires, redirect the user cleanly to the login screen.",
+      "enUsageRu": "Когда сессия истекает, аккуратно перенаправь пользователя на экран входа.",
+      "enCloze": "The server remembers that you are logged in across page loads via a ___.",
+      "related": [
+        "cookie",
+        "authentication",
+        "state",
+        "backend"
+      ]
     },
     {
       "id": "cookie",
@@ -751,7 +1817,22 @@
       "kind": "concept",
       "definition": "небольшое значение, которое браузер сохраняет и отправляет сайту при последующих запросах.",
       "explanation": "Небольшое значение, которое браузер сохраняет и шлёт сайту дальше.",
-      "why": "Отсюда CSRF: cookie плюс чужой запрос — чужие действия."
+      "why": "Отсюда CSRF: cookie плюс чужой запрос — чужие действия.",
+      "enPron": "ку́ки · /ˈkʊki/",
+      "collocations": [
+        "HttpOnly cookie",
+        "set a cookie",
+        "clear cookies"
+      ],
+      "enUsage": "Store session tokens in HttpOnly cookies so JavaScript cannot steal them.",
+      "enUsageRu": "Храни токены сессии в HttpOnly-куках, чтобы JavaScript не мог их украсть.",
+      "enCloze": "A small piece of data the browser stores and sends back to the server is a ___.",
+      "related": [
+        "session",
+        "authentication",
+        "request",
+        "cors"
+      ]
     },
     {
       "id": "middleware",
@@ -760,7 +1841,22 @@
       "kind": "concept",
       "definition": "промежуточный код, который обрабатывает запрос до передачи его основной логике или после неё.",
       "explanation": "Промежуточный код, который обрабатывает запрос до основной логики или после неё.",
-      "why": "Здесь удобно логировать и проверять права."
+      "why": "Здесь удобно логировать и проверять права.",
+      "enPron": "ми́длуэр · /ˈmɪdəlweər/",
+      "collocations": [
+        "auth middleware",
+        "logging middleware",
+        "middleware pipeline"
+      ],
+      "enUsage": "Put rate limiting and authentication checks in middleware before route handlers run.",
+      "enUsageRu": "Вынеси ограничение частоты запросов и проверку авторизации в middleware до обработчиков маршрутов.",
+      "enCloze": "Code that runs between receiving a request and calling the route handler is ___.",
+      "related": [
+        "backend",
+        "route",
+        "authentication",
+        "rate-limit"
+      ]
     },
     {
       "id": "component",
@@ -769,7 +1865,22 @@
       "kind": "concept",
       "definition": "самостоятельная часть интерфейса, которую можно использовать в разных местах приложения. props – данные, которые компонент получает от родительского компонента.",
       "explanation": "Самостоятельная часть интерфейса, которую используют в разных местах.",
-      "why": "Переиспользуешь вместо копипасты разметки."
+      "why": "Переиспользуешь вместо копипасты разметки.",
+      "enPron": "компо́унент · /kəmˈpoʊnənt/",
+      "collocations": [
+        "reusable component",
+        "UI component",
+        "component props"
+      ],
+      "enUsage": "Extract the quiz card into a reusable component instead of duplicating its markup.",
+      "enUsageRu": "Вынеси карточку квиза в переиспользуемый компонент вместо дублирования разметки.",
+      "enCloze": "A self-contained, reusable building block of the UI is a ___.",
+      "related": [
+        "frontend",
+        "state",
+        "responsive-design",
+        "refactor"
+      ]
     },
     {
       "id": "state",
@@ -778,7 +1889,22 @@
       "kind": "concept",
       "definition": "данные, от которых зависит текущее состояние приложения или интерфейса.",
       "explanation": "Данные, от которых зависит текущее состояние приложения или интерфейса.",
-      "why": "Знаешь, что обновлять после действия пользователя."
+      "why": "Знаешь, что обновлять после действия пользователя.",
+      "enPron": "стэйт · /steɪt/",
+      "collocations": [
+        "manage state",
+        "stale state",
+        "initial state"
+      ],
+      "enUsage": "Keep UI state simple and derive counts from it instead of storing duplicate copies.",
+      "enUsageRu": "Держи состояние интерфейса простым и вычисляй счётчики из него вместо хранения дубликатов.",
+      "enCloze": "The current score, active screen, and selected filter are all part of app ___.",
+      "related": [
+        "component",
+        "frontend",
+        "session",
+        "bug"
+      ]
     },
     {
       "id": "route",
@@ -787,7 +1913,22 @@
       "kind": "concept",
       "definition": "путь страницы или адрес, по которому приложение показывает определённый экран.",
       "explanation": "Путь страницы или адрес, по которому открывается нужный экран.",
-      "why": "Каждая страница — проверяемый сценарий, а не «просто экран»."
+      "why": "Каждая страница — проверяемый сценарий, а не «просто экран».",
+      "enPron": "ра́ут / рут · /raʊt/",
+      "collocations": [
+        "define a route",
+        "dynamic route",
+        "protected route"
+      ],
+      "enUsage": "Add a fallback route so unknown URLs display a helpful 404 page.",
+      "enUsageRu": "Добавь резервный маршрут, чтобы неизвестные URL показывали понятную страницу 404.",
+      "enCloze": "Mapping a URL path like /settings to a handler or page defines a ___.",
+      "related": [
+        "endpoint",
+        "middleware",
+        "frontend",
+        "backend"
+      ]
     },
     {
       "id": "responsive-design",
@@ -796,7 +1937,22 @@
       "kind": "concept",
       "definition": "подход, при котором интерфейс подстраивается под размеры экрана телефона, планшета и компьютера.",
       "explanation": "Подстройка интерфейса под размеры экрана телефона, планшета и компьютера.",
-      "why": "Скриншот на телефоне ловит половину проблем вёрстки."
+      "why": "Скриншот на телефоне ловит половину проблем вёрстки.",
+      "enPron": "риспо́нсив диза́йн · /rɪˈspɒnsɪv dɪˈzaɪn/",
+      "collocations": [
+        "mobile-first",
+        "responsive layout",
+        "viewport breakpoint"
+      ],
+      "enUsage": "Check responsive design at 375px width so buttons never overflow on phones.",
+      "enUsageRu": "Проверь адаптивную вёрстку на ширине 375px, чтобы кнопки не вылезали за экран на телефонах.",
+      "enCloze": "Making a page adapt cleanly to both phones and wide desktops is ___.",
+      "related": [
+        "frontend",
+        "component",
+        "inspect",
+        "acceptance-criteria"
+      ]
     },
     {
       "id": "stack-trace",
@@ -805,7 +1961,22 @@
       "kind": "concept",
       "definition": "список вызовов функций, приведших к ошибке. Он помогает найти место сбоя в коде.",
       "explanation": "Список вызовов в момент ошибки: файл и строка.",
-      "why": "Первое, что нужно показать ИИ."
+      "why": "Первое, что нужно показать ИИ.",
+      "enPron": "стэк трэ́йс · /stæk treɪs/",
+      "collocations": [
+        "read the stack trace",
+        "top frame",
+        "full stack trace"
+      ],
+      "enUsage": "Start at the top of the stack trace that points to your own code, not library internals.",
+      "enUsageRu": "Начинай с верхней строки stack trace, указывающей на твой код, а не на внутренности библиотеки.",
+      "enCloze": "The list of nested function calls printed when an error crashes is a ___.",
+      "related": [
+        "console-error",
+        "runtime-error",
+        "root-cause",
+        "logs"
+      ]
     },
     {
       "id": "console-error",
@@ -814,7 +1985,21 @@
       "kind": "concept",
       "definition": "сообщение об ошибке в консоли браузера или терминала.",
       "explanation": "Сообщение об ошибке в консоли браузера или терминала.",
-      "why": "Первое, что кладёшь в промпт."
+      "why": "Первое, что кладёшь в промпт.",
+      "enPron": "ко́нсол э́рор · /ˈkɒnsoʊl ˈerər/",
+      "collocations": [
+        "check browser console",
+        "zero console errors"
+      ],
+      "enUsage": "Open DevTools and paste the exact console error before asking the agent for a fix.",
+      "enUsageRu": "Открой DevTools и вставь точную ошибку из консоли, прежде чем просить агента о фиксе.",
+      "enCloze": "A red failure message logged in browser DevTools is a ___.",
+      "related": [
+        "stack-trace",
+        "inspect",
+        "runtime-error",
+        "debug"
+      ]
     },
     {
       "id": "reproduction-steps",
@@ -823,7 +2008,21 @@
       "kind": "concept",
       "definition": "последовательность действий, с помощью которой можно повторить ошибку.",
       "explanation": "Последовательность действий, с помощью которой можно повторить ошибку.",
-      "why": "Передай их ИИ целиком, без пересказа."
+      "why": "Передай их ИИ целиком, без пересказа.",
+      "enPron": "рипрода́кшн стэпс · /ˌriːprəˈdʌkʃən steps/",
+      "collocations": [
+        "minimal repro",
+        "steps to reproduce"
+      ],
+      "enUsage": "Give the agent 3 clear reproduction steps so it can verify the fix itself.",
+      "enUsageRu": "Дай агенту 3 чётких шага воспроизведения, чтобы он смог сам проверить исправление.",
+      "enCloze": "A numbered list of actions that reliably trigger a bug are ___.",
+      "related": [
+        "reproduce-the-bug",
+        "expected-behavior",
+        "bug",
+        "root-cause"
+      ]
     },
     {
       "id": "root-cause",
@@ -833,7 +2032,21 @@
       "definition": "первопричина проблемы, а не только заметное проявление ошибки.",
       "explanation": "Первопричина проблемы, а не только заметное проявление ошибки.",
       "why": "Чини причину, а не симптом.",
-      "pitfall": "Чинить симптом, а не причину — Ошибка вернулась на следующий день. Ищи первопричину: стек-трейс, логи, воспроизведение."
+      "pitfall": "Чинить симптом, а не причину — Ошибка вернулась на следующий день. Ищи первопричину: стек-трейс, логи, воспроизведение.",
+      "enPron": "рут коз · /ruːt kɔːz/",
+      "collocations": [
+        "root cause analysis",
+        "fix the root cause"
+      ],
+      "enUsage": "Don't just hide the error with try/catch — find and fix the root cause.",
+      "enUsageRu": "Не просто прячь ошибку в try/catch — найди и устрани первопричину.",
+      "enCloze": "Fixing the underlying reason a bug happens means fixing the ___.",
+      "related": [
+        "bug",
+        "stack-trace",
+        "reproduce-the-bug",
+        "patch"
+      ]
     },
     {
       "id": "compile-error",
@@ -842,7 +2055,21 @@
       "kind": "concept",
       "definition": "ошибка, из-за которой код не удалось собрать или преобразовать в запускаемый формат.",
       "explanation": "Код не удалось собрать или преобразовать в запускаемый формат.",
-      "why": "Причина в синтаксисе или зависимостях, а не в логике."
+      "why": "Причина в синтаксисе или зависимостях, а не в логике.",
+      "enPron": "компа́йл э́рор · /kəmˈpaɪl ˈerər/",
+      "collocations": [
+        "syntax error",
+        "fails to compile"
+      ],
+      "enUsage": "A missing closing brace caused a compile error before the app could even start.",
+      "enUsageRu": "Пропущенная закрывающая скобка вызвала ошибку компиляции ещё до запуска приложения.",
+      "enCloze": "An error caught while building or parsing code before execution is a ___.",
+      "related": [
+        "runtime-error",
+        "type-error",
+        "build",
+        "type-check"
+      ]
     },
     {
       "id": "type-error",
@@ -851,7 +2078,21 @@
       "kind": "concept",
       "definition": "ошибка, связанная с неправильным типом значения или несовместимостью типов.",
       "explanation": "Ошибка из-за неверного типа значения или несовместимости типов.",
-      "why": "Частая причина «работало и вдруг перестало»."
+      "why": "Частая причина «работало и вдруг перестало».",
+      "enPron": "тайп э́рор · /taɪp ˈerər/",
+      "collocations": [
+        "TypeError",
+        "type mismatch"
+      ],
+      "enUsage": "Calling .map() on undefined triggers a classic TypeError in JavaScript.",
+      "enUsageRu": "Вызов .map() у undefined вызывает классический TypeError в JavaScript.",
+      "enCloze": "Passing a string where a number or array is required causes a ___.",
+      "related": [
+        "type-check",
+        "runtime-error",
+        "compile-error",
+        "stack-trace"
+      ]
     },
     {
       "id": "regression",
@@ -861,7 +2102,22 @@
       "definition": "ошибка, появившаяся после изменений и нарушившая ранее работавшее поведение.",
       "explanation": "Раньше работало — теперь сломалось.",
       "why": "Ловится тестами.",
-      "pitfall": "Не закрыть исправленный баг тестом — Тот же баг вернётся через месяц. Тест, который падал до фикса, должен стать зелёным."
+      "pitfall": "Не закрыть исправленный баг тестом — Тот же баг вернётся через месяц. Тест, который падал до фикса, должен стать зелёным.",
+      "enPron": "ригрэ́шн · /rɪˈɡreʃən/",
+      "collocations": [
+        "introduce a regression",
+        "regression test",
+        "avoid regressions"
+      ],
+      "enUsage": "Fix the filter bug without introducing a regression in the export button.",
+      "enUsageRu": "Исправь баг фильтра, не вызвав регрессию в кнопке экспорта.",
+      "enCloze": "When a new change accidentally breaks a feature that used to work, that's a ___.",
+      "related": [
+        "test",
+        "refactor",
+        "breaking-change",
+        "rollback"
+      ]
     },
     {
       "id": "hot-reload",
@@ -870,7 +2126,21 @@
       "kind": "concept",
       "definition": "обновление приложения при разработке после изменения кода, часто без полной перезагрузки страницы.",
       "explanation": "Обновление приложения при разработке после изменения кода, часто без полной перезагрузки страницы.",
-      "why": "Быстрый цикл «правка → проверка», но состояние сбросится."
+      "why": "Быстрый цикл «правка → проверка», но состояние сбросится.",
+      "enPron": "хот рило́уд · /hɒt ˌriːˈloʊd/",
+      "collocations": [
+        "fast refresh",
+        "live reload"
+      ],
+      "enUsage": "With hot reload enabled, your CSS tweak shows up instantly without losing form state.",
+      "enUsageRu": "С включённым hot reload правка CSS видна сразу без потери состояния формы.",
+      "enCloze": "Seeing code edits reflected in the running app immediately is ___.",
+      "related": [
+        "npm-run-dev",
+        "development",
+        "frontend",
+        "debug"
+      ]
     },
     {
       "id": "breakpoint",
@@ -879,7 +2149,22 @@
       "kind": "concept",
       "definition": "точка останова, в которой отладчик временно приостанавливает выполнение программы.",
       "explanation": "Место, где отладчик временно останавливает выполнение программы.",
-      "why": "Видишь реальные значения переменных, а не догадки."
+      "why": "Видишь реальные значения переменных, а не догадки.",
+      "enPron": "брэ́йкпоинт · /ˈbreɪkpɔɪnt/",
+      "collocations": [
+        "set a breakpoint",
+        "step over",
+        "pause on exception"
+      ],
+      "enUsage": "Set a breakpoint inside answerPicked() to inspect variables line by line.",
+      "enUsageRu": "Поставь точку останова внутри answerPicked(), чтобы проверить переменные построчно.",
+      "enCloze": "Pause execution on a specific line in the debugger using a ___.",
+      "related": [
+        "debug",
+        "inspect",
+        "console-error",
+        "state"
+      ]
     },
     {
       "id": "inspect",
@@ -888,7 +2173,21 @@
       "kind": "concept",
       "definition": "внимательно изучить элемент интерфейса, файл, значение или поведение программы.",
       "explanation": "Внимательно изучить элемент интерфейса, файл, значение или поведение программы.",
-      "why": "DevTools → Network показывает ответы сервера."
+      "why": "DevTools → Network показывает ответы сервера.",
+      "enPron": "инспе́кт · /ɪnˈspekt/",
+      "collocations": [
+        "Inspect Element",
+        "inspect network traffic"
+      ],
+      "enUsage": "Right-click and Inspect the button to see which CSS rule overrides its padding.",
+      "enUsageRu": "Кликни правой кнопкой и выбери Inspect у кнопки, чтобы увидеть, какое CSS-правило перебивает отступ.",
+      "enCloze": "Use browser DevTools to ___ DOM elements, styles, and network calls.",
+      "related": [
+        "console-error",
+        "responsive-design",
+        "breakpoint",
+        "frontend"
+      ]
     },
     {
       "id": "acceptance-criteria",
@@ -897,7 +2196,21 @@
       "kind": "concept",
       "definition": "условия, которым должна соответствовать готовая функция, чтобы задачу можно было считать выполненной.",
       "explanation": "Условия, которым должна соответствовать готовая функция, чтобы задачу можно было считать выполненной.",
-      "why": "«Задача готова, если…» вместо «вроде работает»."
+      "why": "«Задача готова, если…» вместо «вроде работает».",
+      "enPron": "эксэ́птанс крайти́риа · /əkˈseptəns kraɪˈtɪəriə/",
+      "collocations": [
+        "meet acceptance criteria",
+        "definition of done"
+      ],
+      "enUsage": "List concrete acceptance criteria in your prompt so both you and the agent know what 'done' means.",
+      "enUsageRu": "Перечисли конкретные критерии приёмки в промпте, чтобы и ты, и агент понимали, что значит «готово».",
+      "enCloze": "Clear, verifiable conditions a feature must satisfy to be accepted are ___.",
+      "related": [
+        "expected-behavior",
+        "spec-driven",
+        "prompt",
+        "code-review"
+      ]
     },
     {
       "id": "end-to-end-test",
@@ -909,7 +2222,21 @@
         "E2E test"
       ],
       "explanation": "Проверяет весь сценарий как пользователь (Playwright).",
-      "why": "Дорого, но честно."
+      "why": "Дорого, но честно.",
+      "enPron": "энд ту энд тест · /end tuː end test/",
+      "collocations": [
+        "E2E test suite",
+        "Playwright E2E"
+      ],
+      "enUsage": "An end-to-end test opens a real browser, clicks through a quiz session, and checks the score.",
+      "enUsageRu": "E2E-тест открывает реальный браузер, проходит сессию квиза и проверяет итоговый счёт.",
+      "enCloze": "Testing a full user journey in a real browser from start to finish is an ___.",
+      "related": [
+        "integration-test",
+        "unit-test",
+        "acceptance-criteria",
+        "test"
+      ]
     },
     {
       "id": "mock",
@@ -918,7 +2245,22 @@
       "kind": "concept",
       "definition": "поддельная версия зависимости или сервиса, которую используют в тесте вместо настоящей.",
       "explanation": "Заглушка вместо реального сервиса.",
-      "why": "Тесты без платежей и внешних API."
+      "why": "Тесты без платежей и внешних API.",
+      "enPron": "мок · /mɒk/",
+      "collocations": [
+        "mock an API",
+        "mock data",
+        "stub / mock"
+      ],
+      "enUsage": "Mock the payment gateway in tests so CI never charges a real credit card.",
+      "enUsageRu": "Замокай платёжный шлюз в тестах, чтобы CI никогда не списывал деньги с реальной карты.",
+      "enCloze": "Replace an external service with a fake predictable version in tests using a ___.",
+      "related": [
+        "unit-test",
+        "test",
+        "api",
+        "integration-test"
+      ]
     },
     {
       "id": "test-coverage",
@@ -927,7 +2269,21 @@
       "kind": "concept",
       "definition": "показатель того, какая часть кода проверяется тестами. Высокое покрытие само по себе не гарантирует отсутствие ошибок.",
       "explanation": "Сколько кода исполняется тестами, в процентах.",
-      "why": "Не цель, а индикатор."
+      "why": "Не цель, а индикатор.",
+      "enPron": "тест ка́веридж · /test ˈkʌvərɪdʒ/",
+      "collocations": [
+        "code coverage",
+        "increase test coverage"
+      ],
+      "enUsage": "High test coverage doesn't guarantee zero bugs, but 0% coverage guarantees surprises.",
+      "enUsageRu": "Высокое покрытие тестами не гарантирует ноль багов, но 0% покрытия гарантирует сюрпризы.",
+      "enCloze": "The percentage of your code lines executed by automated tests is ___.",
+      "related": [
+        "test",
+        "unit-test",
+        "edge-case",
+        "ci-cd"
+      ]
     },
     {
       "id": "code-review",
@@ -936,7 +2292,22 @@
       "kind": "concept",
       "definition": "проверка изменений другим разработчиком или AI-агентом перед их объединением в проект.",
       "explanation": "Просмотр кода перед вливанием.",
-      "why": "Ловит баги до прода."
+      "why": "Ловит баги до прода.",
+      "enPron": "ко́уд ривью́ · /koʊd rɪˈvjuː/",
+      "collocations": [
+        "request a code review",
+        "review comments",
+        "approve a PR"
+      ],
+      "enUsage": "Treat every AI-generated diff like a junior teammate's PR that needs a real code review.",
+      "enUsageRu": "Относись к каждому diff от AI как к PR от джуна, которому нужно настоящее код-ревью.",
+      "enCloze": "Reading through a diff to catch bugs, style issues, and risky logic is ___.",
+      "related": [
+        "diff",
+        "pull-request",
+        "ai-code-review",
+        "human-in-the-loop"
+      ]
     },
     {
       "id": "technical-debt",
@@ -945,7 +2316,21 @@
       "kind": "concept",
       "definition": "накопленные компромиссы в коде, из-за которых будущие изменения могут занимать больше времени.",
       "explanation": "Накопленные «сделаю потом»: костыли, дубли, нет тестов.",
-      "why": "Растёт, если не платить."
+      "why": "Растёт, если не платить.",
+      "enPron": "тэ́кникл дэт · /ˈteknɪkəl det/",
+      "collocations": [
+        "pay down tech debt",
+        "accumulate technical debt"
+      ],
+      "enUsage": "Copy-pasting quick hacks speeds up today's demo but creates technical debt for next month.",
+      "enUsageRu": "Копипаста быстрых костылей ускоряет сегодняшнее демо, но создаёт техдолг на следующий месяц.",
+      "enCloze": "Shortcuts taken now that make future changes slower and harder are ___.",
+      "related": [
+        "refactor",
+        "boilerplate",
+        "codebase",
+        "scope-creep"
+      ]
     },
     {
       "id": "environment-variable",
@@ -955,7 +2340,21 @@
       "definition": "настройка, передаваемая приложению извне, например адрес сервера или режим запуска.",
       "explanation": "Настройка, передаваемая приложению извне: адрес сервера, режим запуска.",
       "why": "Один и тот же код работает на разных серверах.",
-      "pitfall": "Забыть про переменные окружения на сервере — Приложение падает при первом запуске. Держи .env.example и список переменных для деплоя."
+      "pitfall": "Забыть про переменные окружения на сервере — Приложение падает при первом запуске. Держи .env.example и список переменных для деплоя.",
+      "enPron": "инва́йронмент вэ́риабл · /ɪnˈvaɪrənmənt ˈveəriəbəl/",
+      "collocations": [
+        "set an env var",
+        "read process.env"
+      ],
+      "enUsage": "Read the API URL from an environment variable so dev and production use different servers.",
+      "enUsageRu": "Читай URL API из переменной окружения, чтобы dev и production использовали разные серверы.",
+      "enCloze": "Configure per-server settings outside source code using an ___.",
+      "related": [
+        "env-file",
+        "secret",
+        "staging",
+        "production"
+      ]
     },
     {
       "id": "env-file",
@@ -965,7 +2364,21 @@
       "definition": "файл с переменными окружения. Секреты из него обычно нельзя отправлять в публичный репозиторий.",
       "explanation": "Файл с переменными окружения и секретами.",
       "why": "В Git — никогда.",
-      "pitfall": ".env в Git — Ключи утекли, счёт за API вырос. Проверяй дифф перед пушем."
+      "pitfall": ".env в Git — Ключи утекли, счёт за API вырос. Проверяй дифф перед пушем.",
+      "enPron": "дот энв · /dɒt env/",
+      "collocations": [
+        "add .env to .gitignore",
+        ".env.example"
+      ],
+      "enUsage": "Commit .env.example with placeholder names, but keep the real .env file out of Git.",
+      "enUsageRu": "Коммить .env.example с пустыми именами, но держи настоящий файл .env вне Git.",
+      "enCloze": "Local environment variables and API keys are usually stored in a ___ file.",
+      "related": [
+        "environment-variable",
+        "secret",
+        "guardrails",
+        "development"
+      ]
     },
     {
       "id": "secret",
@@ -975,7 +2388,22 @@
       "definition": "чувствительное значение, например пароль, токен или ключ API.",
       "explanation": "Пароль, API-ключ, токен, сертификат.",
       "why": "Никогда в Git и в промпт.",
-      "pitfall": ".env в Git — Ключи утекли, счёт за API вырос. Проверяй дифф перед пушем."
+      "pitfall": ".env в Git — Ключи утекли, счёт за API вырос. Проверяй дифф перед пушем.",
+      "enPron": "си́крет · /ˈsiːkrət/",
+      "collocations": [
+        "leaked secret",
+        "rotate a secret",
+        "secret key"
+      ],
+      "enUsage": "If a secret is ever pushed to GitHub, rotate it immediately — deleting the commit isn't enough.",
+      "enUsageRu": "Если секрет попал на GitHub, немедленно перевыпусти его — просто удалить коммит недостаточно.",
+      "enCloze": "Never hardcode an API key or password ___ directly in source files.",
+      "related": [
+        "env-file",
+        "environment-variable",
+        "authentication",
+        "guardrails"
+      ]
     },
     {
       "id": "development",
@@ -984,7 +2412,21 @@
       "kind": "concept",
       "definition": "режим разработки, предназначенный для создания и проверки приложения.",
       "explanation": "Три среды: разработка, тестовая, боевая.",
-      "why": "Проверяй на staging, не на проде."
+      "why": "Проверяй на staging, не на проде.",
+      "enPron": "дивэ́лопмент / дэв · /dɪˈveləpmənt/",
+      "collocations": [
+        "dev environment",
+        "local dev"
+      ],
+      "enUsage": "In development mode, verbose logs and hot reload help you iterate quickly.",
+      "enUsageRu": "В режиме разработки подробные логи и hot reload помогают быстро вносить правки.",
+      "enCloze": "Your local laptop setup where you write and test new code is the ___ environment.",
+      "related": [
+        "staging",
+        "production",
+        "npm-run-dev",
+        "hot-reload"
+      ]
     },
     {
       "id": "staging",
@@ -994,7 +2436,21 @@
       "definition": "тестовая среда, похожая на рабочую, где проверяют изменения перед публикацией.",
       "explanation": "Три среды: разработка, тестовая, боевая.",
       "why": "Проверяй на staging, не на проде.",
-      "pitfall": "Проверять только на проде — Сначала staging, потом prod. На проде ты и так не сможешь откатить всё."
+      "pitfall": "Проверять только на проде — Сначала staging, потом prod. На проде ты и так не сможешь откатить всё.",
+      "enPron": "стэ́йджинг · /ˈsteɪdʒɪŋ/",
+      "collocations": [
+        "staging environment",
+        "test on staging"
+      ],
+      "enUsage": "Deploy to staging first so you can test the real build without risking live users.",
+      "enUsageRu": "Сначала задеплой на staging, чтобы проверить реальную сборку без риска для живых пользователей.",
+      "enCloze": "A pre-release server that mirrors production for final verification is ___.",
+      "related": [
+        "development",
+        "production",
+        "deploy",
+        "ci-cd"
+      ]
     },
     {
       "id": "production",
@@ -1004,7 +2460,22 @@
       "definition": "рабочая версия приложения, которой пользуются реальные пользователи.",
       "explanation": "Три среды: разработка, тестовая, боевая.",
       "why": "Проверяй на staging, не на проде.",
-      "pitfall": "Проверять только на проде — Сначала staging, потом prod. На проде ты и так не сможешь откатить всё."
+      "pitfall": "Проверять только на проде — Сначала staging, потом prod. На проде ты и так не сможешь откатить всё.",
+      "enPron": "прода́кшн / прод · /prəˈdʌkʃən/",
+      "collocations": [
+        "ship to production",
+        "production outage",
+        "prod data"
+      ],
+      "enUsage": "Never experiment directly in production when real users depend on the app.",
+      "enUsageRu": "Никогда не экспериментируй напрямую в продакшене, когда приложением пользуются живые люди.",
+      "enCloze": "The live environment serving real end users is called ___.",
+      "related": [
+        "staging",
+        "deploy",
+        "rollback",
+        "feature-flag"
+      ]
     },
     {
       "id": "hosting",
@@ -1013,7 +2484,22 @@
       "kind": "concept",
       "definition": "услуга или сервер, на котором размещают сайт или приложение.",
       "explanation": "Услуга или сервер, на котором размещают сайт или приложение.",
-      "why": "Выбрал хостинг — знаешь, где искать логи."
+      "why": "Выбрал хостинг — знаешь, где искать логи.",
+      "enPron": "хо́устинг · /ˈhoʊstɪŋ/",
+      "collocations": [
+        "static hosting",
+        "cloud hosting",
+        "GitHub Pages"
+      ],
+      "enUsage": "Because Vibe-Quiz is static HTML/CSS/JS, free GitHub Pages hosting is all it needs.",
+      "enUsageRu": "Так как Вайб-квиз — статический HTML/CSS/JS, ему достаточно бесплатного хостинга GitHub Pages.",
+      "enCloze": "The server or platform that makes your site reachable on the internet is ___.",
+      "related": [
+        "deploy",
+        "production",
+        "ci-cd",
+        "build"
+      ]
     },
     {
       "id": "rollback",
@@ -1022,7 +2508,21 @@
       "kind": "concept",
       "definition": "возврат приложения к предыдущей версии после неудачного обновления.",
       "explanation": "Возврат на предыдущую версию.",
-      "why": "Умей это до первого инцидента."
+      "why": "Умей это до первого инцидента.",
+      "enPron": "ро́улбэк · /ˈroʊlbæk/",
+      "collocations": [
+        "trigger a rollback",
+        "rollback plan"
+      ],
+      "enUsage": "Always have a fast rollback plan in case a new release spikes errors.",
+      "enUsageRu": "Всегда имей быстрый план отката на случай, если новый релиз вызовет всплеск ошибок.",
+      "enCloze": "Reverting a broken deployment back to the last known good version is a ___.",
+      "related": [
+        "git-revert",
+        "deploy",
+        "production",
+        "feature-flag"
+      ]
     },
     {
       "id": "ci-cd",
@@ -1031,7 +2531,22 @@
       "kind": "concept",
       "definition": "автоматизация проверки, сборки и публикации кода при изменениях в репозитории.",
       "explanation": "Автопроверка при каждом пуше: тесты, линтер, сборка.",
-      "why": "Автоматика вместо памяти. Меньше ручных шагов — меньше ошибок."
+      "why": "Автоматика вместо памяти. Меньше ручных шагов — меньше ошибок.",
+      "enPron": "си-ай си-ди́ · /ˌsiː aɪ ˌsiː ˈdiː/",
+      "collocations": [
+        "CI pipeline",
+        "CI checks failed",
+        "continuous deployment"
+      ],
+      "enUsage": "Our CI/CD pipeline runs lint, type-check, and tests automatically on every pull request.",
+      "enUsageRu": "Наш CI/CD-пайплайн автоматически запускает линтер, проверку типов и тесты на каждом PR.",
+      "enCloze": "Automated testing and deployment triggered on every push is called ___.",
+      "related": [
+        "build",
+        "test",
+        "deploy",
+        "lint"
+      ]
     },
     {
       "id": "system-prompt",
@@ -1040,7 +2555,21 @@
       "kind": "concept",
       "definition": "общие инструкции, определяющие правила и стиль работы AI-модели.",
       "explanation": "Общие инструкции, определяющие правила и стиль работы AI-модели.",
-      "why": "То, что действует всегда, независимо от твоего запроса."
+      "why": "То, что действует всегда, независимо от твоего запроса.",
+      "enPron": "си́стем промпт · /ˈsɪstəm prɒmpt/",
+      "collocations": [
+        "system instructions",
+        "override system prompt"
+      ],
+      "enUsage": "The system prompt sets the agent's role, tone, and permanent rules for the whole session.",
+      "enUsageRu": "Системный промпт задаёт роль, тон и постоянные правила агента на всю сессию.",
+      "enCloze": "High-priority instructions that guide the model behind the scenes form the ___.",
+      "related": [
+        "prompt",
+        "rules-file",
+        "guardrails",
+        "context"
+      ]
     },
     {
       "id": "context-window",
@@ -1050,7 +2579,21 @@
       "definition": "объём текста и сведений, который модель может учитывать в одном запросе и ответе.",
       "explanation": "Лимит текста, который модель держит в работе.",
       "why": "Длинный диалог теряет начало: лучше новый чат с пересказом.",
-      "pitfall": "Тянуть один чат до упора — Модель теряет контекст и путается. Новый чат с кратким пересказом."
+      "pitfall": "Тянуть один чат до упора — Модель теряет контекст и путается. Новый чат с кратким пересказом.",
+      "enPron": "ко́нтекст уи́ндоу · /ˈkɒntekst ˈwɪndoʊ/",
+      "collocations": [
+        "fill the context window",
+        "compact context"
+      ],
+      "enUsage": "When a chat gets too long, older details fall out of the model's context window.",
+      "enUsageRu": "Когда чат становится слишком длинным, старые детали выпадают из контекстного окна модели.",
+      "enCloze": "The maximum amount of text a model can read at once is its ___.",
+      "related": [
+        "token",
+        "context",
+        "context-rot",
+        "retrieval"
+      ]
     },
     {
       "id": "token",
@@ -1059,7 +2602,22 @@
       "kind": "concept",
       "definition": "единица текста, на которую модель разбивает входные данные и ответы. Токены не всегда совпадают со словами.",
       "explanation": "Кусочек текста, около 3/4 слова; модели считают в токенах.",
-      "why": "Отсюда лимиты и цена. Код — плотный текст."
+      "why": "Отсюда лимиты и цена. Код — плотный текст.",
+      "enPron": "то́укен · /ˈtoʊkən/",
+      "collocations": [
+        "token limit",
+        "input/output tokens",
+        "burn tokens"
+      ],
+      "enUsage": "Pasting huge minified files wastes thousands of tokens without helping the model.",
+      "enUsageRu": "Вставка огромных минифицированных файлов тратит тысячи токенов, не помогая модели.",
+      "enCloze": "LLMs measure text length and pricing in chunks called a ___.",
+      "related": [
+        "context-window",
+        "context-rot",
+        "prompt",
+        "retrieval"
+      ]
     },
     {
       "id": "hallucination",
@@ -1069,7 +2627,21 @@
       "definition": "правдоподобный, но неверный ответ модели.",
       "explanation": "Модель уверенно придумала несуществующую функцию или библиотеку.",
       "why": "Причина №1, почему код надо запускать, а не читать «на веру».",
-      "pitfall": "Верить, что ИИ знает версии библиотек — Галлюцинации в API. Прикладывай документацию и проси проверить."
+      "pitfall": "Верить, что ИИ знает версии библиотек — Галлюцинации в API. Прикладывай документацию и проси проверить.",
+      "enPron": "халюсинэ́йшн · /həˌluːsɪˈneɪʃən/",
+      "collocations": [
+        "model hallucination",
+        "hallucinate an API"
+      ],
+      "enUsage": "Always verify imported library methods — an agent can hallucinate a flag that doesn't exist.",
+      "enUsageRu": "Всегда проверяй методы библиотек — агент может выдумать флаг, которого не существует.",
+      "enCloze": "When an AI confidently invents a non-existent function or file path, that's a ___.",
+      "related": [
+        "guardrails",
+        "human-in-the-loop",
+        "retrieval",
+        "acceptance-criteria"
+      ]
     },
     {
       "id": "tool-calling",
@@ -1078,7 +2650,21 @@
       "kind": "concept",
       "definition": "способность агента вызывать инструменты, например терминал, поиск или чтение файлов.",
       "explanation": "Способность агента вызывать инструменты: терминал, поиск, чтение файлов.",
-      "why": "Видишь, что агент реально сделал, а не только написал."
+      "why": "Видишь, что агент реально сделал, а не только написал.",
+      "enPron": "тул ко́линг · /tuːl ˈkɔːlɪŋ/",
+      "collocations": [
+        "invoke a tool",
+        "function calling"
+      ],
+      "enUsage": "Through tool calling, the agent can read files, run tests, and inspect git diff directly.",
+      "enUsageRu": "Через вызов инструментов агент может сам читать файлы, запускать тесты и смотреть git diff.",
+      "enCloze": "Letting an LLM execute real actions like file reads or shell commands is ___.",
+      "related": [
+        "agent-loop",
+        "mcp",
+        "skill",
+        "subagent"
+      ]
     },
     {
       "id": "agent-loop",
@@ -1087,7 +2673,21 @@
       "kind": "concept",
       "definition": "цикл работы агента: понять задачу, выполнить действие, проверить результат и при необходимости повторить.",
       "explanation": "Понять задачу, выполнить действие, проверить результат и при необходимости повторить.",
-      "why": "Проверка внутри цикла — то, что отличает работу от текста."
+      "why": "Проверка внутри цикла — то, что отличает работу от текста.",
+      "enPron": "э́йджент луп · /ˈeɪdʒənt luːp/",
+      "collocations": [
+        "plan-act-verify loop",
+        "stuck in a loop"
+      ],
+      "enUsage": "In an agent loop, the model reads code, edits a file, runs tests, and iterates until green.",
+      "enUsageRu": "В агентском цикле модель читает код, правит файл, запускает тесты и повторяет, пока всё не пройдёт.",
+      "enCloze": "The cycle where an AI plans, calls tools, checks results, and adjusts is an ___.",
+      "related": [
+        "tool-calling",
+        "human-in-the-loop",
+        "subagent",
+        "guardrails"
+      ]
     },
     {
       "id": "human-in-the-loop",
@@ -1096,7 +2696,21 @@
       "kind": "concept",
       "definition": "процесс, в котором человек проверяет или подтверждает действия AI-агента.",
       "explanation": "Процесс, в котором человек проверяет или подтверждает действия AI-агента.",
-      "why": "Подтверждай публикацию, удаление и деплой в прод."
+      "why": "Подтверждай публикацию, удаление и деплой в прод.",
+      "enPron": "хью́ман ин зэ луп · /ˈhjuːmən ɪn ðə luːp/",
+      "collocations": [
+        "approve before running",
+        "human review"
+      ],
+      "enUsage": "Keep a human-in-the-loop before destructive git commands or production deployments.",
+      "enUsageRu": "Оставляй человека в контуре перед разрушительными командами Git или деплоем в прод.",
+      "enCloze": "Requiring a person to approve risky steps or review diffs is ___.",
+      "related": [
+        "code-review",
+        "guardrails",
+        "agent-loop",
+        "dry-run"
+      ]
     },
     {
       "id": "retrieval",
@@ -1105,7 +2719,21 @@
       "kind": "concept",
       "definition": "получение нужных сведений из документов, файлов или базы данных для ответа модели.",
       "explanation": "Получение нужных сведений из документов, файлов или базы данных для ответа модели.",
-      "why": "Знание агента ограничено тем, что он нашёл."
+      "why": "Знание агента ограничено тем, что он нашёл.",
+      "enPron": "ритри́вэл · /rɪˈtriːvəl/",
+      "collocations": [
+        "RAG / retrieval",
+        "retrieve relevant docs"
+      ],
+      "enUsage": "Good retrieval pulls only the relevant files into context instead of dumping the whole repo.",
+      "enUsageRu": "Хороший поиск контекста подтягивает только нужные файлы, а не вываливает весь репозиторий.",
+      "enCloze": "Fetching only the most relevant snippets from docs or code before answering is ___.",
+      "related": [
+        "context-window",
+        "context",
+        "hallucination",
+        "token"
+      ]
     },
     {
       "id": "code-generation",
@@ -1114,7 +2742,21 @@
       "kind": "concept",
       "definition": "создание кода моделью на основе инструкции.",
       "explanation": "Создание кода моделью на основе инструкции.",
-      "why": "Проверяй сгенерированный код так же строго, как чужой."
+      "why": "Проверяй сгенерированный код так же строго, как чужой.",
+      "enPron": "ко́уд дженерэ́йшн · /koʊd ˌdʒenəˈreɪʃən/",
+      "collocations": [
+        "AI codegen",
+        "generate boilerplate"
+      ],
+      "enUsage": "Code generation is fast, so the real bottleneck shifts to specification and verification.",
+      "enUsageRu": "Генерация кода быстрая, поэтому главным узким местом становятся спецификация и проверка.",
+      "enCloze": "Having an AI write functions or files from a prompt is ___.",
+      "related": [
+        "scaffold",
+        "boilerplate",
+        "spec-driven",
+        "ai-code-review"
+      ]
     },
     {
       "id": "ai-code-review",
@@ -1123,7 +2765,21 @@
       "kind": "concept",
       "definition": "проверка кода AI-агентом с поиском ошибок, рисков и несоответствий требованиям.",
       "explanation": "Проверка кода AI-агентом с поиском ошибок, рисков и несоответствий требованиям.",
-      "why": "Второй агент ловит то, что ты устал не видеть."
+      "why": "Второй агент ловит то, что ты устал не видеть.",
+      "enPron": "эй-ай ко́уд ривью́ · /ˌeɪ ˈaɪ koʊd rɪˈvjuː/",
+      "collocations": [
+        "automated review",
+        "second-pass review"
+      ],
+      "enUsage": "Use AI code review as a first filter for obvious bugs, then do a final human check.",
+      "enUsageRu": "Используй AI code review как первый фильтр для очевидных багов, а затем сделай финальную ручную проверку.",
+      "enCloze": "Asking an LLM to audit a diff for edge cases and security flaws is ___.",
+      "related": [
+        "code-review",
+        "diff",
+        "human-in-the-loop",
+        "guardrails"
+      ]
     },
     {
       "id": "guardrails",
@@ -1133,7 +2789,481 @@
       "definition": "правила и ограничения, которые задают допустимые действия агента.",
       "explanation": "Ограничители: что агенту нельзя.",
       "why": "Страховка от «удали всё».",
-      "pitfall": "Дать агенту полный доступ — Может удалить нужное. Минимум прав, sandbox, подтверждения."
+      "pitfall": "Дать агенту полный доступ — Может удалить нужное. Минимум прав, sandbox, подтверждения.",
+      "enPron": "га́рдрэйлз · /ˈɡɑːrdreɪlz/",
+      "collocations": [
+        "set guardrails",
+        "safety guardrails"
+      ],
+      "enUsage": "Clear guardrails like 'don't touch CSS' and 'run tests' keep vibe coding predictable.",
+      "enUsageRu": "Чёткие ограничители вроде «не трогай CSS» и «запусти тесты» делают вайб-кодинг предсказуемым.",
+      "enCloze": "Explicit boundaries that stop an AI agent from making unwanted changes are ___.",
+      "related": [
+        "rules-file",
+        "human-in-the-loop",
+        "scope-creep",
+        "system-prompt"
+      ]
+    },
+    {
+      "id": "mcp",
+      "term": "MCP (Model Context Protocol)",
+      "category": "ai-agent",
+      "kind": "concept",
+      "definition": "открытый стандарт подключения AI-агента к внешним инструментам, базам данных и сервисам.",
+      "explanation": "Как USB-C для AI: один протокол, чтобы агент мог ходить в GitHub, Figma, БД или браузер.",
+      "why": "Позволяет агенту работать с реальными данными, а не только с текстом из чата.",
+      "example": "Подключить MCP-сервер GitHub или Postgres к агенту.",
+      "pitfall": "Подключать лишние MCP-серверы с правами на запись без нужды — расширяет риск случайных изменений.",
+      "enPron": "эм-си-пи́ · /ˌem siː ˈpiː/",
+      "collocations": [
+        "MCP server",
+        "connect via MCP",
+        "MCP tool"
+      ],
+      "enUsage": "Connect the Postgres MCP server in read-only mode so the agent can inspect the schema.",
+      "enUsageRu": "Подключи MCP-сервер Postgres в режиме только чтения, чтобы агент мог изучить схему.",
+      "enCloze": "An open protocol for plugging external tools and data sources into an AI agent is ___.",
+      "related": [
+        "tool-calling",
+        "skill",
+        "guardrails",
+        "api"
+      ]
+    },
+    {
+      "id": "rules-file",
+      "term": "rules / AGENTS.md",
+      "category": "ai-agent",
+      "kind": "concept",
+      "definition": "файл с постоянными правилами проекта (стиль, стек, запреты), который агент читает автоматически.",
+      "explanation": "Памятка в корне репозитория, чтобы не повторять одни и те же ограничения в каждом промпте.",
+      "why": "Экономит время и удерживает агента в рамках архитектуры проекта.",
+      "example": "AGENTS.md: «Используй pnpm, не добавляй зависимости без спроса, запускай тесты».",
+      "pitfall": "Раздувать файл правил до 500 строк — агент начнёт игнорировать важные пункты.",
+      "enPron": "рулз / э́йджентс эм-ди́ · /ruːlz/",
+      "collocations": [
+        "project rules",
+        "workspace rules",
+        "follow AGENTS.md"
+      ],
+      "enUsage": "Put our coding conventions in AGENTS.md so every new agent session follows them automatically.",
+      "enUsageRu": "Положи наши соглашения по коду в AGENTS.md, чтобы каждая новая сессия агента соблюдала их автоматически.",
+      "enCloze": "Store permanent repo instructions for AI assistants in a ___ file.",
+      "related": [
+        "system-prompt",
+        "guardrails",
+        "skill",
+        "codebase"
+      ]
+    },
+    {
+      "id": "skill",
+      "term": "agent skill",
+      "category": "ai-agent",
+      "kind": "concept",
+      "definition": "переиспользуемая инструкция (SKILL.md) для типовой задачи агента, загружаемая по требованию.",
+      "explanation": "Мини-руководство с проверенным порядком действий, которое агент открывает, когда задача совпадает.",
+      "why": "Убирает повторение ошибок на сложных процедурах вроде деплоя или миграций.",
+      "example": "Скилл powershell-safe с правилами для PowerShell 5.1.",
+      "pitfall": "Держать всё в одном системном промпте вместо отдельных скиллов — забивает контекст.",
+      "enPron": "э́йджент скил · /ˈeɪdʒənt skɪl/",
+      "collocations": [
+        "load a skill",
+        "reusable skill",
+        "custom skill"
+      ],
+      "enUsage": "Create an agent skill for our release checklist so the agent never skips cache bumping.",
+      "enUsageRu": "Создай скилл агента для нашего чек-листа релиза, чтобы агент не забывал обновлять версию кэша.",
+      "enCloze": "A reusable on-demand playbook that teaches an AI how to do a recurring workflow is an ___.",
+      "related": [
+        "rules-file",
+        "tool-calling",
+        "mcp",
+        "spec-driven"
+      ]
+    },
+    {
+      "id": "subagent",
+      "term": "subagent",
+      "category": "ai-agent",
+      "kind": "concept",
+      "definition": "отдельный вспомогательный агент со своим чистым контекстом для узкой подзадачи.",
+      "explanation": "Помощник, которому главный агент делегирует поиск, ревью или проверку в браузере.",
+      "why": "Не засоряет основной контекст десятками промежуточных чтений и позволяет работать параллельно.",
+      "example": "Запустить research-субагента для аудита 30 файлов.",
+      "pitfall": "Давать субагенту размытую задачу без формата ответа — вернёт лишний шум.",
+      "enPron": "сабэ́йджент · /ˈsʌbˌeɪdʒənt/",
+      "collocations": [
+        "delegate to a subagent",
+        "parallel subagents"
+      ],
+      "enUsage": "Delegate the codebase search to a subagent so the main conversation stays focused.",
+      "enUsageRu": "Делегируй поиск по кодовой базе субагенту, чтобы основной диалог оставался сфокусированным.",
+      "enCloze": "To keep the main context clean, delegate an isolated research task to a ___.",
+      "related": [
+        "agent-loop",
+        "context-window",
+        "context-rot",
+        "tool-calling"
+      ]
+    },
+    {
+      "id": "context-rot",
+      "term": "context rot",
+      "category": "ai-agent",
+      "kind": "concept",
+      "definition": "падение качества ответов AI в длинной сессии из-за накопления устаревших попыток, логов и правок.",
+      "explanation": "Когда чат переполнен старыми ошибками и противоречивыми версиями, агент начинает путаться.",
+      "why": "Вовремя сжатый или перезапущенный чат экономит часы отладки.",
+      "example": "После 40 сообщений и 5 откатов лучше начать новую сессию с чистым резюме.",
+      "pitfall": "Продолжать спорить с агентом в забитом чате вместо компактного перезапуска.",
+      "enPron": "ко́нтекст рот · /ˈkɒntekst rɒt/",
+      "collocations": [
+        "avoid context rot",
+        "compact the session",
+        "fresh context"
+      ],
+      "enUsage": "Start a fresh chat with a clean summary to avoid context rot after a long debugging session.",
+      "enUsageRu": "Начни новый чат с чистым резюме, чтобы избежать деградации контекста после долгой отладки.",
+      "enCloze": "When accumulated old errors degrade an AI's accuracy in a long chat, that's ___.",
+      "related": [
+        "context-window",
+        "context",
+        "token",
+        "subagent"
+      ]
+    },
+    {
+      "id": "few-shot",
+      "term": "few-shot prompting",
+      "category": "ai-agent",
+      "kind": "concept",
+      "definition": "техника промптинга, при которой в запрос добавляют 2–3 готовых примера нужного формата.",
+      "explanation": "Показать агенту образец «вход → выход» вместо долгих абстрактных объяснений.",
+      "why": "Резко повышает точность стиля, структуры JSON и формулировок.",
+      "example": "Дать 2 примера карточек терминов, чтобы агент сгенерировал ещё 20 в том же стиле.",
+      "pitfall": "Давать противоречивые примеры — модель скопирует и ошибки из образца.",
+      "enPron": "фью-шо́т про́мптинг · /fjuː ʃɒt ˈprɒmptɪŋ/",
+      "collocations": [
+        "few-shot examples",
+        "zero-shot vs few-shot"
+      ],
+      "enUsage": "Use few-shot prompting with two sample JSON entries so the output matches our schema exactly.",
+      "enUsageRu": "Используй few-shot prompting с двумя примерами JSON, чтобы вывод точно совпал с нашей схемой.",
+      "enCloze": "Providing 2–3 concrete input/output examples inside your prompt is called ___.",
+      "related": [
+        "prompt",
+        "spec-driven",
+        "code-generation",
+        "schema"
+      ]
+    },
+    {
+      "id": "spec-driven",
+      "term": "spec-driven development",
+      "category": "ai-agent",
+      "kind": "concept",
+      "definition": "подход, при котором сначала фиксируют краткий план/спецификацию и критерии приёмки, и только потом генерируют код.",
+      "explanation": "Сначала договориться с агентом о том, ЧТО строим, а потом писать код.",
+      "why": "Главное лекарство против расползания требований и переделок в вайб-кодинге.",
+      "example": "Согласовать implementation_plan.md перед правкой 5 файлов.",
+      "pitfall": "Сразу писать «сделай красиво» без критериев — агент додумает лишнее.",
+      "enPron": "спэк-дри́вен дивэ́лопмент · /spek ˈdrɪvən dɪˈveləpmənt/",
+      "collocations": [
+        "write a spec first",
+        "approve the plan"
+      ],
+      "enUsage": "Spec-driven development prevents rework because you catch wrong assumptions before any code is written.",
+      "enUsageRu": "Разработка от спецификации предотвращает переделки, так как ошибочные допущения ловятся до написания кода.",
+      "enCloze": "Agreeing on a short plan and acceptance criteria before coding is ___.",
+      "related": [
+        "acceptance-criteria",
+        "prompt",
+        "scope-creep",
+        "code-generation"
+      ]
+    },
+    {
+      "id": "dry-run",
+      "term": "dry run",
+      "category": "code-agent",
+      "kind": "concept",
+      "definition": "пробный запуск команды или скрипта, который показывает, что будет сделано, но ничего не меняет на диске.",
+      "explanation": "Репетиция без последствий перед массовым удалением, миграцией или деплоем.",
+      "why": "Спасает от случайной потери данных и массовых ошибок.",
+      "example": "git clean -n (dry run) покажет список файлов к удалению, не удаляя их.",
+      "pitfall": "Запускать массовое переименование или миграцию сразу без dry run.",
+      "enPron": "драй ран · /draɪ rʌn/",
+      "collocations": [
+        "run a dry run",
+        "--dry-run flag"
+      ],
+      "enUsage": "Run the migration script with --dry-run first to inspect which records would be affected.",
+      "enUsageRu": "Сначала запусти скрипт миграции с --dry-run, чтобы увидеть, какие записи будут затронуты.",
+      "enCloze": "Preview what a destructive command will do without actually changing files by running a ___.",
+      "related": [
+        "cli",
+        "human-in-the-loop",
+        "rollback",
+        "migration"
+      ]
+    },
+    {
+      "id": "scope-creep",
+      "term": "scope creep",
+      "category": "code-agent",
+      "kind": "concept",
+      "definition": "неконтролируемое расползание объёма задачи, когда по ходу работы добавляются лишние правки и фичи.",
+      "explanation": "Просил починить кнопку, а агент заодно переписал стили, обновил 3 файла и добавил тёмную тему.",
+      "why": "Раздутые изменения трудно проверять и опасно выкатывать.",
+      "example": "Зафиксировать «не-цели» в плане, чтобы избежать scope creep.",
+      "pitfall": "Принимать огромный diff «раз уж агент старался» — внутри часто прячутся регрессии.",
+      "enPron": "ско́уп крип · /skoʊp kriːp/",
+      "collocations": [
+        "prevent scope creep",
+        "stay in scope",
+        "out of scope"
+      ],
+      "enUsage": "Keep this PR strictly focused on the login fix to avoid scope creep.",
+      "enUsageRu": "Держи этот PR строго в рамках фикса входа, чтобы избежать расползания задачи.",
+      "enCloze": "When extra unplanned edits quietly pile onto a simple task, that is ___.",
+      "related": [
+        "guardrails",
+        "spec-driven",
+        "diff",
+        "patch"
+      ]
+    },
+    {
+      "id": "fallback",
+      "term": "fallback",
+      "category": "code-agent",
+      "kind": "concept",
+      "definition": "запасной вариант поведения программы, если основной способ недоступен или завершился ошибкой.",
+      "explanation": "План Б в коде: нет сети — берём из кэша; нет голоса озвучки — скрываем кнопку.",
+      "why": "Делает приложение устойчивым вместо белого экрана и падений.",
+      "example": "Если localStorage недоступен, показывать предупреждение и работать в памяти.",
+      "pitfall": "Молча проглатывать ошибку в fallback без лога — баг становится невидимым.",
+      "enPron": "фо́лбэк · /ˈfɔːlbæk/",
+      "collocations": [
+        "graceful fallback",
+        "fallback value",
+        "fallback UI"
+      ],
+      "enUsage": "Provide a graceful fallback when speechSynthesis is unavailable in the user's browser.",
+      "enUsageRu": "Сделай аккуратный запасной вариант, если speechSynthesis недоступен в браузере пользователя.",
+      "enCloze": "A backup behavior used when the primary API or feature fails is a ___.",
+      "related": [
+        "edge-case",
+        "response",
+        "runtime-error",
+        "route"
+      ]
+    },
+    {
+      "id": "idempotent",
+      "term": "idempotent",
+      "category": "code-agent",
+      "kind": "concept",
+      "definition": "свойство операции давать одинаковый результат при однократном и повторном запуске без побочных дублей.",
+      "explanation": "Нажал «Оплатить» или запустил скрипт дважды — списалось и создалось всё равно один раз.",
+      "why": "Критично для скриптов, миграций, вебхуков и повторных запросов в сети.",
+      "example": "Скрипт импорта, который обновляет запись по ID вместо создания дубликата.",
+      "pitfall": "Писать неидемпотентный скрипт сидирования — второй запуск удваивает строки в базе.",
+      "enPron": "айде́мпотент · /ˌaɪdemˈpoʊtənt/",
+      "collocations": [
+        "idempotent request",
+        "idempotent script",
+        "idempotency key"
+      ],
+      "enUsage": "Make the data import script idempotent so running it twice never creates duplicate rows.",
+      "enUsageRu": "Сделай скрипт импорта идемпотентным, чтобы повторный запуск никогда не создавал дубликаты строк.",
+      "enCloze": "An operation that produces the same end state even if run multiple times is ___.",
+      "related": [
+        "migration",
+        "webhook",
+        "api",
+        "dry-run"
+      ]
+    },
+    {
+      "id": "breaking-change",
+      "term": "breaking change",
+      "category": "code-agent",
+      "kind": "concept",
+      "definition": "изменение, которое нарушает обратную совместимость со старыми данными, конфигами или клиентами.",
+      "explanation": "Переименовал поле в JSON прогресса — у старых пользователей слетел их сохранённый прогресс.",
+      "why": "Требует миграции данных или предупреждения, иначе ломает живых пользователей.",
+      "example": "Удалить старый ключ из localStorage без миграции — это breaking change.",
+      "pitfall": "Незаметно внести breaking change при «безобидном» рефакторинге.",
+      "enPron": "брэ́йкинг чэйндж · /ˈbreɪkɪŋ tʃeɪndʒ/",
+      "collocations": [
+        "avoid breaking changes",
+        "backwards compatible"
+      ],
+      "enUsage": "Add new fields to terms.json without introducing a breaking change to existing progress exports.",
+      "enUsageRu": "Добавь новые поля в terms.json, не внося ломающих изменений в существующий экспорт прогресса.",
+      "enCloze": "Renaming a required JSON key in a way that breaks existing saved files is a ___.",
+      "related": [
+        "regression",
+        "schema",
+        "migration",
+        "rollback"
+      ]
+    },
+    {
+      "id": "git-worktree",
+      "term": "git worktree",
+      "category": "git-cmd",
+      "kind": "command",
+      "definition": "механизм Git, позволяющий открыть несколько разных веток одного репозитория в отдельных папках одновременно.",
+      "explanation": "Не нужно делать stash и переключать ветку: каждая задача или AI-агент работает в своей папке.",
+      "why": "Идеально для параллельной работы с AI-агентами над разными задачами без конфликтов.",
+      "example": "git worktree add ../vibe-quiz-fix fix/mobile",
+      "pitfall": "Забывать удалять старые worktree после слияния ветки.",
+      "enPron": "гит уо́рктри · /ɡɪt ˈwɜːrktriː/",
+      "collocations": [
+        "isolated worktree",
+        "add a worktree"
+      ],
+      "enUsage": "Use git worktree so two AI agents can work on separate branches without clobbering each other's files.",
+      "enUsageRu": "Используй git worktree, чтобы два AI-агента могли работать в разных ветках, не затирая файлы друг друга.",
+      "enCloze": "Check out a second branch into a separate folder simultaneously using ___.",
+      "related": [
+        "branch",
+        "workspace",
+        "subagent",
+        "git-switch"
+      ]
+    },
+    {
+      "id": "rebase",
+      "term": "git rebase",
+      "category": "git-cmd",
+      "kind": "command",
+      "definition": "перенос локальных коммитов вашей ветки поверх актуального состояния другой ветки (например, main).",
+      "explanation": "Делает историю коммитов ровной линией без лишних merge-коммитов.",
+      "why": "Удобно актуализировать свою локальную ветку перед открытием PR.",
+      "example": "git rebase main",
+      "pitfall": "Делать rebase на уже опубликованной общей ветке — переписывает историю и ломает коллег.",
+      "enPron": "гит рибэ́йс · /ɡɪt ˌriːˈbeɪs/",
+      "collocations": [
+        "rebase onto main",
+        "interactive rebase"
+      ],
+      "enUsage": "Rebase your local feature branch onto main before opening the pull request.",
+      "enUsageRu": "Перебазируй свою локальную ветку фичи поверх main перед открытием pull request.",
+      "enCloze": "Replay your local commits cleanly on top of the latest main branch with ___.",
+      "related": [
+        "git-merge",
+        "merge-conflict",
+        "commit",
+        "pull-request"
+      ]
+    },
+    {
+      "id": "rate-limit",
+      "term": "rate limit",
+      "category": "web",
+      "kind": "concept",
+      "definition": "ограничение на число запросов к API или серверу за единицу времени (обычно ответ HTTP 429).",
+      "explanation": "Защита сервиса от перегрузки: слишком частые запросы временно блокируются.",
+      "why": "Важно учитывать при парсинге, работе с LLM API и повторных попытках.",
+      "example": "HTTP 429 Too Many Requests — сработал rate limit, нужна пауза (backoff).",
+      "pitfall": "Долбить API в бесконечном цикле без задержки — приведёт к бану ключа.",
+      "enPron": "рэ́йт ли́мит · /reɪt ˈlɪmɪt/",
+      "collocations": [
+        "hit a rate limit",
+        "429 Too Many Requests",
+        "exponential backoff"
+      ],
+      "enUsage": "The script hit the API rate limit, so we added a retry with exponential backoff.",
+      "enUsageRu": "Скрипт упёрся в лимит частоты запросов API, поэтому мы добавили повтор с нарастающей паузой.",
+      "enCloze": "When an API returns HTTP 429 Too Many Requests, you have hit a ___.",
+      "related": [
+        "api",
+        "http-status-code",
+        "middleware",
+        "fallback"
+      ]
+    },
+    {
+      "id": "cors",
+      "term": "CORS",
+      "category": "web",
+      "kind": "concept",
+      "definition": "механизм безопасности браузера, ограничивающий запросы со страницы одного домена к API на другом домене.",
+      "explanation": "Если сервер не прислал разрешающий заголовок Access-Control-Allow-Origin, браузер заблокирует ответ.",
+      "why": "Одна из самых частых ошибок при подключении фронтенда к внешнему API.",
+      "example": "Blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present.",
+      "pitfall": "Искать баг во фронтенде, когда CORS настраивается на стороне сервера или прокси.",
+      "enPron": "корс · /kɔːrz/",
+      "collocations": [
+        "CORS error",
+        "CORS policy",
+        "preflight request"
+      ],
+      "enUsage": "The browser blocked the fetch call due to a CORS error, so we enabled the allowed origin on the backend.",
+      "enUsageRu": "Браузер заблокировал fetch-запрос из-за ошибки CORS, поэтому мы разрешили домен на бэкенде.",
+      "enCloze": "Browser security rules blocking cross-domain fetch requests are enforced by ___.",
+      "related": [
+        "request",
+        "backend",
+        "api",
+        "cookie"
+      ]
+    },
+    {
+      "id": "webhook",
+      "term": "webhook",
+      "category": "web",
+      "kind": "concept",
+      "definition": "автоматический HTTP-запрос, который внешний сервис сам отправляет на ваш сервер при наступлении события.",
+      "explanation": "Вместо того чтобы постоянно спрашивать «оплата прошла?», сервис сам присылает уведомление.",
+      "why": "Стандарт для оплат, Telegram/VK-ботов и уведомлений GitHub.",
+      "example": "Stripe отправляет webhook на /api/payments/webhook после успешной оплаты.",
+      "pitfall": "Не проверять подпись webhook — злоумышленник сможет прислать фейковую «оплату».",
+      "enPron": "уэ́бхук · /ˈwebhʊk/",
+      "collocations": [
+        "webhook payload",
+        "verify webhook signature",
+        "webhook endpoint"
+      ],
+      "enUsage": "Verify the webhook signature and make the handler idempotent in case the provider retries delivery.",
+      "enUsageRu": "Проверяй подпись вебхука и делай обработчик идемпотентным на случай повторной доставки.",
+      "enCloze": "An event-driven HTTP callback pushed from an external service to your endpoint is a ___.",
+      "related": [
+        "endpoint",
+        "api",
+        "idempotent",
+        "secret"
+      ]
+    },
+    {
+      "id": "feature-flag",
+      "term": "feature flag",
+      "category": "release",
+      "kind": "concept",
+      "definition": "переключатель в конфиге, позволяющий включать или выключать новую функцию без повторного деплоя.",
+      "explanation": "Рубильник для новой фичи: выкатил код, включил сначала для себя, при проблеме выключил за секунду.",
+      "why": "Снижает риск релизов и позволяет тестировать фичи на части пользователей.",
+      "example": "ENABLE_ENGLISH_MODE=true в настройках окружения.",
+      "pitfall": "Оставлять десятки старых feature flags в коде навсегда — растёт техдолг.",
+      "enPron": "фи́чер флэг · /ˈfiːtʃər flæɡ/",
+      "collocations": [
+        "behind a feature flag",
+        "toggle a feature flag"
+      ],
+      "enUsage": "Ship the new quiz mode behind a feature flag so we can turn it off instantly if issues appear.",
+      "enUsageRu": "Выкати новый режим квиза под фича-флагом, чтобы его можно было мгновенно выключить при проблемах.",
+      "enCloze": "Toggle a new capability on or off at runtime without redeploying using a ___.",
+      "related": [
+        "production",
+        "rollback",
+        "deploy",
+        "environment-variable"
+      ]
     }
   ],
   "phrases": [
@@ -1141,127 +3271,1054 @@
       "id": "ph-01",
       "text": "Сначала изучи структуру проекта, затем предложи план изменений.",
       "category": "Планирование",
-      "use": "Начинаешь новую задачу и не знаешь, с чего взять."
+      "use": "Начинаешь новую задачу и не знаешь, с чего взять.",
+      "en": "First inspect the project structure, then propose an implementation plan.",
+      "why": "Не даёт агенту броситься писать код вслепую до понимания архитектуры."
     },
     {
       "id": "ph-02",
       "text": "Меняй только файлы, относящиеся к этой задаче.",
       "category": "Ограничения",
-      "use": "В проекте много файлов, и лишние правки не нужны."
+      "use": "В проекте много файлов, и лишние правки не нужны.",
+      "en": "Modify only the files directly related to this task.",
+      "why": "Останавливает scope creep и случайные правки в соседних модулях."
     },
     {
       "id": "ph-03",
       "text": "Перед изменениями объясни, какие файлы собираешься затронуть.",
       "category": "Ограничения",
-      "use": "Хочешь заранее увидеть границы работы."
+      "use": "Хочешь заранее увидеть границы работы.",
+      "en": "Before making any edits, explain which files you plan to touch.",
+      "why": "Показывает границы работы заранее, пока ещё ничего не сломано."
     },
     {
       "id": "ph-04",
       "text": "Запусти тесты и сообщи, какие из них прошли.",
       "category": "Проверка",
-      "use": "Нужна честная картина, а не «вроде всё зелёное»."
+      "use": "Нужна честная картина, а не «вроде всё зелёное».",
+      "en": "Run the tests and report exactly which ones passed or failed.",
+      "why": "Заставляет агента реально запускать проверки, а не угадывать результат."
     },
     {
       "id": "ph-05",
       "text": "Не меняй внешний вид страницы, исправь только ошибку.",
       "category": "Ограничения",
-      "use": "Дизайн согласован, меняется только поведение."
+      "use": "Дизайн согласован, меняется только поведение.",
+      "en": "Do not change the page layout or styling; fix only the bug.",
+      "why": "Защищает согласованный дизайн от ненужных «улучшений» агента."
     },
     {
       "id": "ph-06",
       "text": "Покажи diff и объясни каждое существенное изменение.",
       "category": "Ревью",
-      "use": "Проверяешь чужой (и свой) код перед принятием."
+      "use": "Проверяешь чужой (и свой) код перед принятием.",
+      "en": "Show the diff and explain every significant change.",
+      "why": "Превращает diff в понятное ревью, где легко заметить лишнее."
     },
     {
       "id": "ph-07",
       "text": "Если требований недостаточно, сначала задай уточняющий вопрос.",
       "category": "Планирование",
-      "use": "Ты сам не можешь сформулировать критерии."
+      "use": "Ты сам не можешь сформулировать критерии.",
+      "en": "If the requirements are ambiguous, ask clarifying questions first.",
+      "why": "Снимает риск, что агент додумает критичную деталь по-своему."
     },
     {
       "id": "ph-08",
       "text": "Сохрани существующий стиль кода и соглашения проекта.",
       "category": "Ограничения",
-      "use": "В проекте есть свои правила форматирования."
+      "use": "В проекте есть свои правила форматирования.",
+      "en": "Preserve the existing code style and project conventions.",
+      "why": "Не даёт агенту переформатировать половину файла и засорить diff."
     },
     {
       "id": "ph-09",
       "text": "Проверь обработку пустого ввода и других граничных случаев.",
       "category": "Тесты",
-      "use": "Знаешь, что баги любят селиться на границах."
+      "use": "Знаешь, что баги любят селиться на границах.",
+      "en": "Check empty inputs and other edge cases.",
+      "why": "Ловит самые частые ошибки на границах до выхода в продакшен."
     },
     {
       "id": "ph-10",
       "text": "Не добавляй новые зависимости без объяснения.",
       "category": "Ограничения",
-      "use": "Не хочешь раздувать проект пакетами."
+      "use": "Не хочешь раздувать проект пакетами.",
+      "en": "Do not add new dependencies without explaining why they are needed.",
+      "why": "Удерживает проект лёгким и без лишних уязвимых пакетов."
     },
     {
       "id": "ph-11",
       "text": "Найди первопричину ошибки. Сначала изучи сообщения в консоли и связанные файлы, затем предложи минимальное исправление.",
       "category": "Отладка",
-      "use": "Ошибка повторяется, а причину не видно."
+      "use": "Ошибка повторяется, а причину не видно.",
+      "en": "Find the root cause of the error. Check the console output and related files first, then propose a minimal fix.",
+      "why": "Не даёт лечить симптом костылём вместо реальной причины."
     },
     {
       "id": "ph-12",
       "text": "Перед редактированием перечисли файлы, которые планируешь изменить, и объясни зачем.",
       "category": "Ограничения",
-      "use": "Страшно, что агент залезет не туда."
+      "use": "Страшно, что агент залезет не туда.",
+      "en": "Before editing, list the files you intend to change and explain why.",
+      "why": "Даёт точку контроля до того, как агент начнёт править код."
     },
     {
       "id": "ph-13",
       "text": "Сохрани текущий интерфейс. Исправь только логику отправки формы.",
       "category": "Ограничения",
-      "use": "Интерфейс согласован, сломалась отправка."
+      "use": "Интерфейс согласован, сломалась отправка.",
+      "en": "Keep the current UI intact. Fix only the form submission logic.",
+      "why": "Чётко разделяет визуал и логику при точечном фиксе."
     },
     {
       "id": "ph-14",
       "text": "Покажи diff после изменений и проверь, что в нём нет случайных правок.",
       "category": "Ревью",
-      "use": "Агент мог зацепить лишний файл."
+      "use": "Агент мог зацепить лишний файл.",
+      "en": "Show the diff after your edits and verify there are no accidental changes.",
+      "why": "Финальная проверка чистоты патча перед коммитом."
     },
     {
       "id": "ph-15",
       "text": "Добавь тесты для обычного сценария и для случая с пустыми данными.",
       "category": "Тесты",
-      "use": "Закрываешь баг и не хочешь его снова."
+      "use": "Закрываешь баг и не хочешь его снова.",
+      "en": "Add tests for both the happy path and empty/invalid input.",
+      "why": "Закрепляет исправление, чтобы баг не вернулся как регрессия."
     },
     {
       "id": "ph-16",
       "text": "Проверь проект на секреты в коде и не выводи значения ключей в ответ.",
       "category": "Безопасность",
-      "use": "Подозреваешь, что ключ попал в репозиторий."
+      "use": "Подозреваешь, что ключ попал в репозиторий.",
+      "en": "Scan the project for hardcoded secrets and do not print key values in your response.",
+      "why": "Предотвращает утечку ключей в Git и в историю чата."
     },
     {
       "id": "ph-17",
       "text": "Запусти подходящие проверки. Если какая-то команда завершится ошибкой, объясни причину.",
       "category": "Проверка",
-      "use": "Хочешь и результат, и разбор ошибок."
+      "use": "Хочешь и результат, и разбор ошибок.",
+      "en": "Run the relevant checks. If any command fails, explain the cause.",
+      "why": "Даёт честную диагностику вместо «готово» при красной сборке."
     },
     {
       "id": "ph-18",
       "text": "Не удаляй и не переписывай существующие изменения без моего подтверждения.",
       "category": "Ограничения",
-      "use": "В рабочей папке есть незакоммиченная работа."
+      "use": "В рабочей папке есть незакоммиченная работа.",
+      "en": "Do not delete or overwrite existing uncommitted changes without my confirmation.",
+      "why": "Бережёт твою текущую работу в working tree."
     },
     {
       "id": "ph-19",
       "text": "Проверь мобильную версию страницы и опиши обнаруженные проблемы.",
       "category": "Проверка",
-      "use": "Интерфейс должны открыть с телефона."
+      "use": "Интерфейс должны открыть с телефона.",
+      "en": "Check the mobile layout of the page and list any visual issues you find.",
+      "why": "Заставляет проверить узкий экран (375px), где чаще всего ломается вёрстка."
     },
     {
       "id": "ph-20",
       "text": "Сначала предложи план реализации. Не меняй код, пока я не подтвержу план.",
       "category": "Планирование",
-      "use": "Большая задача, где легко свернуть не туда."
+      "use": "Большая задача, где легко свернуть не туда.",
+      "en": "Propose an implementation plan first. Do not edit code until I approve it.",
+      "why": "Запускает spec-driven подход для нетривиальной задачи."
     },
     {
       "id": "ph-21",
       "text": "Сравни текущее поведение с критериями приёмки и укажи, какие пункты ещё не выполнены.",
       "category": "Проверка",
-      "use": "Хочешь честный статус готовности."
+      "use": "Хочешь честный статус готовности.",
+      "en": "Compare the current behavior against the acceptance criteria and list what is still missing.",
+      "why": "Честная сверка готовности без самообмана."
+    },
+    {
+      "id": "ph-22",
+      "text": "Разбей задачу на 3–4 маленьких независимых шага, чтобы каждый можно было проверить отдельно.",
+      "en": "Break this task into 3–4 small, independent steps so we can verify each one separately.",
+      "category": "Планирование",
+      "use": "Задача слишком большая для одного прохода, и нужно снизить риск.",
+      "why": "Маленькие шаги легче ревьюить, тестировать и откатывать."
+    },
+    {
+      "id": "ph-23",
+      "text": "Предложи 2–3 варианта решения, кратко опиши плюсы/минусы и порекомендуй самый простой.",
+      "en": "Propose 2–3 approaches, briefly outline the trade-offs, and recommend the simplest one.",
+      "category": "Планирование",
+      "use": "Выбираешь архитектуру и не хочешь переусложнить проект.",
+      "why": "Показывает компромиссы до написания кода и отсекает оверинжиниринг."
+    },
+    {
+      "id": "ph-24",
+      "text": "Сначала сделай минимальную рабочую версию (MVP) без лишних украшений.",
+      "en": "Build a minimal working version (MVP) first without extra bells and whistles.",
+      "category": "Планирование",
+      "use": "Нужно быстро проверить идею на реальных данных.",
+      "why": "Фокусирует агента на рабочем ядре вместо полировки мелочей."
+    },
+    {
+      "id": "ph-25",
+      "text": "Перечисли, что мы осознанно НЕ делаем в этой итерации.",
+      "en": "List what is explicitly out of scope for this iteration.",
+      "category": "Планирование",
+      "use": "Хочешь жёстко зафиксировать границы задачи от scope creep.",
+      "why": "Явные не-цели не дают агенту расползтись на соседние фичи."
+    },
+    {
+      "id": "ph-26",
+      "text": "Не делай скрытый рефакторинг соседнего кода — правь только то, что нужно для задачи.",
+      "en": "Avoid unrelated refactoring of nearby code; change only what is needed for this task.",
+      "category": "Ограничения",
+      "use": "Агенты часто «причёсывают» чужие функции и ломают рабочее.",
+      "why": "Делает diff минимальным и безопасным для ревью."
+    },
+    {
+      "id": "ph-27",
+      "text": "Сохрани обратную совместимость со старыми файлами прогресса и настройками.",
+      "en": "Keep full backwards compatibility with existing saved progress and settings.",
+      "category": "Ограничения",
+      "use": "Расширяешь схему JSON или localStorage у уже работающего приложения.",
+      "why": "Защищает пользователей от потери данных после обновления."
+    },
+    {
+      "id": "ph-28",
+      "text": "Сначала сделай dry run и покажи, какие файлы или записи будут затронуты.",
+      "en": "Do a dry run first and show which files or records will be affected.",
+      "category": "Ограничения",
+      "use": "Предстоит массовая правка, миграция или очистка данных.",
+      "why": "Позволяет проверить эффект команды до необратимых изменений."
+    },
+    {
+      "id": "ph-29",
+      "text": "Не вноси ломающих изменений (breaking changes) в существующий API.",
+      "en": "Do not introduce breaking changes to the existing API contract.",
+      "category": "Ограничения",
+      "use": "К этому API уже подключены фронтенд или внешние клиенты.",
+      "why": "Гарантирует, что существующие потребители продолжат работать."
+    },
+    {
+      "id": "ph-30",
+      "text": "Сначала воспроизведи ошибку локально и покажи точный вывод, потом чини.",
+      "en": "Reproduce the error locally first and show the exact output before fixing it.",
+      "category": "Отладка",
+      "use": "Нужно убедиться, что агент чинит реальный баг, а не свою гипотезу.",
+      "why": "Воспроизведение до фикса даёт объективный способ проверить результат."
+    },
+    {
+      "id": "ph-31",
+      "text": "Разбери этот stack trace простыми словами и укажи точную строку в нашем коде.",
+      "en": "Explain this stack trace in plain terms and point to the exact line in our code.",
+      "category": "Отладка",
+      "use": "В консоли длинная английская ошибка, и неясно, с чего начать.",
+      "why": "Быстро отделяет шум библиотек от реальной точки падения."
+    },
+    {
+      "id": "ph-32",
+      "text": "Хватит гадать — добавь точечное логирование, чтобы проверить гипотезу фактами.",
+      "en": "Stop guessing — add targeted logging to verify the hypothesis with actual data.",
+      "category": "Отладка",
+      "use": "Агент уже дважды попробовал «починить наугад», а баг остался.",
+      "why": "Переводит отладку из режима догадок в проверку реальных значений."
+    },
+    {
+      "id": "ph-33",
+      "text": "Не маскируй ошибку пустым try/catch — найди, откуда приходит undefined.",
+      "en": "Don't silence the error with an empty try/catch — trace where undefined comes from.",
+      "category": "Отладка",
+      "use": "Агент предложил «обернуть в try/catch», но причина осталась.",
+      "why": "Устраняет первопричину вместо того, чтобы прятать баг под ковёр."
+    },
+    {
+      "id": "ph-34",
+      "text": "Опиши, что изменилось между рабочей версией и текущей, чтобы найти регрессию.",
+      "en": "Compare what changed between the last working version and now to isolate the regression.",
+      "category": "Отладка",
+      "use": "Раньше всё работало, а после недавних правок сломалось.",
+      "why": "Сужает поиск бага до конкретного коммита или блока правок."
+    },
+    {
+      "id": "ph-35",
+      "text": "Сделай краткое резюме изменений: что сделано, какие файлы затронуты и какие риски остались.",
+      "en": "Summarize the changes: what was done, which files were touched, and any remaining risks.",
+      "category": "Ревью",
+      "use": "Агент завершил большой этап, и нужна быстрая сводка для проверки.",
+      "why": "Экономит время на чтение и подсвечивает слабые места."
+    },
+    {
+      "id": "ph-36",
+      "text": "Проверь свой собственный diff глазами строгого ревьюера и найди 3 потенциальных бага.",
+      "en": "Review your own diff as a strict code reviewer and flag 3 potential bugs or edge cases.",
+      "category": "Ревью",
+      "use": "Хочешь поймать недочёты до ручной проверки.",
+      "why": "Второй проход в роли ревьюера часто находит забытые граничные случаи."
+    },
+    {
+      "id": "ph-37",
+      "text": "Объясни не только ЧТО делает этот код, но и ПОЧЕМУ выбран именно такой подход.",
+      "en": "Explain not just WHAT this code does, but WHY you chose this approach.",
+      "category": "Ревью",
+      "use": "Хочешь реально понимать код в проекте, а не принимать чёрный ящик.",
+      "why": "Учит архитектурному мышлению и выявляет слабую аргументацию."
+    },
+    {
+      "id": "ph-38",
+      "text": "Напиши регрессионный тест, который падает до фикса и проходит после него.",
+      "en": "Write a regression test that fails before the fix and passes after it.",
+      "category": "Тесты",
+      "use": "Починили неприятный баг и нужно гарантировать, что он не вернётся.",
+      "why": "Доказывает, что тест действительно проверяет именно этот баг."
+    },
+    {
+      "id": "ph-39",
+      "text": "Замокай внешний API в тестах, чтобы они работали быстро и офлайн.",
+      "en": "Mock the external API in tests so they run fast and offline.",
+      "category": "Тесты",
+      "use": "Тесты зависят от сети или внешнего сервиса и часто падают случайно.",
+      "why": "Делает тесты детерминированными и независимыми от сети."
+    },
+    {
+      "id": "ph-40",
+      "text": "Проверь не только успешный сценарий, но и ветку ошибки (сеть упала, 500, битый JSON).",
+      "en": "Test the error paths too: network failure, HTTP 500, and malformed JSON.",
+      "category": "Тесты",
+      "use": "Нужно убедиться, что приложение не падает белым экраном при сбоях.",
+      "why": "Реальные пользователи регулярно сталкиваются с обрывами сети и битыми данными."
+    },
+    {
+      "id": "ph-41",
+      "text": "Создай отдельную ветку для этой фичи, не коммить напрямую в main.",
+      "en": "Create a separate feature branch for this work; do not commit directly to main.",
+      "category": "Git и откат",
+      "use": "Начинаешь новую задачу в живом репозитории.",
+      "why": "Держит main всегда рабочей и даёт чистый PR для ревью."
+    },
+    {
+      "id": "ph-42",
+      "text": "Сделай отдельный атомарный коммит с понятным сообщением на английском.",
+      "en": "Make a small, atomic commit with a clear English commit message.",
+      "category": "Git и откат",
+      "use": "Логический кусок работы готов и проверен.",
+      "why": "Упрощает историю, поиск багов и точечный откат через git revert."
+    },
+    {
+      "id": "ph-43",
+      "text": "Откати последний проблемный коммит безопасно через git revert без перезаписи истории.",
+      "en": "Roll back the broken commit safely with git revert without rewriting history.",
+      "category": "Git и откат",
+      "use": "В общую ветку попал сломанный коммит, и его нужно отменить.",
+      "why": "git revert безопасен для опубликованных веток в отличие от force push."
+    },
+    {
+      "id": "ph-44",
+      "text": "Помоги аккуратно разобрать этот merge conflict, сохранив логику обеих веток.",
+      "en": "Help resolve this merge conflict carefully while preserving the intent of both branches.",
+      "category": "Git и откат",
+      "use": "При pull или merge Git показал маркеры <<<<<<< и >>>>>>>.",
+      "why": "Снижает риск случайно затереть чужие или свои правки."
+    },
+    {
+      "id": "ph-45",
+      "text": "Спрячь текущие незавершённые правки в git stash, чтобы быстро переключиться на срочный фикс.",
+      "en": "Stash the current work-in-progress changes so we can switch to an urgent hotfix.",
+      "category": "Git и откат",
+      "use": "Нужно срочно поправить баг в другой ветке, не теряя текущую работу.",
+      "why": "Оставляет рабочее дерево чистым без мусорных коммитов."
+    },
+    {
+      "id": "ph-46",
+      "text": "Проверь состояния загрузки, пустого списка и ошибки — не только идеальные данные.",
+      "en": "Handle loading, empty, and error states — not just the populated happy path.",
+      "category": "UI и вёрстка",
+      "use": "Делаешь новый экран или список в веб-приложении.",
+      "why": "Избавляет от пустых экранов и зависших кнопок в реальной работе."
+    },
+    {
+      "id": "ph-47",
+      "text": "Убедись, что интерфейс удобно работает с клавиатуры и на экране 375px без горизонтального скролла.",
+      "en": "Ensure full keyboard navigation and clean 375px mobile layout with no horizontal overflow.",
+      "category": "UI и вёрстка",
+      "use": "Приложением будут пользоваться и с телефона, и с ноутбука.",
+      "why": "Задаёт конкретный, проверяемый критерий качества UI."
+    },
+    {
+      "id": "ph-48",
+      "text": "Сделай запасной вариант (fallback), если браузер не поддерживает этот API.",
+      "en": "Add a graceful fallback if the browser does not support this Web API.",
+      "category": "UI и вёрстка",
+      "use": "Используешь SpeechSynthesis, Clipboard API или Service Worker.",
+      "why": "Гарантирует, что приложение не упадёт в старых или ограниченных браузерах."
+    },
+    {
+      "id": "ph-49",
+      "text": "Вынеси все ключи и конфиги окружения в .env и добавь .env в .gitignore.",
+      "en": "Move all API keys and environment config into .env and ensure .env is in .gitignore.",
+      "category": "Безопасность",
+      "use": "Подключаешь внешний сервис или базу данных в проекте.",
+      "why": "Базовая защита от утечки секретов в публичный репозиторий."
+    },
+    {
+      "id": "ph-50",
+      "text": "Проверь, что при обновлении PWA обновилась версия кэша в Service Worker.",
+      "en": "Make sure the Service Worker cache version is bumped so users get the updated files.",
+      "category": "Проверка",
+      "use": "Деплоишь обновление офлайн-приложения (как Вайб-квиз).",
+      "why": "Без смены имени кэша пользователи могут неделями видеть старую версию."
+    },
+    {
+      "id": "ph-51",
+      "text": "Подготовь короткий план отката на случай, если после деплоя что-то пойдёт не так.",
+      "en": "Prepare a quick rollback plan in case anything goes wrong after deployment.",
+      "category": "Безопасность",
+      "use": "Выкатываешь заметное обновление в продакшен.",
+      "why": "Спокойный откат за 1 минуту лучше паники при сбое."
+    },
+    {
+      "id": "ph-52",
+      "text": "Напиши короткое описание PR на английском: Summary, Changes, How to test.",
+      "en": "Draft a concise English PR description with Summary, Changes, and How to test sections.",
+      "category": "Английский в PR",
+      "use": "Открываешь Pull Request в англоязычном или командном репозитории.",
+      "why": "Стандартный формат PR, который мгновенно читается любым разработчиком."
+    },
+    {
+      "id": "ph-53",
+      "text": "Контекст в чате стал слишком длинным — сделай сжатое резюме текущего состояния для новой сессии.",
+      "en": "This chat is getting long — write a concise handoff summary so we can continue in a fresh session.",
+      "category": "Планирование",
+      "use": "Замечаешь признаки context rot после долгой работы с агентом.",
+      "why": "Переносит только проверенные факты в чистое контекстное окно."
+    },
+    {
+      "id": "ph-54",
+      "text": "Подтверди, что скрипт идемпотентен: повторный запуск не создаст дубликатов.",
+      "en": "Verify that this script is idempotent: running it twice must not create duplicates.",
+      "category": "Проверка",
+      "use": "Пишешь скрипт импорта, миграции или генерации данных.",
+      "why": "Защищает данные при случайном повторном запуске."
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf-start-task",
+      "title": "Безопасный старт задачи",
+      "enTitle": "Starting a Feature Safely",
+      "summary": "Как перевести идею в код с AI-агентом без расползания задачи и поломок в main.",
+      "termIds": [
+        "spec-driven",
+        "acceptance-criteria",
+        "branch",
+        "prompt",
+        "scaffold",
+        "guardrails"
+      ],
+      "steps": [
+        {
+          "termId": "spec-driven",
+          "action": "Сначала договорись о коротком плане до правки кода.",
+          "enLine": "Propose a short plan before editing any files."
+        },
+        {
+          "termId": "acceptance-criteria",
+          "action": "Зафиксируй проверяемые критерии, по которым примешь результат.",
+          "enLine": "Define clear acceptance criteria for 'done'."
+        },
+        {
+          "termId": "branch",
+          "action": "Изолируй изменения в отдельной ветке, не трогая main.",
+          "enLine": "Create a feature branch: git switch -c feat/new-mode."
+        },
+        {
+          "termId": "guardrails",
+          "action": "Задай границы: какие файлы не трогать и что сохранить.",
+          "enLine": "Keep existing styles and progress format intact."
+        },
+        {
+          "termId": "scaffold",
+          "action": "Собери минимальный каркас и проверь его перед наращиванием.",
+          "enLine": "Scaffold the minimal working version first."
+        }
+      ]
+    },
+    {
+      "id": "wf-debug",
+      "title": "Отладка по шагам",
+      "enTitle": "Debugging a Broken Feature",
+      "summary": "Системный путь от красной ошибки в консоли до надёжного исправления без регрессий.",
+      "termIds": [
+        "console-error",
+        "stack-trace",
+        "reproduce-the-bug",
+        "root-cause",
+        "patch",
+        "regression"
+      ],
+      "steps": [
+        {
+          "termId": "console-error",
+          "action": "Сними точный текст ошибки из DevTools или терминала.",
+          "enLine": "Paste the exact console error, not a paraphrase."
+        },
+        {
+          "termId": "stack-trace",
+          "action": "Найди верхнюю строку трассировки, ведущую в твой файл.",
+          "enLine": "Check the top frame in the stack trace pointing to our code."
+        },
+        {
+          "termId": "reproduce-the-bug",
+          "action": "Воспроизведи баг по шагам, чтобы потом доказать фикс.",
+          "enLine": "Reproduce the bug locally before touching code."
+        },
+        {
+          "termId": "root-cause",
+          "action": "Найди первопричину вместо маскировки в try/catch.",
+          "enLine": "Trace the root cause of why the value is undefined."
+        },
+        {
+          "termId": "patch",
+          "action": "Сделай минимальный точечный фикс.",
+          "enLine": "Apply a minimal patch without unrelated refactoring."
+        },
+        {
+          "termId": "regression",
+          "action": "Проверь соседние функции и добавь тест от повторения бага.",
+          "enLine": "Add a regression test so this bug cannot come back."
+        }
+      ]
+    },
+    {
+      "id": "wf-review-agent",
+      "title": "Проверка работы AI-агента",
+      "enTitle": "Reviewing an Agent's Output",
+      "summary": "Как принимать код от AI как профессиональный ревьюер: diff, проверки и граничные случаи.",
+      "termIds": [
+        "diff",
+        "scope-creep",
+        "lint",
+        "type-check",
+        "edge-case",
+        "code-review"
+      ],
+      "steps": [
+        {
+          "termId": "diff",
+          "action": "Посмотри полный список изменённых файлов и строк.",
+          "enLine": "Run git diff to inspect every changed line."
+        },
+        {
+          "termId": "scope-creep",
+          "action": "Убедись, что агент не переписал лишние модули.",
+          "enLine": "Flag any out-of-scope edits and revert them."
+        },
+        {
+          "termId": "lint",
+          "action": "Прогони линтер и проверку типов.",
+          "enLine": "Run lint and type-check before approving."
+        },
+        {
+          "termId": "edge-case",
+          "action": "Проверь пустой ввод, длинный текст и мобильный экран.",
+          "enLine": "Test edge cases: empty input, offline, 375px width."
+        },
+        {
+          "termId": "code-review",
+          "action": "Попроси объяснить спорные решения и прими осознанно.",
+          "enLine": "Explain why this approach was chosen over a simpler one."
+        }
+      ]
+    },
+    {
+      "id": "wf-git-safety",
+      "title": "Страховка в Git",
+      "enTitle": "Git Safety Net & Recovery",
+      "summary": "Рабочий цикл коммитов и безопасного отката, чтобы никогда не терять проделанную работу.",
+      "termIds": [
+        "git-status",
+        "git-diff",
+        "git-add",
+        "git-commit",
+        "git-stash",
+        "git-revert"
+      ],
+      "steps": [
+        {
+          "termId": "git-status",
+          "action": "Проверь состояние рабочего дерева перед любыми действиями.",
+          "enLine": "Run git status to verify modified and untracked files."
+        },
+        {
+          "termId": "git-diff",
+          "action": "Просмотри конкретные правки до добавления в коммит.",
+          "enLine": "Review git diff so no debug logs slip in."
+        },
+        {
+          "termId": "git-add",
+          "action": "Добавь только нужные файлы в staging area.",
+          "enLine": "Stage only the reviewed files with git add."
+        },
+        {
+          "termId": "git-commit",
+          "action": "Зафиксируй рабочую точку с понятным описанием.",
+          "enLine": "Commit after each verified milestone."
+        },
+        {
+          "termId": "git-revert",
+          "action": "Если что-то сломалось в общей ветке — откатывай через revert.",
+          "enLine": "Use git revert on shared branches instead of force push."
+        }
+      ]
+    },
+    {
+      "id": "wf-ship-safe",
+      "title": "Релиз без утечек",
+      "enTitle": "Shipping Safely to Production",
+      "summary": "Чек-лист перед публикацией: секреты, окружения, совместимость и план отката.",
+      "termIds": [
+        "env-file",
+        "secret",
+        "breaking-change",
+        "staging",
+        "production",
+        "rollback"
+      ],
+      "steps": [
+        {
+          "termId": "env-file",
+          "action": "Проверь, что секреты лежат в .env и скрыты в .gitignore.",
+          "enLine": "Keep secrets in .env and out of Git history."
+        },
+        {
+          "termId": "breaking-change",
+          "action": "Убедись, что старые данные пользователей не сломаются.",
+          "enLine": "Verify backwards compatibility with existing user data."
+        },
+        {
+          "termId": "staging",
+          "action": "Проверь собранную версию на предпросмотре или staging.",
+          "enLine": "Smoke-test the production build on staging first."
+        },
+        {
+          "termId": "production",
+          "action": "Выкати релиз и проверь логи и консоль браузера.",
+          "enLine": "Deploy to production and watch error logs."
+        },
+        {
+          "termId": "rollback",
+          "action": "Держи готовый способ вернуться на предыдущий релиз.",
+          "enLine": "Trigger a rollback immediately if error rates spike."
+        }
+      ]
+    },
+    {
+      "id": "wf-context-hygiene",
+      "title": "Гигиена контекста с AI",
+      "enTitle": "Managing AI Context & Guardrails",
+      "summary": "Как держать ответы агента точными в больших проектах без галлюцинаций и context rot.",
+      "termIds": [
+        "rules-file",
+        "context",
+        "context-window",
+        "context-rot",
+        "subagent",
+        "human-in-the-loop"
+      ],
+      "steps": [
+        {
+          "termId": "rules-file",
+          "action": "Вынеси постоянные правила проекта в AGENTS.md.",
+          "enLine": "Document stack rules once in AGENTS.md."
+        },
+        {
+          "termId": "context",
+          "action": "Давай агенту точные пути файлов и конкретные ошибки.",
+          "enLine": "Reference exact file paths and error snippets."
+        },
+        {
+          "termId": "context-rot",
+          "action": "При затяжной отладке переходи в чистый чат со сводкой.",
+          "enLine": "Start a fresh session with a handoff summary to beat context rot."
+        },
+        {
+          "termId": "subagent",
+          "action": "Делегируй широкий поиск субагенту, не засоряя главный чат.",
+          "enLine": "Use a subagent for broad codebase exploration."
+        },
+        {
+          "termId": "human-in-the-loop",
+          "action": "Подтверждай руками план, diff и критичные команды.",
+          "enLine": "Keep a human-in-the-loop for destructive actions."
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sc-01",
+      "category": "Отладка",
+      "situation": "После клика по кнопке страница падает с ошибкой в браузере. Что означает это сообщение и с чего начать?",
+      "snippet": "Uncaught TypeError: Cannot read properties of undefined (reading 'map')\n    at renderList (assets/app.js:142:18)",
+      "options": [
+        "Переменная в assets/app.js:142 оказалась undefined вместо массива — проверить, почему данные не пришли или не инициализированы.",
+        "Ошибка синтаксиса CSS в файле styles.css — пересобрать стили.",
+        "Сервер вернул HTTP 404 для картинки — проверить пути в assets/icons.",
+        "Переполнен localStorage — очистить кэш браузера."
+      ],
+      "correctIndex": 0,
+      "explanation": "TypeError: Cannot read properties of undefined (reading 'map') значит, что код вызвал .map() у undefined. Первая строка stack trace прямо указывает файл и строку: assets/app.js:142.",
+      "enTakeaway": "TypeError on .map() -> guard for null/undefined and trace why the array wasn't initialized.",
+      "relatedTerms": [
+        "type-error",
+        "stack-trace",
+        "root-cause"
+      ]
+    },
+    {
+      "id": "sc-02",
+      "category": "Ограничения",
+      "situation": "Ты попросил AI-агента поправить опечатку в заголовке, а в git diff он изменил 11 файлов и переименовал CSS-классы. Какую фразу на английском лучше отправить?",
+      "snippet": "git status -> modified: 11 files (+420 / -380 lines)",
+      "options": [
+        "Revert the unrelated changes and modify only the heading text without refactoring other files.",
+        "Looks great, please push directly to main with --force.",
+        "Rewrite the entire app in TypeScript so this doesn't happen again.",
+        "Delete the git repository and run git init."
+      ],
+      "correctIndex": 0,
+      "explanation": "Это классический scope creep. Чёткий guardrail на английском просит откатить лишнее и оставить только минимальный патч по задаче.",
+      "enTakeaway": "Revert unrelated changes; keep the diff strictly scoped to this task.",
+      "relatedTerms": [
+        "scope-creep",
+        "diff",
+        "guardrails",
+        "patch"
+      ]
+    },
+    {
+      "id": "sc-03",
+      "category": "Git и откат",
+      "situation": "При выполнении git pull терминал остановился с таким выводом. Что произошло?",
+      "snippet": "Auto-merging assets/app.js\nCONFLICT (content): Merge conflict in assets/app.js\nAutomatic merge failed; fix conflicts and then commit the result.",
+      "options": [
+        "Две ветки изменили одни и те же строки в assets/app.js — нужно вручную выбрать нужный вариант между маркерами конфликта и сделать коммит.",
+        "Файл assets/app.js удалён с GitHub — нужно заново клонировать репозиторий.",
+        "Сломался интернет во время загрузки — просто запустить git push.",
+        "Не хватает прав администратора на запись в папку."
+      ],
+      "correctIndex": 0,
+      "explanation": "Merge conflict возникает, когда локальная и удалённая версии по-разному правили один участок файла. Git ждёт, пока ты разрешишь конфликт, добавишь файл (git add) и завершишь коммит.",
+      "enTakeaway": "Resolve conflict markers (<<<<<<< / ======= / >>>>>>>), then git add and git commit.",
+      "relatedTerms": [
+        "merge-conflict",
+        "git-pull",
+        "git-merge"
+      ]
+    },
+    {
+      "id": "sc-04",
+      "category": "Веб и API",
+      "situation": "Фронтенд делает fetch() к внешнему API, но браузер блокирует запрос с таким сообщением. Где искать причину?",
+      "snippet": "Access to fetch at 'https://api.example.com/items' from origin 'http://localhost:3000' has been blocked by CORS policy",
+      "options": [
+        "Сервер api.example.com не разрешает кросс-доменные запросы с localhost:3000 — нужно настроить CORS на бэкенде или ходить через свой прокси.",
+        "Неверный формат JSON в теле запроса — поменять JSON.stringify.",
+        "В браузере отключён JavaScript — включить в настройках.",
+        "Закончилось место на диске компьютера."
+      ],
+      "correctIndex": 0,
+      "explanation": "CORS — это политика безопасности браузера, которая проверяет заголовки ответа сервера (Access-Control-Allow-Origin). Чинится на стороне сервера или через серверный прокси.",
+      "enTakeaway": "CORS errors are enforced by the browser and fixed via server headers or a backend proxy.",
+      "relatedTerms": [
+        "cors",
+        "request",
+        "backend",
+        "api"
+      ]
+    },
+    {
+      "id": "sc-05",
+      "category": "Безопасность",
+      "situation": "Ты заметил, что случайно закоммитил и запушил файл .env с реальным API-ключом в публичный репозиторий GitHub. Что нужно сделать в первую очередь?",
+      "snippet": "git log --stat -> .env | 4 ++++ (OPENAI_API_KEY=sk-live-...)",
+      "options": [
+        "Немедленно отозвать/перевыпустить (rotate) ключ в панели сервиса, а затем убрать .env из Git и добавить его в .gitignore.",
+        "Просто удалить файл .env в новом коммите — этого полностью достаточно.",
+        "Переименовать .env в config.txt и запушить снова.",
+        "Ничего не делать, если репозиторий новый."
+      ],
+      "correctIndex": 0,
+      "explanation": "Боты сканируют публичные коммиты GitHub за секунды. Удаление файла в новом коммите оставляет ключ в истории — единственный надёжный первый шаг: rotate the secret.",
+      "enTakeaway": "If a secret hits a remote repo, rotate it immediately — deleting the file is not enough.",
+      "relatedTerms": [
+        "secret",
+        "env-file",
+        "guardrails"
+      ]
+    },
+    {
+      "id": "sc-06",
+      "category": "Веб и API",
+      "situation": "Скрипт парсинга или LLM-клиент внезапно начинает получать такой ответ от сервера. Что это значит и как исправить?",
+      "snippet": "HTTP/1.1 429 Too Many Requests\nRetry-After: 30",
+      "options": [
+        "Сработал rate limit — нужно снизить частоту запросов и добавить паузу/повтор с учётом Retry-After.",
+        "Неверный пароль или API-ключ — нужно заново зарегистрироваться.",
+        "Эндпоинт удалён навсегда — сменить URL.",
+        "Ошибка синтаксиса SQL в базе данных."
+      ],
+      "correctIndex": 0,
+      "explanation": "HTTP 429 означает превышение лимита запросов (rate limit). Заголовок Retry-After подсказывает, сколько секунд подождать перед следующей попыткой.",
+      "enTakeaway": "HTTP 429 = rate limit exceeded; respect Retry-After and add exponential backoff.",
+      "relatedTerms": [
+        "rate-limit",
+        "http-status-code",
+        "api",
+        "fallback"
+      ]
+    },
+    {
+      "id": "sc-07",
+      "category": "Проверка",
+      "situation": "AI-агент написал «Готово, все тесты проходят!», но в логе инструментов ты не видишь ни одного запуска команды тестов. Что ему ответить?",
+      "snippet": "Agent: \"I updated the parser and all tests should pass now.\"",
+      "options": [
+        "Actually run the test suite now and paste the exact command output.",
+        "Great, let's deploy straight to production.",
+        "Delete the test folder so it doesn't slow us down.",
+        "Skip verification and add two more features."
+      ],
+      "correctIndex": 0,
+      "explanation": "Слово 'should pass' — сигнал, что агент не запускал тесты реально (возможная галлюцинация успеха). Всегда проси реальный запуск и вывод команды.",
+      "enTakeaway": "Never accept 'should pass' — ask the agent to run the suite and show actual output.",
+      "relatedTerms": [
+        "test",
+        "hallucination",
+        "human-in-the-loop"
+      ]
+    },
+    {
+      "id": "sc-08",
+      "category": "Веб и API",
+      "situation": "Пользователь уже вошёл в аккаунт, но при попытке открыть админ-панель API возвращает 403 Forbidden. Какая часть системы сработала?",
+      "snippet": "GET /api/admin/users -> 403 Forbidden",
+      "options": [
+        "Authorization (проверка прав): сервер знает, кто пользователь, но у его роли нет доступа к этому ресурсу.",
+        "Authentication (вход): сервер не смог проверить пароль.",
+        "Compile error: код сервера не скомпилировался.",
+        "Hot reload: страница ещё не обновилась."
+      ],
+      "correctIndex": 0,
+      "explanation": "401 Unauthorized = не прошёл аутентификацию (кто ты?), 403 Forbidden = аутентифицирован, но не прошёл авторизацию (тебе сюда нельзя).",
+      "enTakeaway": "401 = authentication (who are you?); 403 = authorization (are you allowed?).",
+      "relatedTerms": [
+        "authorization",
+        "authentication",
+        "http-status-code"
+      ]
+    },
+    {
+      "id": "sc-09",
+      "category": "AI-агенты",
+      "situation": "Чат с AI-агентом длится уже 60 сообщений с несколькими откатами; агент начал забывать правила и возвращать старые баги. Как это называется и что делать?",
+      "snippet": "Session length: 60 turns, multiple failed attempts and old logs in history",
+      "options": [
+        "Это context rot — попросить сжатое резюме текущего состояния и продолжить в новом чистом чате.",
+        "Это merge conflict — запустить git merge main.",
+        "Это breaking change — удалить localStorage.",
+        "Это SQL injection — сменить базу данных."
+      ],
+      "correctIndex": 0,
+      "explanation": "В длинном чате старые неудачные попытки и огромные логи забивают контекстное окно (context rot). Чистая сессия с коротким handoff-резюме сразу возвращает точность.",
+      "enTakeaway": "Beat context rot by summarizing verified state and starting a fresh session.",
+      "relatedTerms": [
+        "context-rot",
+        "context-window",
+        "token"
+      ]
+    },
+    {
+      "id": "sc-10",
+      "category": "Git и откат",
+      "situation": "В общую ветку main уже запушили коммит, который сломал страницу результатов. Какой командой безопаснее всего отменить его?",
+      "snippet": "main: a1b2c3d (broken commit, already pushed to origin/main)",
+      "options": [
+        "git revert a1b2c3d — создаст новый коммит, отменяющий изменения, без перезаписи истории.",
+        "git reset --hard HEAD~1 && git push --force — перепишет общую историю.",
+        "git init — пересоздаст репозиторий с нуля.",
+        "git stash — спрячет уже запушенный коммит."
+      ],
+      "correctIndex": 0,
+      "explanation": "На опубликованной общей ветке всегда используют git revert: он безопасно добавляет обратный коммит и не ломает историю у других участников.",
+      "enTakeaway": "Use git revert for pushed commits on shared branches; reserve reset for local history.",
+      "relatedTerms": [
+        "git-revert",
+        "rollback",
+        "git-reset"
+      ]
+    },
+    {
+      "id": "sc-11",
+      "category": "Обратная совместимость",
+      "situation": "Ты хочешь переименовать поле `terms` в `cards` в файле экспорта прогресса пользователей. Чем это грозит без миграции?",
+      "snippet": "progress = { cards: {} }  // was: { terms: {} }",
+      "options": [
+        "Это breaking change — у пользователей со старыми файлами и localStorage сломается импорт и пропадёт прогресс.",
+        "Ничем не грозит, браузер сам угадает новое имя поля.",
+        "Ускорит работу Service Worker в два раза.",
+        "Исправит ошибки CORS автоматически."
+      ],
+      "correctIndex": 0,
+      "explanation": "Переименование сохранённых ключей без поддержки старого формата — классический breaking change. Безопасный путь: добавлять новые поля аддитивно или мигрировать старый формат при загрузке.",
+      "enTakeaway": "Extend schemas additively or migrate old keys on load to avoid breaking changes.",
+      "relatedTerms": [
+        "breaking-change",
+        "schema",
+        "migration"
+      ]
+    },
+    {
+      "id": "sc-12",
+      "category": "Отладка",
+      "situation": "Ты обновил assets/app.js и выкатил на GitHub Pages, но на телефоне всё равно открывается старая версия приложения. В чём самая частая причина у PWA?",
+      "snippet": "sw.js -> var CACHE = 'vibe-quiz-v1';  // unchanged after deploy",
+      "options": [
+        "В sw.js не обновили версию кэша (CACHE), поэтому Service Worker продолжает отдавать старые файлы из кэша.",
+        "GitHub Pages не поддерживает JavaScript.",
+        "На телефоне сломался localStorage.",
+        "Не установлен npm install на телефоне."
+      ],
+      "correctIndex": 0,
+      "explanation": "Cache-first Service Worker отдаёт старые ассеты, пока не изменится файл sw.js и имя кэша (например, на vibe-quiz-v2).",
+      "enTakeaway": "Always bump the Service Worker CACHE version when shipping static PWA updates.",
+      "relatedTerms": [
+        "deploy",
+        "hosting",
+        "fallback"
+      ]
+    },
+    {
+      "id": "sc-13",
+      "category": "Тесты",
+      "situation": "Платёжный обработчик вызывается по webhook от платёжного шлюза. Провайдер предупреждает, что может прислать одно и то же событие дважды. Какое свойство нужно обработчику?",
+      "snippet": "POST /api/webhook/payment  { eventId: 'evt_981', amount: 1500 }",
+      "options": [
+        "Idempotent (идемпотентность): хранить обработанные eventId, чтобы повторный запрос не начислил оплату второй раз.",
+        "Responsive design: адаптировать JSON под мобильный экран.",
+        "Hot reload: перезагружать сервер при каждом вебхуке.",
+        "Boilerplate: скопировать обработчик в два разных файла."
+      ],
+      "correctIndex": 0,
+      "explanation": "Вебхуки доставляются по принципу at-least-once (минимум один раз). Идемпотентный обработчик проверяет eventId и безопасно игнорирует дубликат.",
+      "enTakeaway": "Webhook handlers must be idempotent because providers retry deliveries.",
+      "relatedTerms": [
+        "idempotent",
+        "webhook",
+        "endpoint"
+      ]
+    },
+    {
+      "id": "sc-14",
+      "category": "Планирование",
+      "situation": "Ты хочешь, чтобы AI-агент сгенерировал 20 новых карточек терминов строго в формате твоего JSON. Какая техника промптинга даст самый точный результат?",
+      "snippet": "Prompt: 'Generate 20 cards matching these 2 exact JSON examples...'",
+      "options": [
+        "Few-shot prompting — дать 2–3 готовых эталонных примера в нужном формате.",
+        "Force push — перезаписать ветку на GitHub.",
+        "Dry run — отключить вывод ответа.",
+        "Hard reset — очистить весь проект."
+      ],
+      "correctIndex": 0,
+      "explanation": "Few-shot prompting показывает модели конкретный образец полей, длины текста и стиля — это работает намного точнее общих описаний словами.",
+      "enTakeaway": "Few-shot prompting with 2–3 gold examples locks in schema and tone.",
+      "relatedTerms": [
+        "few-shot",
+        "prompt",
+        "schema",
+        "code-generation"
+      ]
+    },
+    {
+      "id": "sc-15",
+      "category": "Git и откат",
+      "situation": "Ты работаешь над новой фичей, но в файлах много незавершённых правок, а тебе срочно нужно переключиться на main и поправить баг. Что сделать?",
+      "snippet": "git status -> modified: assets/app.js, assets/styles.css (not ready to commit)",
+      "options": [
+        "git stash — временно отложить правки, переключиться и поправить баг, а потом вернуть через git stash pop.",
+        "git reset --hard — удалить все незавершённые правки навсегда.",
+        "git clone — скачать второй репозиторий на флешку.",
+        "git merge main — слить сырой код в main."
+      ],
+      "correctIndex": 0,
+      "explanation": "git stash аккуратно сохраняет незакоммиченные правки в карман и очищает working tree, чтобы можно было спокойно сменить ветку.",
+      "enTakeaway": "Use git stash / git stash pop to shelve work-in-progress without losing it.",
+      "relatedTerms": [
+        "git-stash",
+        "git-stash-pop",
+        "working-tree",
+        "git-switch"
+      ]
+    },
+    {
+      "id": "sc-16",
+      "category": "AI-агенты",
+      "situation": "Тебе надоело в каждом новом чате напоминать агенту: «используй pnpm, не ставь npm, не трогай .env, пиши тесты». Куда лучше вынести эти правила?",
+      "snippet": "Repeating the same 6 project constraints in every new prompt",
+      "options": [
+        "В файл правил репозитория (rules / AGENTS.md), чтобы агент читал их автоматически в каждой сессии.",
+        "В console.log внутри index.html.",
+        "В название каждого коммита.",
+        "В файл manifest.webmanifest."
+      ],
+      "correctIndex": 0,
+      "explanation": "Файл правил проекта (AGENTS.md / rules) автоматически задаёт постоянные соглашения и guardrails для каждой новой сессии.",
+      "enTakeaway": "Capture recurring project rules once in AGENTS.md instead of repeating them in every prompt.",
+      "relatedTerms": [
+        "rules-file",
+        "guardrails",
+        "system-prompt"
+      ]
+    },
+    {
+      "id": "sc-17",
+      "category": "Ограничения",
+      "situation": "Скрипт должен массово переименовать 300 файлов в проекте. Какой шаг снизит риск испортить репозиторий?",
+      "snippet": "py scripts/rename_assets.py --dry-run",
+      "options": [
+        "Запустить скрипт с флагом --dry-run, проверить список планируемых переименований и только потом запускать реально.",
+        "Сразу запустить в продакшене без коммита.",
+        "Отключить Git перед запуском.",
+        "Удалить тесты, чтобы не мешали."
+      ],
+      "correctIndex": 0,
+      "explanation": "Dry run показывает точный план действий скрипта без реального изменения файлов — это лучшая страховка перед массовыми операциями.",
+      "enTakeaway": "Always run bulk scripts with --dry-run first to verify affected paths.",
+      "relatedTerms": [
+        "dry-run",
+        "human-in-the-loop",
+        "cli"
+      ]
+    },
+    {
+      "id": "sc-18",
+      "category": "Английский в PR",
+      "situation": "Ты починил баг, из-за которого пустой ввод ломал импорт прогресса. Какое сообщение коммита на английском написано по-профессиональному?",
+      "snippet": "git commit -m \"...\"",
+      "options": [
+        "fix: handle empty file input in progress import without crashing",
+        "update stuff lol",
+        "final_final_v2_fixed_maybe",
+        "changed app.js"
+      ],
+      "correctIndex": 0,
+      "explanation": "Хороший английский commit message использует префикс (fix:, feat:, refactor:) и чётко отвечает на вопрос «что именно исправлено/добавлено».",
+      "enTakeaway": "Use Conventional Commits style: 'fix: <what was fixed>' or 'feat: <what was added>'.",
+      "relatedTerms": [
+        "git-commit",
+        "commit",
+        "code-review",
+        "edge-case"
+      ]
     }
   ]
 }

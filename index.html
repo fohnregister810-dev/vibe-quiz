@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Вайб-квиз — тренажёр терминов</title>
-  <meta name="description" content="Тренажёр 115 терминов вайб-кодинга: карточки, интервальное повторение, режимы и фразы для AI-агента. Работает офлайн.">
+  <title>Вайб-квиз — тренажёр терминов и английского в коде</title>
+  <meta name="description" content="Тренажёр 133 терминов вайб-кодинга, практического английского в программировании, 54 двуязычных фраз для AI-агента, цепочек и реальных ситуаций. Работает офлайн.">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#16324F">
   <link rel="manifest" href="manifest.webmanifest">
@@ -18,7 +18,7 @@
     <section class="screen active" id="screen-home" aria-label="Главная">
       <header class="banner">
         <h1>Вайб-квиз</h1>
-        <div class="sub" id="home-sub">тренажёр терминов вайб-кодинга и работы с AI-агентом</div>
+        <div class="sub" id="home-sub">термины вайб-кодинга, английский в программировании и практика с AI-агентом</div>
       </header>
 
       <div class="strip" id="home-strip" aria-live="polite"></div>
@@ -26,7 +26,7 @@
 
       <div class="card">
         <h2>Режим тренировки</h2>
-        <div class="grid">
+        <div class="grid two">
           <button class="mode" data-mode="quick" type="button">
             <span class="mode-icon" aria-hidden="true">⚡</span>
             <span>
@@ -34,11 +34,32 @@
               <span class="mode-sub">10 карточек: сначала к повторению, потом новые</span>
             </span>
           </button>
+          <button class="mode" data-mode="english" type="button">
+            <span class="mode-icon" aria-hidden="true">🇬🇧</span>
+            <span>
+              <span class="mode-title">Английский в коде</span><br>
+              <span class="mode-sub">10 реальных фраз разработчика: вставь нужный термин в контексте</span>
+            </span>
+          </button>
+          <button class="mode" data-mode="scenarios" type="button">
+            <span class="mode-icon" aria-hidden="true">🛠️</span>
+            <span>
+              <span class="mode-title">Практика: ситуации</span><br>
+              <span class="mode-sub">Реальные ошибки, логи, Git-конфликты и кейсы с агентом</span>
+            </span>
+          </button>
+          <button class="mode" data-mode="phrases" type="button">
+            <span class="mode-icon" aria-hidden="true">💬</span>
+            <span>
+              <span class="mode-title">Фразы для агента</span><br>
+              <span class="mode-sub">54 готовых запроса RU/EN: подобрать формулировку под задачу</span>
+            </span>
+          </button>
           <button class="mode" data-mode="category" type="button">
             <span class="mode-icon" aria-hidden="true">📂</span>
             <span>
               <span class="mode-title">По категории</span><br>
-              <span class="mode-sub">Отработать одну тему</span>
+              <span class="mode-sub">Отработать одну тему целиком</span>
             </span>
           </button>
           <button class="mode" data-mode="weak" type="button">
@@ -55,28 +76,30 @@
               <span class="mode-sub">20 карточек без подсказок, разбор в конце</span>
             </span>
           </button>
-          <button class="mode" data-mode="phrases" type="button">
-            <span class="mode-icon" aria-hidden="true">💬</span>
-            <span>
-              <span class="mode-title">Фразы для агента</span><br>
-              <span class="mode-sub">21 готовый запрос: подобрать фразу под ситуацию</span>
-            </span>
-          </button>
         </div>
 
         <div class="settings-row" style="margin-top:14px">
           <div>
-            <span class="field-label" id="lbl-dir">Направление</span>
+            <span class="field-label" id="lbl-dir">Направление терминов</span>
             <div class="seg" role="group" aria-labelledby="lbl-dir">
-              <button type="button" data-setting="direction" value="term-def" aria-pressed="true">Термин → определение</button>
-              <button type="button" data-setting="direction" value="def-term" aria-pressed="false">Определение → термин</button>
+              <button type="button" data-setting="direction" value="term-def" aria-pressed="true">Термин → опред.</button>
+              <button type="button" data-setting="direction" value="def-term" aria-pressed="false">Опред. → термин</button>
+              <button type="button" data-setting="direction" value="en-cloze" aria-pressed="false">EN в контексте</button>
             </div>
           </div>
           <div>
-            <span class="field-label" id="lbl-opt">Вариантов ответа</span>
+            <span class="field-label" id="lbl-opt">Вариантов</span>
             <div class="seg" role="group" aria-labelledby="lbl-opt">
               <button type="button" data-setting="options" value="2" aria-pressed="true">2</button>
               <button type="button" data-setting="options" value="4" aria-pressed="false">4</button>
+            </div>
+          </div>
+          <div>
+            <span class="field-label" id="lbl-phlang">Фразы агента</span>
+            <div class="seg" role="group" aria-labelledby="lbl-phlang">
+              <button type="button" data-setting="phraseLang" value="en" aria-pressed="true">EN</button>
+              <button type="button" data-setting="phraseLang" value="ru-en" aria-pressed="false">RU → EN</button>
+              <button type="button" data-setting="phraseLang" value="ru" aria-pressed="false">RU</button>
             </div>
           </div>
           <div id="category-picker" style="display:none">
@@ -87,8 +110,18 @@
       </div>
 
       <div class="card">
+        <h2>Обучение и справочник</h2>
+        <p class="note" style="margin:0 0 10px">Изучай термины с произношением, коллокациями и связями, проходи цепочки вайб-кодинга и копируй готовые промпты RU/EN.</p>
+        <div class="next-row" style="margin-top:0">
+          <button class="btn" type="button" data-nav="study" data-study-tab="terms">Справочник терминов</button>
+          <button class="btn secondary" type="button" data-nav="study" data-study-tab="workflows">Цепочки вайб-кодинга</button>
+          <button class="btn secondary" type="button" data-nav="study" data-study-tab="phrases">Разговорник RU/EN</button>
+        </div>
+      </div>
+
+      <div class="card">
         <h2>Прогресс и данные</h2>
-        <div class="next-row">
+        <div class="next-row" style="margin-top:0">
           <button class="btn secondary" type="button" data-nav="stats">Статистика</button>
           <button class="btn ghost" type="button" data-nav="export">Экспорт прогресса</button>
           <button class="btn ghost" type="button" data-nav="import">Импорт прогресса</button>
@@ -109,7 +142,12 @@
 
         <div class="question" id="question">
           <span class="q-kind" id="q-kind"></span>
-          <span class="q-text" id="q-text"></span>
+          <div class="q-head">
+            <span class="q-text" id="q-text"></span>
+            <span id="q-audio-slot"></span>
+          </div>
+          <div class="q-meta" id="q-meta"></div>
+          <pre class="snippet" id="q-snippet" hidden></pre>
         </div>
 
         <div class="options" id="options" role="group" aria-label="Варианты ответа"></div>
@@ -132,6 +170,25 @@
           <button class="btn" type="button" data-nav="again">Ещё сессия</button>
           <button class="btn ghost" type="button" data-nav="home">На главную</button>
         </div>
+      </div>
+    </section>
+
+    <!-- ===== Справочник и обучение ===== -->
+    <section class="screen" id="screen-study" aria-label="Обучение и справочник">
+      <div class="card">
+        <div class="session-top" style="margin-bottom:12px">
+          <h2 style="margin:0">Обучение и справочник</h2>
+          <button class="btn ghost" type="button" data-nav="home" style="min-height:36px;padding:4px 12px">На главную</button>
+        </div>
+
+        <div class="seg study-tabs" role="tablist" aria-label="Разделы справочника">
+          <button type="button" role="tab" data-study-switch="terms" aria-pressed="true">Термины</button>
+          <button type="button" role="tab" data-study-switch="workflows" aria-pressed="false">Цепочки</button>
+          <button type="button" role="tab" data-study-switch="phrases" aria-pressed="false">Разговорник RU/EN</button>
+        </div>
+
+        <div id="study-controls" class="study-controls"></div>
+        <div id="study-body"></div>
       </div>
     </section>
 
@@ -172,6 +229,18 @@
     </section>
 
   </div>
+
+  <!-- ===== Модалка быстрого просмотра связанного термина ===== -->
+  <div class="modal-backdrop" id="term-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-term-title">
+    <div class="modal-card">
+      <div class="session-top" style="margin-bottom:8px">
+        <strong id="modal-term-title" class="mono"></strong>
+        <button class="btn ghost" type="button" id="modal-close" style="min-height:34px;padding:4px 10px">Закрыть</button>
+      </div>
+      <div id="modal-term-body"></div>
+    </div>
+  </div>
+
   <script src="assets/app.js"></script>
 </body>
 </html>
