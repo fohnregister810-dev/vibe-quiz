@@ -16,6 +16,7 @@ def main() -> int:
     phrases = data.get("phrases", [])
     workflows = data.get("workflows", [])
     scenarios = data.get("scenarios", [])
+    critiques = data.get("promptCritiques", [])
 
     # Check term IDs uniqueness and required fields
     term_ids = set()
@@ -94,6 +95,29 @@ def main() -> int:
             if not sc.get(f):
                 errors.append(f"Scenario {sid} missing field: {f}")
 
+    # Check promptCritiques
+    pc_ids = set()
+    for pc in critiques:
+        pid = pc.get("id")
+        if pid in pc_ids:
+            errors.append(f"Duplicate promptCritique id: {pid}")
+        pc_ids.add(pid)
+        opts = pc.get("options", [])
+        idx = pc.get("correctIndex")
+        if len(opts) < 2 or not isinstance(idx, int) or not (0 <= idx < len(opts)):
+            errors.append(f"PromptCritique {pid} has invalid options or correctIndex")
+        for tid in pc.get("relatedTerms", []):
+            if tid not in term_ids:
+                errors.append(f"PromptCritique {pid} has unknown relatedTerm: {tid}")
+        for f in ("missingTag", "weakPrompt", "context", "explanation"):
+            if not pc.get(f):
+                errors.append(f"PromptCritique {pid} missing field: {f}")
+
+    chunked_phrases = [p for p in phrases if p.get("chunks")]
+    for p in chunked_phrases:
+        if len(p["chunks"]) < 3:
+            errors.append(f"Phrase {p['id']} has too few builder chunks")
+
     if errors:
         print(f"VALIDATION FAILED ({len(errors)} errors):")
         for e in errors:
@@ -102,7 +126,8 @@ def main() -> int:
 
     print(
         f"VALIDATION OK: {len(cat_ids)} categories, {len(terms)} terms (100% EN+related), "
-        f"{len(phrases)} bilingual phrases, {len(workflows)} workflows, {len(scenarios)} scenarios."
+        f"{len(phrases)} bilingual phrases ({len(chunked_phrases)} builder-ready), "
+        f"{len(workflows)} workflows, {len(scenarios)} scenarios, {len(critiques)} prompt critiques."
     )
     return 0
 

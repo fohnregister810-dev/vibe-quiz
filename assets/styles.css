@@ -1,6 +1,7 @@
 /* Вайб-квиз — стили. Токены взяты из «Вайб-кодинг_справочник (расширенный).xlsx». */
 
 :root {
+  --bg: #F4F7FB;
   --banner: #16324F;      /* баннер */
   --header: #1F3A5F;      /* шапка таблиц */
   --body: #243B53;        /* основной текст */
@@ -16,6 +17,22 @@
   --shadow: 0 1px 3px rgba(22, 50, 79, .12), 0 4px 14px rgba(22, 50, 79, .08);
 }
 
+[data-theme="dark"] {
+  --bg: #0D1724;
+  --banner: #13253B;
+  --header: #D9E6F7;
+  --body: #DDE7F2;
+  --accent: #5D93E1;
+  --border: #25384F;
+  --fill: #17273A;
+  --paper: #122031;
+  --muted: #93A9C3;
+  --ok-bg: #133122;  --ok-fg: #9BE5B4;  --ok-line: #2F7D51;
+  --bad-bg: #36191D; --bad-fg: #F7B1B5; --bad-line: #94424A;
+  --warn-bg: #332A14; --warn-fg: #F3D98B; --warn-line: #8C732C;
+  --shadow: 0 2px 6px rgba(0, 0, 0, .35), 0 6px 18px rgba(0, 0, 0, .25);
+}
+
 * { box-sizing: border-box; }
 
 html, body {
@@ -26,7 +43,7 @@ html, body {
 body {
   font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
   color: var(--body);
-  background: #F4F7FB;
+  background: var(--bg);
   line-height: 1.45;
   min-height: 100dvh;
 }
@@ -45,13 +62,52 @@ body {
 /* ---------- Баннер ---------- */
 
 .banner {
-  background: linear-gradient(135deg, var(--banner), var(--header));
+  background: linear-gradient(135deg, #16324F, #1F3A5F);
   color: #fff;
   border-radius: var(--radius);
   padding: 18px 20px;
   margin-bottom: 14px;
   box-shadow: var(--shadow);
 }
+
+.banner-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.theme-btn {
+  flex: 0 0 auto;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.theme-btn:hover, .theme-btn:focus-visible {
+  background: rgba(255, 255, 255, .22);
+}
+
+.update-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  border: 1px solid var(--warn-line);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: .9rem;
+}
+
+.update-banner[hidden] { display: none; }
 
 .banner h1 {
   margin: 0 0 4px;
@@ -760,6 +816,112 @@ table.stats tr:last-child td { border-bottom: 0; }
   border-radius: var(--radius);
   padding: 16px;
   box-shadow: 0 12px 32px rgba(22, 50, 79, .28);
+}
+
+[data-theme="dark"] .en-quote {
+  background: rgba(255, 255, 255, .06);
+  color: var(--body);
+}
+
+[data-theme="dark"] .en-phrase,
+[data-theme="dark"] .q-text.en-cloze {
+  color: #CFE2FA;
+}
+
+[data-theme="dark"] table.stats th {
+  background: #1B314D;
+}
+
+/* ---------- Конструктор, ввод, аудирование, избранное ---------- */
+
+.weak-snippet {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  border: 1px solid var(--warn-line);
+}
+
+.builder-zone {
+  min-height: 60px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  border: 1.5px dashed var(--accent);
+  border-radius: var(--radius);
+  background: var(--fill);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.builder-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tile {
+  padding: 8px 12px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--paper);
+  color: var(--body);
+  font: inherit;
+  font-size: .95rem;
+  cursor: pointer;
+  transition: border-color .12s, background .12s;
+}
+
+.tile:hover:not(:disabled), .tile:focus-visible:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--fill);
+}
+
+.tile:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.tile-placed {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.typing-box {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.listen-box {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.listen-revealed {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--fill);
+}
+
+.active-pill {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.phrase-card.is-fav {
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 @media (max-width: 480px) {

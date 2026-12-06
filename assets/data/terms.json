@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "categories": [
     {
       "id": "git-core",
@@ -45,6 +45,11 @@
       "id": "ai-agent",
       "title": "Термины AI-агентов",
       "order": 9
+    },
+    {
+      "id": "pr-english",
+      "title": "Английский в PR и команде",
+      "order": 10
     }
   ],
   "terms": [
@@ -3264,6 +3269,412 @@
         "deploy",
         "environment-variable"
       ]
+    },
+    {
+      "id": "lgtm",
+      "term": "LGTM",
+      "category": "pr-english",
+      "kind": "concept",
+      "definition": "сокращение от «Looks Good To Me» — короткое одобрение Pull Request после ревью.",
+      "explanation": "Стандартный комментарий ревьюера на GitHub, означающий: «Я проверил diff, всё ок, можно мержить».",
+      "why": "Встречается в каждом втором PR в англоязычных репозиториях.",
+      "example": "LGTM! Nice catch on the empty-input edge case.",
+      "pitfall": "Писать LGTM, не читая diff целиком — пропускает баги в продакшен.",
+      "enPron": "эл-джи-ти-э́м · /ˌel dʒiː tiː ˈem/",
+      "collocations": [
+        "LGTM with one nit",
+        "ship it / LGTM"
+      ],
+      "enUsage": "LGTM — the diff is minimal and all tests pass.",
+      "enUsageRu": "Выглядит отлично — diff минимальный и все тесты проходят.",
+      "enCloze": "After reviewing the pull request and verifying tests, the reviewer commented ___.",
+      "related": [
+        "pull-request",
+        "code-review",
+        "nit",
+        "ptal"
+      ]
+    },
+    {
+      "id": "nit",
+      "term": "nit",
+      "category": "pr-english",
+      "kind": "concept",
+      "definition": "мелкое, неблокирующее замечание на код-ревью (стиль, имя переменной, опечатка в комментарии).",
+      "explanation": "Префикс «nit:» показывает, что правка желательна, но не должна тормозить слияние PR.",
+      "why": "Помогает отличать критичный баг от косметического совета при чтении ревью на английском.",
+      "example": "nit: rename `d` to `daysCount` for clarity.",
+      "pitfall": "Спорить полчаса из-за nit или путать его с реальным блокером.",
+      "enPron": "нит · /nɪt/",
+      "collocations": [
+        "minor nit",
+        "non-blocking nit",
+        "nitpick"
+      ],
+      "enUsage": "nit: we can extract this helper later, no need to block the PR.",
+      "enUsageRu": "Мелкое замечание: этот хелпер можно вынести позже, не нужно блокировать PR.",
+      "enCloze": "Prefix a tiny non-blocking style suggestion in a PR comment with ___.",
+      "related": [
+        "code-review",
+        "lgtm",
+        "blocker",
+        "pull-request"
+      ]
+    },
+    {
+      "id": "ptal",
+      "term": "PTAL",
+      "category": "pr-english",
+      "kind": "concept",
+      "definition": "сокращение от «Please Take A Look» — вежливая просьба посмотреть PR, diff или баг-репорт.",
+      "explanation": "Короткий пинг команде или ревьюеру, когда правки готовы к проверке.",
+      "why": "Экономит время в GitHub-комментариях и рабочих чатах.",
+      "example": "Updated tests after your feedback — PTAL!",
+      "pitfall": "Писать PTAL до того, как локально проверил сборку и тесты.",
+      "enPron": "пи-ти-эй-э́л · /ˌpiː tiː eɪ ˈel/",
+      "collocations": [
+        "PTAL when you have a moment",
+        "ready for review, PTAL"
+      ],
+      "enUsage": "I addressed all review comments and pushed a fix — PTAL.",
+      "enUsageRu": "Я учёл все замечания ревью и запушил фикс — глянь, пожалуйста.",
+      "enCloze": "After updating your PR with fixes, ping the reviewer with ___.",
+      "related": [
+        "pull-request",
+        "code-review",
+        "lgtm",
+        "wip"
+      ]
+    },
+    {
+      "id": "wip",
+      "term": "WIP",
+      "category": "pr-english",
+      "kind": "concept",
+      "definition": "сокращение от «Work In Progress» — черновая ветка, коммит или PR, которые ещё рано мержить.",
+      "explanation": "Сигнал «я ещё в процессе, делюсь для ранней обратной связи, не вливай в main».",
+      "why": "Позволяет безопасно показывать промежуточный прогресс.",
+      "example": "Draft PR: [WIP] Add English listening mode",
+      "pitfall": "Оставлять WIP-коммиты с мусором в финальной истории main без чистки.",
+      "enPron": "вип / да́бл-ю ай пи · /wɪp/",
+      "collocations": [
+        "WIP commit",
+        "Draft / WIP PR",
+        "stash WIP"
+      ],
+      "enUsage": "Opened a WIP draft PR to get early feedback on the data schema.",
+      "enUsageRu": "Открыл черновой WIP PR, чтобы получить ранний фидбек по схеме данных.",
+      "enCloze": "Mark an unfinished draft pull request as ___ so nobody merges it prematurely.",
+      "related": [
+        "pull-request",
+        "git-stash",
+        "branch",
+        "ptal"
+      ]
+    },
+    {
+      "id": "deprecated",
+      "term": "deprecated",
+      "category": "pr-english",
+      "kind": "concept",
+      "definition": "устаревший метод, флаг или API: пока ещё работает, но скоро будет удалён — нужно переходить на замену.",
+      "explanation": "Предупреждение в документации, консоли или пакетном менеджере, что этим способом лучше больше не пользоваться.",
+      "why": "Часто встречается в логах npm/pnpm и документации; AI-агенты иногда предлагают deprecated-методы.",
+      "example": "Warning: substr() is deprecated, use slice() instead.",
+      "pitfall": "Игнорировать deprecated-предупреждения до дня, когда обновление всё сломает.",
+      "enPron": "дэ́прикэйтид · /ˈdeprəkeɪtɪd/",
+      "collocations": [
+        "deprecated API",
+        "deprecation warning",
+        "mark as deprecated"
+      ],
+      "enUsage": "Avoid that deprecated flag; check the current docs for its replacement.",
+      "enUsageRu": "Не используй этот устаревший флаг; посмотри замену в актуальной документации.",
+      "enCloze": "A method that still works today but is scheduled for removal is marked as ___.",
+      "related": [
+        "breaking-change",
+        "dependency",
+        "technical-debt",
+        "migration"
+      ]
+    },
+    {
+      "id": "flaky-test",
+      "term": "flaky test",
+      "category": "pr-english",
+      "kind": "concept",
+      "definition": "нестабильный тест, который на одном и том же коде то проходит, то падает без видимых изменений.",
+      "explanation": "Обычно зависит от таймингов, сети, случайных чисел или порядка выполнения.",
+      "why": "Подрывает доверие к тестам: разработчики начинают игнорировать красные проверки.",
+      "example": "Тест падает раз в 5 запусков из-за жёсткого sleep(500).",
+      "pitfall": "Просто перезапускать CI, пока не позеленеет, вместо исправления причины.",
+      "enPron": "флэ́йки тест · /ˈfleɪki test/",
+      "collocations": [
+        "fix a flaky test",
+        "quarantine flaky tests"
+      ],
+      "enUsage": "This E2E test is flaky because it waits on a hardcoded timeout instead of a selector.",
+      "enUsageRu": "Этот E2E-тест нестабилен, потому что ждёт жёсткий таймаут вместо селектора.",
+      "enCloze": "A test that randomly passes and fails without any code changes is a ___.",
+      "related": [
+        "test",
+        "ci-cd",
+        "race-condition",
+        "mock"
+      ]
+    },
+    {
+      "id": "blocker",
+      "term": "blocker",
+      "category": "pr-english",
+      "kind": "concept",
+      "definition": "критическая проблема или зависимость, без решения которой нельзя продолжать работу или выкатывать релиз.",
+      "explanation": "То, что реально останавливает деплой или задачу — противоположность мелкого nit.",
+      "why": "Ключевое слово в трекерах, PR и общении с командой/агентом для расстановки приоритетов.",
+      "example": "Release blocker: login fails on Safari mobile.",
+      "pitfall": "Называть блокером косметическую мелочь — команда перестанет верить приоритетам.",
+      "enPron": "бло́кер · /ˈblɒkər/",
+      "collocations": [
+        "release blocker",
+        "flag a blocker",
+        "unblock the task"
+      ],
+      "enUsage": "Broken progress import is a release blocker — we must fix it before shipping.",
+      "enUsageRu": "Сломанный импорт прогресса — блокер релиза, нужно починить до выкатки.",
+      "enCloze": "A critical issue that stops a release or task from moving forward is a ___.",
+      "related": [
+        "nit",
+        "bug",
+        "production",
+        "acceptance-criteria"
+      ]
+    },
+    {
+      "id": "race-condition",
+      "term": "race condition",
+      "category": "pr-english",
+      "kind": "concept",
+      "definition": "ошибка, когда результат зависит от того, какая из двух параллельных операций успеет завершиться первой.",
+      "explanation": "Два запроса ушли одновременно: старый ответ пришёл позже нового и перезаписал свежие данные.",
+      "why": "Частая причина плавающих багов в веб-интерфейсах (поиск, автосохранение, клики).",
+      "example": "Быстрый ввод в поиск: ответ на 1-ю букву пришёл позже ответа на всё слово.",
+      "pitfall": "Думать, что запросы всегда возвращаются в том же порядке, в котором отправлены.",
+      "enPron": "рэ́йс конди́шн · /reɪs kənˈdɪʃən/",
+      "collocations": [
+        "avoid a race condition",
+        "async race condition"
+      ],
+      "enUsage": "Cancel the previous fetch request on new input to prevent a race condition.",
+      "enUsageRu": "Отменяй предыдущий fetch-запрос при новом вводе, чтобы избежать гонки состояний.",
+      "enCloze": "When two concurrent async operations finish in an unexpected order and corrupt state, it's a ___.",
+      "related": [
+        "flaky-test",
+        "state",
+        "request",
+        "bug"
+      ]
+    },
+    {
+      "id": "cold-start",
+      "term": "cold start",
+      "category": "pr-english",
+      "kind": "concept",
+      "definition": "задержка при первом запуске «спящего» сервера, serverless-функции или контейнера после простоя.",
+      "explanation": "Сервис выключил инстанс для экономии, и первый запрос ждёт несколько секунд, пока он проснётся.",
+      "why": "Объясняет, почему первый запрос к бесплатному хостингу или облачной функции идёт 3–10 секунд.",
+      "example": "Render / AWS Lambda отвечает 4 сек на первый запрос и 80 мс на остальные.",
+      "pitfall": "Принимать cold start за сломанный бэкенд или ставить слишком короткий таймаут.",
+      "enPron": "ко́улд старт · /koʊld stɑːrt/",
+      "collocations": [
+        "cold start latency",
+        "warm up the instance"
+      ],
+      "enUsage": "The first API call took 4 seconds due to a serverless cold start.",
+      "enUsageRu": "Первый вызов API занял 4 секунды из-за холодного старта serverless-функции.",
+      "enCloze": "The extra delay when a sleeping cloud function spins up for the first request is a ___.",
+      "related": [
+        "hosting",
+        "backend",
+        "api",
+        "production"
+      ]
+    },
+    {
+      "id": "oom",
+      "term": "OOM (Out of Memory)",
+      "category": "pr-english",
+      "kind": "concept",
+      "definition": "аварийная остановка процесса или сборки из-за нехватки оперативной памяти (часто код выхода 137).",
+      "explanation": "Программа съела всю доступную RAM, и ОС принудительно убила процесс (OOM killed).",
+      "why": "Часто встречается в CI, Docker и при обработке больших файлов без потокового чтения.",
+      "example": "FATAL ERROR: JavaScript heap out of memory / Exit code 137.",
+      "pitfall": "Грузить гигабайтный CSV целиком в память вместо чтения построчно.",
+      "enPron": "оу-оу-э́м / а́ут ов мэ́мори · /ˌoʊ oʊ ˈem/",
+      "collocations": [
+        "OOM killed",
+        "heap out of memory",
+        "memory leak"
+      ],
+      "enUsage": "The build crashed with an OOM error when bundling uncompressed assets.",
+      "enUsageRu": "Сборка упала с ошибкой нехватки памяти (OOM) при бандлинге несжатых ассетов.",
+      "enCloze": "When a process exhausts all available RAM and is killed by the OS, it hits an ___ error.",
+      "related": [
+        "runtime-error",
+        "build",
+        "logs",
+        "ci-cd"
+      ]
+    },
+    {
+      "id": "hotfix",
+      "term": "hotfix",
+      "category": "pr-english",
+      "kind": "concept",
+      "definition": "срочное минимальное исправление критического бага, выкатываемое в продакшен вне обычного расписания.",
+      "explanation": "Пожарная заплатка только на сломанное место, без лишних фич и рефакторинга.",
+      "why": "Важно отделять срочный hotfix от обычной feature-ветки.",
+      "example": "git switch -c hotfix/fix-checkout-crash",
+      "pitfall": "Под шумок hotfix заливать непроверенные новые фичи.",
+      "enPron": "хо́тфикс · /ˈhɒtfɪks/",
+      "collocations": [
+        "ship a hotfix",
+        "hotfix branch",
+        "cherry-pick a hotfix"
+      ],
+      "enUsage": "We shipped a 3-line hotfix to production and scheduled the full refactor for next week.",
+      "enUsageRu": "Мы выкатили срочный 3-строчный hotfix в прод, а полный рефакторинг запланировали на следующую неделю.",
+      "enCloze": "An urgent, minimal fix deployed straight to production to stop an outage is a ___.",
+      "related": [
+        "patch",
+        "production",
+        "rollback",
+        "git-cherry-pick"
+      ]
+    },
+    {
+      "id": "workaround",
+      "term": "workaround",
+      "category": "pr-english",
+      "kind": "concept",
+      "definition": "временный обходной путь, позволяющий обойти баг или ограничение, пока нет полноценного решения.",
+      "explanation": "Честный временный костыль с пометкой TODO, когда корень проблемы — во внешней библиотеке или среде.",
+      "why": "Помогает не застрять намертво, но требует пометки, чтобы потом убрать.",
+      "example": "Fallback через скрытый textarea как workaround, если navigator.clipboard недоступен.",
+      "pitfall": "Оставлять workaround без комментария — через месяц никто не поймёт, зачем этот странный код.",
+      "enPron": "уо́ркэраунд · /ˈwɜːrkəraʊnd/",
+      "collocations": [
+        "temporary workaround",
+        "known workaround"
+      ],
+      "enUsage": "Until the upstream library fixes the bug, we added a small workaround with a TODO comment.",
+      "enUsageRu": "Пока авторы библиотеки не починят баг, мы добавили небольшой обходной путь с комментарием TODO.",
+      "enCloze": "A temporary bypass that lets users keep working until a real fix lands is a ___.",
+      "related": [
+        "fallback",
+        "technical-debt",
+        "root-cause",
+        "bug"
+      ]
+    },
+    {
+      "id": "happy-path",
+      "term": "happy path",
+      "category": "pr-english",
+      "kind": "concept",
+      "definition": "идеальный сценарий работы программы, когда пользователь вводит корректные данные и все сервисы отвечают без ошибок.",
+      "explanation": "Всё прошло гладко: сеть есть, JSON валидный, поля заполнены.",
+      "why": "AI-агенты почти всегда отлично пишут happy path, но забывают про ветки ошибок и edge cases.",
+      "example": "Test both the happy path and malformed JSON input.",
+      "pitfall": "Проверять только happy path и считать фичу готовой.",
+      "enPron": "хэ́пи пас · /ˈhæpi pɑːθ/",
+      "collocations": [
+        "happy path only",
+        "beyond the happy path"
+      ],
+      "enUsage": "The happy path works, now let's test offline mode and empty inputs.",
+      "enUsageRu": "Идеальный сценарий работает, теперь проверим офлайн-режим и пустой ввод.",
+      "enCloze": "The default scenario where everything succeeds with valid inputs is the ___.",
+      "related": [
+        "edge-case",
+        "test",
+        "fallback",
+        "acceptance-criteria"
+      ]
+    },
+    {
+      "id": "silent-failure",
+      "term": "silent failure",
+      "category": "pr-english",
+      "kind": "concept",
+      "definition": "тихий сбой, при котором операция завершилась ошибкой, но программа ничего не сообщила пользователю и не записала лог.",
+      "explanation": "Кнопка нажалась, сохранение не прошло, но на экране тишина — пользователь уверен, что всё сохранилось.",
+      "why": "Один из самых коварных багов, часто возникающий из-за пустых catch (e) {}.",
+      "example": "Пустой catch {} при сохранении в localStorage скрывает переполнение квоты.",
+      "pitfall": "Просить агента «просто убрать ошибку» — он часто прячет её в пустой catch.",
+      "enPron": "са́йлент фэ́йльёр · /ˈsaɪlənt ˈfeɪljər/",
+      "collocations": [
+        "avoid silent failures",
+        "fail loudly / fail fast"
+      ],
+      "enUsage": "Never swallow errors in an empty catch block; silent failures make debugging miserable.",
+      "enUsageRu": "Никогда не проглатывай ошибки в пустом блоке catch; тихие сбои делают отладку мучением.",
+      "enCloze": "When code breaks without showing any error message or log entry, that is a ___.",
+      "related": [
+        "logs",
+        "console-error",
+        "fallback",
+        "root-cause"
+      ]
+    },
+    {
+      "id": "tech-spike",
+      "term": "spike / prototype",
+      "category": "pr-english",
+      "kind": "concept",
+      "definition": "короткий ограниченный по времени эксперимент, чтобы проверить техническую идею до полноценной реализации.",
+      "explanation": "Потратить 30 минут на мини-проверку: «работает ли Web Speech API в Edge?», прежде чем строить вокруг него фичу.",
+      "why": "Снижает неопределённость и экономит дни впустую написанного кода.",
+      "example": "Сделать 15-минутный spike с Playwright перед написанием всей системы тестов.",
+      "pitfall": "Тащить грязный код из spike прямо в продакшен без причёсывания.",
+      "enPron": "спайк / про́утотайп · /spaɪk/",
+      "collocations": [
+        "time-boxed spike",
+        "quick prototype"
+      ],
+      "enUsage": "Let's do a 20-minute spike to verify offline caching before redesigning the whole app.",
+      "enUsageRu": "Давай сделаем 20-минутный эксперимент по проверке офлайн-кэша, прежде чем переделывать всё приложение.",
+      "enCloze": "A short time-boxed experiment to answer a technical unknown before building is a ___.",
+      "related": [
+        "spec-driven",
+        "scaffold",
+        "technical-debt",
+        "dry-run"
+      ]
+    },
+    {
+      "id": "rubber-ducking",
+      "term": "rubber ducking",
+      "category": "pr-english",
+      "kind": "concept",
+      "definition": "метод поиска ошибки путём пошагового объяснения своей проблемы вслух или письменно простыми словами.",
+      "explanation": "Пока чётко формулируешь шаги и ожидания для «уточки» или AI-агента, часто сам видишь, где ошибка.",
+      "why": "Помогает писать ясные промпты и находить логические дыры до написания кода.",
+      "example": "Начал описывать баг в промпте — и на 2-м шаге понял, что забыл вызвать saveState().",
+      "pitfall": "Кидать агенту одно слово «не работает» вместо чёткого описания шагов.",
+      "enPron": "ра́бер да́кинг · /ˈrʌbər ˈdʌkɪŋ/",
+      "collocations": [
+        "rubber duck debugging",
+        "talk through the problem"
+      ],
+      "enUsage": "Writing clear reproduction steps works like rubber ducking — half the time you spot the bug yourself.",
+      "enUsageRu": "Написание чётких шагов воспроизведения работает как метод утёнка — в половине случаев сам замечаешь баг.",
+      "enCloze": "Explaining a bug step by step in plain language until the flaw becomes obvious is ___.",
+      "related": [
+        "reproduction-steps",
+        "debug",
+        "prompt",
+        "root-cause"
+      ]
     }
   ],
   "phrases": [
@@ -3273,7 +3684,13 @@
       "category": "Планирование",
       "use": "Начинаешь новую задачу и не знаешь, с чего взять.",
       "en": "First inspect the project structure, then propose an implementation plan.",
-      "why": "Не даёт агенту броситься писать код вслепую до понимания архитектуры."
+      "why": "Не даёт агенту броситься писать код вслепую до понимания архитектуры.",
+      "chunks": [
+        "First inspect",
+        "the project structure,",
+        "then propose",
+        "an implementation plan."
+      ]
     },
     {
       "id": "ph-02",
@@ -3281,7 +3698,13 @@
       "category": "Ограничения",
       "use": "В проекте много файлов, и лишние правки не нужны.",
       "en": "Modify only the files directly related to this task.",
-      "why": "Останавливает scope creep и случайные правки в соседних модулях."
+      "why": "Останавливает scope creep и случайные правки в соседних модулях.",
+      "chunks": [
+        "Modify only",
+        "the files",
+        "directly related",
+        "to this task."
+      ]
     },
     {
       "id": "ph-03",
@@ -3289,7 +3712,13 @@
       "category": "Ограничения",
       "use": "Хочешь заранее увидеть границы работы.",
       "en": "Before making any edits, explain which files you plan to touch.",
-      "why": "Показывает границы работы заранее, пока ещё ничего не сломано."
+      "why": "Показывает границы работы заранее, пока ещё ничего не сломано.",
+      "chunks": [
+        "Before making",
+        "any edits,",
+        "explain which files",
+        "you plan to touch."
+      ]
     },
     {
       "id": "ph-04",
@@ -3297,7 +3726,13 @@
       "category": "Проверка",
       "use": "Нужна честная картина, а не «вроде всё зелёное».",
       "en": "Run the tests and report exactly which ones passed or failed.",
-      "why": "Заставляет агента реально запускать проверки, а не угадывать результат."
+      "why": "Заставляет агента реально запускать проверки, а не угадывать результат.",
+      "chunks": [
+        "Run the tests",
+        "and report exactly",
+        "which ones",
+        "passed or failed."
+      ]
     },
     {
       "id": "ph-05",
@@ -3305,7 +3740,13 @@
       "category": "Ограничения",
       "use": "Дизайн согласован, меняется только поведение.",
       "en": "Do not change the page layout or styling; fix only the bug.",
-      "why": "Защищает согласованный дизайн от ненужных «улучшений» агента."
+      "why": "Защищает согласованный дизайн от ненужных «улучшений» агента.",
+      "chunks": [
+        "Do not change",
+        "the page layout",
+        "or styling;",
+        "fix only the bug."
+      ]
     },
     {
       "id": "ph-06",
@@ -3313,7 +3754,13 @@
       "category": "Ревью",
       "use": "Проверяешь чужой (и свой) код перед принятием.",
       "en": "Show the diff and explain every significant change.",
-      "why": "Превращает diff в понятное ревью, где легко заметить лишнее."
+      "why": "Превращает diff в понятное ревью, где легко заметить лишнее.",
+      "chunks": [
+        "Show the diff",
+        "and explain",
+        "every significant",
+        "change."
+      ]
     },
     {
       "id": "ph-07",
@@ -3321,7 +3768,13 @@
       "category": "Планирование",
       "use": "Ты сам не можешь сформулировать критерии.",
       "en": "If the requirements are ambiguous, ask clarifying questions first.",
-      "why": "Снимает риск, что агент додумает критичную деталь по-своему."
+      "why": "Снимает риск, что агент додумает критичную деталь по-своему.",
+      "chunks": [
+        "If the requirements",
+        "are ambiguous,",
+        "ask clarifying",
+        "questions first."
+      ]
     },
     {
       "id": "ph-08",
@@ -3329,7 +3782,13 @@
       "category": "Ограничения",
       "use": "В проекте есть свои правила форматирования.",
       "en": "Preserve the existing code style and project conventions.",
-      "why": "Не даёт агенту переформатировать половину файла и засорить diff."
+      "why": "Не даёт агенту переформатировать половину файла и засорить diff.",
+      "chunks": [
+        "Preserve the existing",
+        "code style",
+        "and project",
+        "conventions."
+      ]
     },
     {
       "id": "ph-09",
@@ -3337,7 +3796,12 @@
       "category": "Тесты",
       "use": "Знаешь, что баги любят селиться на границах.",
       "en": "Check empty inputs and other edge cases.",
-      "why": "Ловит самые частые ошибки на границах до выхода в продакшен."
+      "why": "Ловит самые частые ошибки на границах до выхода в продакшен.",
+      "chunks": [
+        "Check empty inputs",
+        "and other",
+        "edge cases."
+      ]
     },
     {
       "id": "ph-10",
@@ -3345,7 +3809,13 @@
       "category": "Ограничения",
       "use": "Не хочешь раздувать проект пакетами.",
       "en": "Do not add new dependencies without explaining why they are needed.",
-      "why": "Удерживает проект лёгким и без лишних уязвимых пакетов."
+      "why": "Удерживает проект лёгким и без лишних уязвимых пакетов.",
+      "chunks": [
+        "Do not add",
+        "new dependencies",
+        "without explaining",
+        "why they are needed."
+      ]
     },
     {
       "id": "ph-11",
@@ -3353,7 +3823,13 @@
       "category": "Отладка",
       "use": "Ошибка повторяется, а причину не видно.",
       "en": "Find the root cause of the error. Check the console output and related files first, then propose a minimal fix.",
-      "why": "Не даёт лечить симптом костылём вместо реальной причины."
+      "why": "Не даёт лечить симптом костылём вместо реальной причины.",
+      "chunks": [
+        "Find the root cause",
+        "of the error",
+        "before proposing",
+        "a minimal fix."
+      ]
     },
     {
       "id": "ph-12",
@@ -3385,7 +3861,13 @@
       "category": "Тесты",
       "use": "Закрываешь баг и не хочешь его снова.",
       "en": "Add tests for both the happy path and empty/invalid input.",
-      "why": "Закрепляет исправление, чтобы баг не вернулся как регрессия."
+      "why": "Закрепляет исправление, чтобы баг не вернулся как регрессия.",
+      "chunks": [
+        "Add tests for",
+        "both the happy path",
+        "and empty/invalid",
+        "input."
+      ]
     },
     {
       "id": "ph-16",
@@ -3393,7 +3875,13 @@
       "category": "Безопасность",
       "use": "Подозреваешь, что ключ попал в репозиторий.",
       "en": "Scan the project for hardcoded secrets and do not print key values in your response.",
-      "why": "Предотвращает утечку ключей в Git и в историю чата."
+      "why": "Предотвращает утечку ключей в Git и в историю чата.",
+      "chunks": [
+        "Scan the project",
+        "for hardcoded secrets",
+        "and do not print",
+        "key values."
+      ]
     },
     {
       "id": "ph-17",
@@ -3425,7 +3913,13 @@
       "category": "Планирование",
       "use": "Большая задача, где легко свернуть не туда.",
       "en": "Propose an implementation plan first. Do not edit code until I approve it.",
-      "why": "Запускает spec-driven подход для нетривиальной задачи."
+      "why": "Запускает spec-driven подход для нетривиальной задачи.",
+      "chunks": [
+        "Propose an",
+        "implementation plan first.",
+        "Do not edit code",
+        "until I approve it."
+      ]
     },
     {
       "id": "ph-21",
@@ -3441,7 +3935,13 @@
       "en": "Break this task into 3–4 small, independent steps so we can verify each one separately.",
       "category": "Планирование",
       "use": "Задача слишком большая для одного прохода, и нужно снизить риск.",
-      "why": "Маленькие шаги легче ревьюить, тестировать и откатывать."
+      "why": "Маленькие шаги легче ревьюить, тестировать и откатывать.",
+      "chunks": [
+        "Break this task",
+        "into small,",
+        "independent steps",
+        "we can verify separately."
+      ]
     },
     {
       "id": "ph-23",
@@ -3473,7 +3973,13 @@
       "en": "Avoid unrelated refactoring of nearby code; change only what is needed for this task.",
       "category": "Ограничения",
       "use": "Агенты часто «причёсывают» чужие функции и ломают рабочее.",
-      "why": "Делает diff минимальным и безопасным для ревью."
+      "why": "Делает diff минимальным и безопасным для ревью.",
+      "chunks": [
+        "Avoid unrelated",
+        "refactoring;",
+        "change only what is",
+        "needed for this task."
+      ]
     },
     {
       "id": "ph-27",
@@ -3481,7 +3987,13 @@
       "en": "Keep full backwards compatibility with existing saved progress and settings.",
       "category": "Ограничения",
       "use": "Расширяешь схему JSON или localStorage у уже работающего приложения.",
-      "why": "Защищает пользователей от потери данных после обновления."
+      "why": "Защищает пользователей от потери данных после обновления.",
+      "chunks": [
+        "Keep full",
+        "backwards compatibility",
+        "with existing",
+        "saved progress."
+      ]
     },
     {
       "id": "ph-28",
@@ -3489,7 +4001,13 @@
       "en": "Do a dry run first and show which files or records will be affected.",
       "category": "Ограничения",
       "use": "Предстоит массовая правка, миграция или очистка данных.",
-      "why": "Позволяет проверить эффект команды до необратимых изменений."
+      "why": "Позволяет проверить эффект команды до необратимых изменений.",
+      "chunks": [
+        "Do a dry run first",
+        "and show which",
+        "files or records",
+        "will be affected."
+      ]
     },
     {
       "id": "ph-29",
@@ -3505,7 +4023,13 @@
       "en": "Reproduce the error locally first and show the exact output before fixing it.",
       "category": "Отладка",
       "use": "Нужно убедиться, что агент чинит реальный баг, а не свою гипотезу.",
-      "why": "Воспроизведение до фикса даёт объективный способ проверить результат."
+      "why": "Воспроизведение до фикса даёт объективный способ проверить результат.",
+      "chunks": [
+        "Reproduce the error",
+        "locally first",
+        "and show the output",
+        "before fixing it."
+      ]
     },
     {
       "id": "ph-31",
@@ -3529,7 +4053,13 @@
       "en": "Don't silence the error with an empty try/catch — trace where undefined comes from.",
       "category": "Отладка",
       "use": "Агент предложил «обернуть в try/catch», но причина осталась.",
-      "why": "Устраняет первопричину вместо того, чтобы прятать баг под ковёр."
+      "why": "Устраняет первопричину вместо того, чтобы прятать баг под ковёр.",
+      "chunks": [
+        "Don't silence the error",
+        "with an empty try/catch —",
+        "trace where",
+        "undefined comes from."
+      ]
     },
     {
       "id": "ph-34",
@@ -3569,7 +4099,13 @@
       "en": "Write a regression test that fails before the fix and passes after it.",
       "category": "Тесты",
       "use": "Починили неприятный баг и нужно гарантировать, что он не вернётся.",
-      "why": "Доказывает, что тест действительно проверяет именно этот баг."
+      "why": "Доказывает, что тест действительно проверяет именно этот баг.",
+      "chunks": [
+        "Write a regression test",
+        "that fails",
+        "before the fix",
+        "and passes after it."
+      ]
     },
     {
       "id": "ph-39",
@@ -3593,7 +4129,13 @@
       "en": "Create a separate feature branch for this work; do not commit directly to main.",
       "category": "Git и откат",
       "use": "Начинаешь новую задачу в живом репозитории.",
-      "why": "Держит main всегда рабочей и даёт чистый PR для ревью."
+      "why": "Держит main всегда рабочей и даёт чистый PR для ревью.",
+      "chunks": [
+        "Create a separate",
+        "feature branch;",
+        "do not commit",
+        "directly to main."
+      ]
     },
     {
       "id": "ph-42",
@@ -3609,7 +4151,13 @@
       "en": "Roll back the broken commit safely with git revert without rewriting history.",
       "category": "Git и откат",
       "use": "В общую ветку попал сломанный коммит, и его нужно отменить.",
-      "why": "git revert безопасен для опубликованных веток в отличие от force push."
+      "why": "git revert безопасен для опубликованных веток в отличие от force push.",
+      "chunks": [
+        "Roll back",
+        "the broken commit",
+        "safely with git revert",
+        "without rewriting history."
+      ]
     },
     {
       "id": "ph-44",
@@ -3689,7 +4237,13 @@
       "en": "This chat is getting long — write a concise handoff summary so we can continue in a fresh session.",
       "category": "Планирование",
       "use": "Замечаешь признаки context rot после долгой работы с агентом.",
-      "why": "Переносит только проверенные факты в чистое контекстное окно."
+      "why": "Переносит только проверенные факты в чистое контекстное окно.",
+      "chunks": [
+        "Write a concise",
+        "handoff summary",
+        "so we can continue",
+        "in a fresh session."
+      ]
     },
     {
       "id": "ph-54",
@@ -4318,6 +4872,401 @@
         "commit",
         "code-review",
         "edge-case"
+      ]
+    },
+    {
+      "id": "sc-19",
+      "category": "Английский в PR",
+      "situation": "Ревьюер оставил комментарий к твоему PR на GitHub. Можно ли мержить ветку или нужно срочно переделывать?",
+      "snippet": "LGTM! One small nit: consider renaming `x` to `itemCount` in a follow-up.",
+      "options": [
+        "PR одобрен (LGTM): замечание помечено как nit (мелкое, неблокирующее), можно мержить или быстро переименовать по желанию.",
+        "PR отклонён с критическим блокером — нужно полностью переписать архитектуру.",
+        "Упали все тесты в CI из-за нехватки памяти.",
+        "Ревьюер просит удалить ветку и закрыть PR."
+      ],
+      "correctIndex": 0,
+      "explanation": "LGTM = Looks Good To Me (одобрено), а nit = мелкое неблокирующее стилистическое замечание.",
+      "enTakeaway": "LGTM + nit means approved with an optional minor polish suggestion.",
+      "relatedTerms": [
+        "lgtm",
+        "nit",
+        "code-review",
+        "pull-request"
+      ]
+    },
+    {
+      "id": "sc-20",
+      "category": "Отладка",
+      "situation": "В CI-логе сборки появилось такое сообщение и процесс оборвался с кодом 137. В чём причина?",
+      "snippet": "FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory\nProcess exited with code 137",
+      "options": [
+        "OOM (Out of Memory): сборка исчерпала доступную RAM, и ОС убила процесс (код 137).",
+        "Merge conflict в package.json.",
+        "CORS заблокировал загрузку шрифта.",
+        "Неверный пароль GitHub."
+      ],
+      "correctIndex": 0,
+      "explanation": "Exit code 137 и 'heap out of memory' — классический признак OOM: нужно оптимизировать потребление памяти или увеличить лимит памяти сборщика.",
+      "enTakeaway": "Exit code 137 / heap out of memory = OOM killed; reduce memory load or stream large files.",
+      "relatedTerms": [
+        "oom",
+        "build",
+        "ci-cd",
+        "logs"
+      ]
+    },
+    {
+      "id": "sc-21",
+      "category": "Тесты",
+      "situation": "E2E-тест на том же самом коде 3 раза прошёл и 1 раз упал по таймауту. Как это называется и что делать?",
+      "snippet": "Run 1: PASS | Run 2: PASS | Run 3: FAIL (Timeout 5000ms) | Run 4: PASS",
+      "options": [
+        "Это flaky test — заменить жёсткие задержки на ожидание конкретного элемента/состояния и убрать гонку (race condition).",
+        "Это breaking change — удалить тест из репозитория.",
+        "Это hotfix — сразу задеплоить в прод.",
+        "Это deprecated API — поменять браузер."
+      ],
+      "correctIndex": 0,
+      "explanation": "Flaky test подрывает доверие ко всему набору проверок. Вместо бесконечного перезапуска CI нужно убрать зависимость от случайных таймингов.",
+      "enTakeaway": "Fix flaky tests by waiting on deterministic UI states instead of arbitrary sleeps.",
+      "relatedTerms": [
+        "flaky-test",
+        "race-condition",
+        "end-to-end-test",
+        "ci-cd"
+      ]
+    },
+    {
+      "id": "sc-22",
+      "category": "Отладка",
+      "situation": "Пользователь нажимает «Сохранить», запрос падает с 500, но на экране ничего не происходит и консоль пуста. Что пошло не так в коде?",
+      "snippet": "try { await saveProgress(); } catch (e) { /* ignore */ }",
+      "options": [
+        "Silent failure: пустой блок catch проглотил ошибку без лога и уведомления пользователя.",
+        "Cold start: сервер ещё не успел проснуться.",
+        "LGTM: код прошёл ревью без замечаний.",
+        "Dry run: сохранение специально отключено."
+      ],
+      "correctIndex": 0,
+      "explanation": "Пустой catch создаёт silent failure — пользователь думает, что данные сохранились, а разработчик не видит ошибку в логах.",
+      "enTakeaway": "Avoid silent failures: log errors and surface a clear message or fallback to the user.",
+      "relatedTerms": [
+        "silent-failure",
+        "logs",
+        "fallback",
+        "root-cause"
+      ]
+    }
+  ],
+  "promptCritiques": [
+    {
+      "id": "pc-01",
+      "missingTag": "Нет воспроизведения и границ",
+      "weakPrompt": "Fix the bug in the form.",
+      "context": "Форма отправки иногда падает, дизайн уже согласован. Что лучше отправить агенту?",
+      "options": [
+        "Reproduce the empty-submit crash in the form, trace the root cause, fix only the validation logic without changing CSS, and add a test.",
+        "Fix the bug in the form and make the whole page look more modern.",
+        "Just wrap the form handler in try/catch so no errors appear.",
+        "Rewrite the frontend from scratch in a new framework."
+      ],
+      "correctIndex": 0,
+      "explanation": "Сильный промпт задаёт 4 опоры: воспроизвести баг, найти первопричину, не трогать согласованный CSS и закрепить фикс тестом.",
+      "relatedTerms": [
+        "reproduce-the-bug",
+        "root-cause",
+        "guardrails",
+        "regression"
+      ]
+    },
+    {
+      "id": "pc-02",
+      "missingTag": "Нет плана и критериев приёмки",
+      "weakPrompt": "Add dark mode to the app.",
+      "context": "Хочешь добавить тёмную тему, не сломав светлую и не расползаясь по всему проекту.",
+      "options": [
+        "Propose a short plan first: add a light/dark theme toggle using CSS variables, persist the choice in localStorage, keep contrast readable, and do not touch quiz logic.",
+        "Add dark mode, animations, sounds, and redesign all buttons.",
+        "Make everything black right now.",
+        "Install three UI component libraries for dark mode."
+      ],
+      "correctIndex": 0,
+      "explanation": "Спецификация до кода + конкретные критерии (CSS-переменные, сохранение, контраст) + явное ограничение (не трогать логику квиза).",
+      "relatedTerms": [
+        "spec-driven",
+        "acceptance-criteria",
+        "scope-creep"
+      ]
+    },
+    {
+      "id": "pc-03",
+      "missingTag": "Риск сломать старые данные",
+      "weakPrompt": "Refactor localStorage to use a cleaner JSON format.",
+      "context": "У пользователей уже есть сохранённый прогресс в браузере и экспортированные JSON-файлы.",
+      "options": [
+        "Extend the progress schema additively while keeping 100% backwards compatibility with existing v1 localStorage and JSON imports; verify with a legacy import test.",
+        "Rename all keys in localStorage and delete old data on load.",
+        "Switch from localStorage to a remote database without telling users.",
+        "Change the key names and hope nobody notices."
+      ],
+      "correctIndex": 0,
+      "explanation": "Без явного требования обратной совместимости агент легко внесёт breaking change и сотрёт прогресс пользователей.",
+      "relatedTerms": [
+        "breaking-change",
+        "schema",
+        "migration"
+      ]
+    },
+    {
+      "id": "pc-04",
+      "missingTag": "Риск галлюцинации успеха",
+      "weakPrompt": "Make sure everything works.",
+      "context": "Агент закончил правки в 4 файлах, и нужно реально убедиться, что ничего не сломано.",
+      "options": [
+        "Run syntax checks, the dataset validator, and headless browser E2E checks; paste the exact command outputs and list any console errors.",
+        "Tell me if you think the code looks good.",
+        "Commit and force-push to main right away.",
+        "Skip tests because the change is small."
+      ],
+      "correctIndex": 0,
+      "explanation": "Вместо расплывчатого «убедись, что работает» просим конкретные команды проверки и их фактический вывод.",
+      "relatedTerms": [
+        "test",
+        "hallucination",
+        "console-error",
+        "human-in-the-loop"
+      ]
+    },
+    {
+      "id": "pc-05",
+      "missingTag": "Нет защиты от scope creep",
+      "weakPrompt": "Clean up assets/app.js.",
+      "context": "Нужно упростить только одну длинную функцию renderCard(), не переписывая весь файл.",
+      "options": [
+        "Refactor only renderCard() into smaller helpers for readability; preserve exact behavior and avoid touching other functions in assets/app.js.",
+        "Clean up the entire repo and rename all files.",
+        "Rewrite assets/app.js using classes and external packages.",
+        "Delete comments and shorten all variable names to one letter."
+      ],
+      "correctIndex": 0,
+      "explanation": "«Почисти файл» — приглашение к огромному неконтролируемому diff. Указываем точную функцию и сохранение поведения.",
+      "relatedTerms": [
+        "refactor",
+        "scope-creep",
+        "diff"
+      ]
+    },
+    {
+      "id": "pc-06",
+      "missingTag": "Нет реального контекста ошибки",
+      "weakPrompt": "The API call doesn't work, fix it.",
+      "context": "В браузере падает fetch() на внешний домен. Какой промпт даст точный фикс с первого раза?",
+      "options": [
+        "Here is the exact browser console error ('Blocked by CORS policy...') and the fetch call in api.js:44. Explain the root cause and propose the minimal fix.",
+        "The API is broken, try changing random headers until it works.",
+        "Disable browser security settings on my PC.",
+        "Remove the API call completely."
+      ],
+      "correctIndex": 0,
+      "explanation": "Точный текст ошибки + файл и строка сразу дают агенту нужный контекст и убирают гадание.",
+      "relatedTerms": [
+        "context",
+        "cors",
+        "console-error",
+        "root-cause"
+      ]
+    },
+    {
+      "id": "pc-07",
+      "missingTag": "Нет защиты секретов",
+      "weakPrompt": "Connect the app to the Telegram Bot API.",
+      "context": "Нужно подключить бота безопасно, чтобы токен не утёк в репозиторий.",
+      "options": [
+        "Read TELEGRAM_BOT_TOKEN from process.env / .env, add .env to .gitignore, create .env.example with placeholders, and never print secret values in logs.",
+        "Hardcode my bot token directly inside bot.js so it's easier to test.",
+        "Put the token in README.md so we don't forget it.",
+        "Send the token from frontend JavaScript."
+      ],
+      "correctIndex": 0,
+      "explanation": "Явно задаём хранение секретов в .env + .gitignore + запрет печати в логи.",
+      "relatedTerms": [
+        "secret",
+        "env-file",
+        "environment-variable",
+        "guardrails"
+      ]
+    },
+    {
+      "id": "pc-08",
+      "missingTag": "Нет проверки edge cases",
+      "weakPrompt": "Write a search bar for terms.",
+      "context": "Поиск должен работать стабильно на любых данных и не ломаться от пустого результата.",
+      "options": [
+        "Add live case-insensitive search across RU/EN fields; handle empty query, special characters, and zero-match empty state cleanly without crashing.",
+        "Add an input box that matches exact uppercase strings only.",
+        "Filter terms only when the user refreshes the page.",
+        "Use an external search SaaS requiring an API key."
+      ],
+      "correctIndex": 0,
+      "explanation": "Кроме happy path, сразу указываем граничные случаи: регистр, пустой запрос, 0 совпадений.",
+      "relatedTerms": [
+        "edge-case",
+        "happy-path",
+        "acceptance-criteria"
+      ]
+    },
+    {
+      "id": "pc-09",
+      "missingTag": "Нет dry run перед массовой правкой",
+      "weakPrompt": "Write a script to rename and reorganize all project files.",
+      "context": "В папке 200 файлов, и ошибка в скрипте может испортить пути.",
+      "options": [
+        "Write an idempotent Python script that supports --dry-run by default to print planned renames first, and only modifies files when --apply is passed.",
+        "Run a one-liner that deletes and recreates all folders immediately.",
+        "Rename everything manually without Git.",
+        "Overwrite files in place without printing what changed."
+      ],
+      "correctIndex": 0,
+      "explanation": "Dry run по умолчанию + идемпотентность делают массовые скрипты безопасными.",
+      "relatedTerms": [
+        "dry-run",
+        "idempotent",
+        "human-in-the-loop"
+      ]
+    },
+    {
+      "id": "pc-10",
+      "missingTag": "Нет fallback для Web API",
+      "weakPrompt": "Add English voice pronunciation.",
+      "context": "Браузеры без голосов или в офлайне не должны падать с ошибкой.",
+      "options": [
+        "Use Web Speech API (en-US) for pronunciation buttons with a graceful fallback: hide audio buttons if speechSynthesis is unavailable and wrap calls in try/catch.",
+        "Require a paid cloud TTS API key for every click.",
+        "Crash with an alert if speechSynthesis is missing.",
+        "Auto-play audio on every page load without user interaction."
+      ],
+      "correctIndex": 0,
+      "explanation": "Продуманный fallback гарантирует, что фича улучшает опыт там, где доступна, и не ломает остальных.",
+      "relatedTerms": [
+        "fallback",
+        "edge-case",
+        "silent-failure"
+      ]
+    },
+    {
+      "id": "pc-11",
+      "missingTag": "Нет защиты от context rot",
+      "weakPrompt": "It's still broken, try again (message #55 in the same chat).",
+      "context": "После 55 сообщений и 6 откатов агент начал путаться в старых версиях файла.",
+      "options": [
+        "Write a concise handoff summary (current git status, confirmed facts, remaining bug, and target files) so we can continue cleanly in a fresh session.",
+        "Paste the entire 1200-line JSON file into the chat again.",
+        "Keep repeating 'try again' ten more times.",
+        "Delete all tests so the error disappears."
+      ],
+      "correctIndex": 0,
+      "explanation": "Переход в свежий чат со сжатой сводкой снимает context rot быстрее, чем 10 новых попыток в забитом контексте.",
+      "relatedTerms": [
+        "context-rot",
+        "context-window",
+        "token"
+      ]
+    },
+    {
+      "id": "pc-12",
+      "missingTag": "Нет примеров формата (few-shot)",
+      "weakPrompt": "Add 20 more terms to terms.json.",
+      "context": "Нужно, чтобы новые карточки идеально совпали со схемой, тоном и полями проекта.",
+      "options": [
+        "Add 20 terms matching the exact schema of these 2 sample objects (id, term, definition, enPron, collocations, enUsage, enCloze, related), then run scripts/validate_bank.py.",
+        "Add 20 random IT words in whatever format you prefer.",
+        "Write them as a plain text paragraph.",
+        "Replace the existing 115 terms with 20 new ones."
+      ],
+      "correctIndex": 0,
+      "explanation": "Few-shot примеры + автоматическая валидация схемой гарантируют 0 битых полей.",
+      "relatedTerms": [
+        "few-shot",
+        "schema",
+        "code-generation"
+      ]
+    },
+    {
+      "id": "pc-13",
+      "missingTag": "Нет ограничения на зависимости",
+      "weakPrompt": "Add a date formatter and copy button.",
+      "context": "Проект — лёгкое статическое PWA без сборщика и npm.",
+      "options": [
+        "Implement date formatting with built-in Intl/Date and copy with navigator.clipboard + textarea fallback; do not add any external libraries or build steps.",
+        "Install moment.js, lodash, and webpack.",
+        "Add a 2MB CDN script tag for copying text.",
+        "Skip the fallback because modern browsers don't fail."
+      ],
+      "correctIndex": 0,
+      "explanation": "Явно запрещаем лишние зависимости и сохраняем zero-build архитектуру проекта.",
+      "relatedTerms": [
+        "dependency",
+        "fallback",
+        "technical-debt"
+      ]
+    },
+    {
+      "id": "pc-14",
+      "missingTag": "Нет проверки мобильного экрана",
+      "weakPrompt": "Add a new Study screen with search and filters.",
+      "context": "Пользователи часто открывают тренажёр с телефона по дороге.",
+      "options": [
+        "Build the Study screen with mobile-first CSS and verify at 375px width that there is zero horizontal overflow and all buttons stay tappable (min 40px).",
+        "Design only for a 1920px desktop monitor.",
+        "Use fixed 900px table widths everywhere.",
+        "Hide the Study screen on phones."
+      ],
+      "correctIndex": 0,
+      "explanation": "Конкретный порог (375px, 0 horizontal overflow, min 40px tap target) легко проверить автоматически.",
+      "relatedTerms": [
+        "responsive-design",
+        "acceptance-criteria",
+        "inspect"
+      ]
+    },
+    {
+      "id": "pc-15",
+      "missingTag": "Нет безопасной стратегии Git",
+      "weakPrompt": "Undo the bad commit we pushed to main.",
+      "context": "Ветка main уже на GitHub, нужно безопасно откатить сломанный коммит.",
+      "options": [
+        "Use git revert on the broken commit so we undo it via a new commit without rewriting shared main history, then verify the app works.",
+        "Run git reset --hard HEAD~3 and git push --force.",
+        "Delete the GitHub repository and create a new one.",
+        "Run git stash on main."
+      ],
+      "correctIndex": 0,
+      "explanation": "git revert — единственный безопасный откат для уже опубликованных коммитов на общей ветке.",
+      "relatedTerms": [
+        "git-revert",
+        "rollback",
+        "git-reset"
+      ]
+    },
+    {
+      "id": "pc-16",
+      "missingTag": "Нет регрессионного теста",
+      "weakPrompt": "Fixed the crash on empty import, let's move on.",
+      "context": "Баг починили, но нужно, чтобы он не вернулся при следующих правках.",
+      "options": [
+        "Add a regression test covering empty and malformed JSON imports that fails before the fix and passes after it, then show git diff.",
+        "Move on immediately; we'll remember not to break it.",
+        "Comment out the import button just in case.",
+        "Disable error alerts so users don't see crashes."
+      ],
+      "correctIndex": 0,
+      "explanation": "Регрессионный тест фиксирует баг навсегда и проверяет, что будущий рефакторинг его не вернёт.",
+      "relatedTerms": [
+        "regression",
+        "test",
+        "edge-case",
+        "diff"
       ]
     }
   ]

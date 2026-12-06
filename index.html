@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Вайб-квиз — тренажёр терминов и английского в коде</title>
-  <meta name="description" content="Тренажёр 133 терминов вайб-кодинга, практического английского в программировании, 54 двуязычных фраз для AI-агента, цепочек и реальных ситуаций. Работает офлайн.">
-  <meta name="color-scheme" content="light">
+  <meta name="description" content="Тренажёр 149 терминов вайб-кодинга, практического английского в программировании, конструктора промптов, 54 двуязычных фраз, цепочек и реальных ситуаций. Работает офлайн.">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#16324F">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
@@ -14,11 +14,21 @@
 <body>
   <div class="app" id="app">
 
+    <div class="update-banner" id="pwa-update-banner" hidden>
+      <span>Доступна новая версия Вайб-квиза.</span>
+      <button type="button" class="mini-btn" id="btn-pwa-reload">Обновить</button>
+    </div>
+
     <!-- ===== Главная ===== -->
     <section class="screen active" id="screen-home" aria-label="Главная">
       <header class="banner">
-        <h1>Вайб-квиз</h1>
-        <div class="sub" id="home-sub">термины вайб-кодинга, английский в программировании и практика с AI-агентом</div>
+        <div class="banner-row">
+          <div>
+            <h1>Вайб-квиз</h1>
+            <div class="sub" id="home-sub">термины вайб-кодинга, английский в программировании и практика с AI-агентом</div>
+          </div>
+          <button type="button" class="theme-btn" id="btn-theme" aria-label="Переключить тему">🌙</button>
+        </div>
       </header>
 
       <div class="strip" id="home-strip" aria-live="polite"></div>
@@ -38,28 +48,56 @@
             <span class="mode-icon" aria-hidden="true">🇬🇧</span>
             <span>
               <span class="mode-title">Английский в коде</span><br>
-              <span class="mode-sub">10 реальных фраз разработчика: вставь нужный термин в контексте</span>
+              <span class="mode-sub">Вставь нужный термин в реальную фразу разработчика</span>
+            </span>
+          </button>
+          <button class="mode" data-mode="builder" type="button">
+            <span class="mode-icon" aria-hidden="true">🧩</span>
+            <span>
+              <span class="mode-title">Конструктор EN-промпта</span><br>
+              <span class="mode-sub">Собери английский запрос к агенту из блоков по смыслу</span>
+            </span>
+          </button>
+          <button class="mode" data-mode="critique" type="button">
+            <span class="mode-icon" aria-hidden="true">✨</span>
+            <span>
+              <span class="mode-title">Улучши промпт</span><br>
+              <span class="mode-sub">Преврати слабый запрос в точный английский промпт с границами</span>
+            </span>
+          </button>
+          <button class="mode" data-mode="typing" type="button">
+            <span class="mode-icon" aria-hidden="true">⌨️</span>
+            <span>
+              <span class="mode-title">Ввод команды / термина</span><br>
+              <span class="mode-sub">Активное вспоминание: набери команду Git или термин сам</span>
+            </span>
+          </button>
+          <button class="mode" data-mode="listening" type="button">
+            <span class="mode-icon" aria-hidden="true">🎧</span>
+            <span>
+              <span class="mode-title">Аудирование EN</span><br>
+              <span class="mode-sub">Услышь английский термин или фразу и выбери значение</span>
             </span>
           </button>
           <button class="mode" data-mode="scenarios" type="button">
             <span class="mode-icon" aria-hidden="true">🛠️</span>
             <span>
               <span class="mode-title">Практика: ситуации</span><br>
-              <span class="mode-sub">Реальные ошибки, логи, Git-конфликты и кейсы с агентом</span>
+              <span class="mode-sub">22 реальных кейса: стектрейсы, CORS, Git, CI и PR</span>
             </span>
           </button>
           <button class="mode" data-mode="phrases" type="button">
             <span class="mode-icon" aria-hidden="true">💬</span>
             <span>
               <span class="mode-title">Фразы для агента</span><br>
-              <span class="mode-sub">54 готовых запроса RU/EN: подобрать формулировку под задачу</span>
+              <span class="mode-sub">54 готовых запроса RU/EN под рабочие ситуации</span>
             </span>
           </button>
           <button class="mode" data-mode="category" type="button">
             <span class="mode-icon" aria-hidden="true">📂</span>
             <span>
               <span class="mode-title">По категории</span><br>
-              <span class="mode-sub">Отработать одну тему целиком</span>
+              <span class="mode-sub">Отработать одну из 10 тем целиком</span>
             </span>
           </button>
           <button class="mode" data-mode="weak" type="button">
@@ -111,7 +149,7 @@
 
       <div class="card">
         <h2>Обучение и справочник</h2>
-        <p class="note" style="margin:0 0 10px">Изучай термины с произношением, коллокациями и связями, проходи цепочки вайб-кодинга и копируй готовые промпты RU/EN.</p>
+        <p class="note" style="margin:0 0 10px">Изучай 149 терминов с произношением, коллокациями и связями, проходи цепочки вайб-кодинга и закрепляй избранные промпты RU/EN.</p>
         <div class="next-row" style="margin-top:0">
           <button class="btn" type="button" data-nav="study" data-study-tab="terms">Справочник терминов</button>
           <button class="btn secondary" type="button" data-nav="study" data-study-tab="workflows">Цепочки вайб-кодинга</button>
@@ -150,11 +188,12 @@
           <pre class="snippet" id="q-snippet" hidden></pre>
         </div>
 
+        <div id="interactive-slot"></div>
         <div class="options" id="options" role="group" aria-label="Варианты ответа"></div>
 
         <div id="feedback-slot" aria-live="polite"></div>
       </div>
-      <p class="footer">Клавиши: 1–4 — выбор ответа, Enter — далее</p>
+      <p class="footer">Клавиши: 1–4 — выбор ответа, Enter — проверить / далее</p>
     </section>
 
     <!-- ===== Результаты ===== -->
